@@ -1,163 +1,65 @@
-import os
-from typing import List
-from langchain.prompts import ChatPromptTemplate
-from langchain.schema import SystemMessage, HumanMessage
+"""Retrieval and citation validation for question answering."""
+import json
+import re
 from langchain_core.output_parsers import StrOutputParser
-from langchain_core.runnables import RunnablePassthrough
-from langchain_huggingface import ChatHuggingFace
-from langchain_huggingface import HuggingFaceEndpoint
+from ragchallenge.api.config import settings
+from ragchallenge.api.llm import ModelUnavailableError
 
+INSUFFICIENT = "I don't have enough information to answer that question based on the provided documents."
 
 class QuestionAnsweringWithQueryExpansion:
-    """Class to perform Question Answering with Query Expansion using Hypothetical Question Generation."""
-
-    def __init__(self, model, prompt_template: ChatPromptTemplate, knowledge_vector_database=None, question_generator=None):
-        """
-        Initialize the QuestionAnsweringWithQueryExpansion class with an optional knowledge vector database,
-        LLM, prompt template, and optional question generator.
-
-        :param model: The language model (LLM) for generating answers.
-        :param prompt_template: A LangChain ChatPromptTemplate for answering questions.
-        :param knowledge_vector_database: Optional knowledge vector database for retrieval (if provided).
-        :param question_generator: Optional question generator for generating alternative queries.
-        """
+    def __init__(self, model, prompt_template, knowledge_vector_database=None, question_generator=None):
         self.prompt_template = prompt_template
         self.model = model
         self.question_generator = question_generator
-        self.retriever = knowledge_vector_database.as_retriever(
-        ) if knowledge_vector_database else RunnablePassthrough()
         self.knowledge_vector_database = knowledge_vector_database
+        self.retrieval_chain = self.prompt_template | self.model | StrOutputParser()
 
-        # Define the retrieval chain
-        self.retrieval_chain = (
-            {"context": RunnablePassthrough(), "question": RunnablePassthrough()}
-            | self.prompt_template
-            | self.model
-            | StrOutputParser()
-        )
-
-    def expand_query(self, question: str) -> List[str]:
-        """Generate alternative questions using the question generator."""
-        # Temporarily disable query expansion to avoid API issues
-        # TODO: Re-enable when HuggingFace API issues are resolved
-        print("ℹ️  Note: Query expansion is temporarily disabled due to HF API issues")
+    def expand_query(self, question):
+        # R5 owns query expansion.
         return [question]
-        
-        # Original implementation (disabled):
-        # if self.question_generator:
-        #     return [question] + self.question_generator.rephrase(question)
-        # return [question]
 
-    def retrieve_documents(self, questions: List[str], k: int = 1) -> List[str]:
-        """Retrieve documents from the vector store for each question."""
-        documents = []
-        for q in questions:
-            retrieved_docs = self.knowledge_vector_database.similarity_search(
-                q, k=k)  # Retrieve 1 document per query
-            documents.extend([doc.page_content for doc in retrieved_docs])
+    def retrieve_documents(self, questions, k=1):
+        return [d.page_content for q in questions for d in self.knowledge_vector_database.similarity_search(q, k=k)]
 
-        return documents
-
-    def answer_question(self, question: str) -> str:
-        """
-        Answer a question using the LLM, optionally expanding the query and retrieving additional context.
-
-        :param question: The question to answer.
-        :return: The generated answer.
-        """
-        # Expand the query using the hypothetical question generator
+    def answer_question(self, question, model=None):
         questions = self.expand_query(question)
-        
-        # Retrieve documents for each query (original + expanded)
-        context_documents = self.retrieve_documents(questions)
-        
-        # Combine the retrieved documents into one context string
-        context = "\n".join(context_documents)
-        
-        # Debug information
-        print(f"🔍 Retrieved {len(context_documents)} documents for question: '{question}'")
-        print(f"📄 Context length: {len(context)} characters")
-        
-        if not context.strip():
-            print("⚠️  No relevant documents found in knowledge base")
-            context = "No relevant information found in the knowledge base."
-        
-        # Invoke the retrieval chain with the combined context and original question
+        candidates = self.knowledge_vector_database.similarity_search_with_score(question, k=settings.rag_top_k)
+        sources, remaining = [], settings.rag_context_chars
+        for document, distance in candidates:
+            if settings.rag_max_distance is not None and distance > settings.rag_max_distance:
+                continue
+            text = document.page_content.strip()[:remaining]
+            if not text:
+                continue
+            meta = document.metadata
+            sources.append(dict(citation_id=f'S{len(sources)+1}', document_id=meta.get('document_id'),
+                filename=meta.get('source', 'Unknown'), chunk_id=str(document.id or meta.get('chunk_id', '')),
+                page=meta.get('page'), section=meta.get('section'), passage=text, distance=float(distance)))
+            remaining -= len(text)
+            if remaining <= 0:
+                break
+        if not sources:
+            return dict(answer=INSUFFICIENT, question=questions, documents=[], sources=[], citations=[])
+        context = json.dumps(sources, ensure_ascii=False)
         try:
-            answer = self.retrieval_chain.invoke({
-                "context": context, 
-                "question": question
-            })
-            print(f"✅ Generated answer length: {len(answer)} characters")
-        except Exception as e:
-            print(f"❌ Error generating answer: {e}")
-            answer = f"Sorry, I encountered an error while generating the answer: {str(e)}"
-
-        response = {
-            "answer": answer, 
-            "question": questions,
-            "documents": context_documents
-        }
-
-        return response
-
-
-# Example usage of the class
-if __name__ == "__main__":
-    # Define the prompt template to generate an answer based on context
-    messages = [
-        SystemMessage(
-            role="system",
-            content="""Using the only information contained in the context,
-            give a comprehensive answer to the question.
-            Respond only to the question asked, response should be concise and relevant to the question.
-            If the answer cannot be deduced from the context, do not give an answer."""
-        ),
-        HumanMessage(
-            role="user",
-            content="""Context:
-            {context}
-            ---
-            Now here is the question you need to answer.
-
-            Question: {question}"""
-        ),
-    ]
-
-    # Create the ChatPromptTemplate object
-    prompt_template = ChatPromptTemplate.from_messages(
-        [(msg.role, msg.content) for msg in messages]
-    )
-
-    # Example language model (replace with actual LLM)
-    repo_id = "HuggingFaceH4/zephyr-7b-beta"  # Model ID from Hugging Face
-    task = "text-generation"  # Task type
-
-    # Create an instance of the language model (e.g., HuggingFaceEndpoint or another LLM)
-    model = ChatHuggingFace(llm=HuggingFaceEndpoint(
-        repo_id=repo_id,
-        task=task,
-        huggingfacehub_api_token=os.getenv("HUGGINGFACEHUB_API_TOKEN")
-    ))
-
-    # Assume KNOWLEDGE_VECTOR_DATABASE and QUESTION_GENERATOR are defined (replace with actual instances)
-    knowledge_vector_database = None  # Set to actual database if available
-    question_generator = None  # Set to actual HypotheticalQuestionGenerator if available
-
-    # Instantiate the QuestionAnsweringWithQueryExpansion class
-    qa_with_expansion = QuestionAnsweringWithQueryExpansion(
-        knowledge_vector_database=knowledge_vector_database,
-        model=model,
-        prompt_template=prompt_template,
-        question_generator=question_generator
-    )
-
-    # Ask a question
-    question = "How to start conda?"
-
-    # Get the answer
-    answer = qa_with_expansion.answer_question(question)
-
-    # Output the generated answer
-    print("\nGenerated Answer:")
-    print(answer)
+            chain = self.retrieval_chain if model is None else self.prompt_template | model | StrOutputParser()
+            answer = chain.invoke({'context': context, 'question': question})
+        except ModelUnavailableError:
+            raise
+        except Exception:
+            raise ModelUnavailableError('Answer generation failed; please retry.') from None
+        # Providers sometimes use typographic brackets/spaces for the same source label.
+        answer = re.sub(r'【S(\d+)】|［S(\d+)］', lambda match: f'[S{match.group(1) or match.group(2)}]', answer)
+        answer = answer.replace('\u202f', ' ').replace('\u00a0', ' ')
+        # An explicit development mock is clearly labeled and not presented as cited evidence.
+        if model is None and settings.llm_provider == 'mock' and answer.startswith('[MOCK MODE]'):
+            return dict(answer=answer, question=questions, documents=[s['passage'] for s in sources], sources=sources, citations=[])
+        found = re.findall(r'\[S(\d+)\]', answer)
+        valid = {s['citation_id'] for s in sources}
+        citations = list(dict.fromkeys('S' + n for n in found))
+        if answer.strip() != INSUFFICIENT and (not citations or any(c not in valid for c in citations)):
+            raise ModelUnavailableError('The generated answer did not contain valid source citations; please retry.')
+        if answer.strip() == INSUFFICIENT:
+            citations = []
+        return dict(answer=answer, question=questions, documents=[s['passage'] for s in sources], sources=sources, citations=citations)

@@ -83,28 +83,276 @@ Retrieval-Augmented Generation (RAG) system for intelligent document Q&A. Upload
 ![API Endpoints](static/screenshot_api.png) -->
 
 ## Installation & Setup
-**Requirements:** Python 3.10+, Google Gemini API Key
 
-1. Copy `.env-template` to `.env` and add your API key:
-   ```
-   GOOGLE_API_KEY=your_api_key_here
-   ```
-2. Create virtual environment and install dependencies:
-   ```bash
-   python -m venv .venv
-   .venv\Scripts\activate
-   pip install -r requirements.txt
-   ```
-3. Start backend:
-   ```bash
-   python main.py
-   ```
-4. (Optional) Start GUI:
-   ```bash
-   python src/ragchallenge/gui/enhanced_main.py
-   ```
+The maintained Windows runtime is Python **3.12.16** (64-bit). Python 3.12
+receives security support through October 2028. Older notebooks and CV-specific
+GUI variants are outside this maintained startup path.
+
+### Environment and dependencies
+
+From the project root in PowerShell, with an existing Python available to bootstrap:
+
+```powershell
+.\scripts\Setup-Project.ps1
+. .\scripts\Activate-Project.ps1
+python -B scripts/verify_environment.py
+```
+
+Setup installs a pinned uv tool, Python 3.12.16, an isolated Poetry 2.2.1 tool,
+and the packages from `poetry.lock`. Runtime, `.venv`, tools, caches and temporary
+files are all inside this checkout. In this D: checkout they stay on D:. It does
+not register Python globally. Activate the project in every new terminal.
+An existing bootstrap interpreter may remain on C:; it only installs uv into the
+explicit project-local target. Use `-BootstrapPython <path>` to select it.
+
+If `.venv` uses an older Python, preserve it before running setup. The migration
+in this checkout saved the previous environment as `.venv-r1-backup`; it is no
+longer active. Setup refuses to silently reuse an incompatible environment.
+Poetry runs in `.cache/poetry-tool`, separate from application dependencies.
+
+To update dependencies intentionally, use the isolated tool and review the lock:
+
+```powershell
+. .\scripts\Activate-Project.ps1
+& .\.cache\poetry-tool\Scripts\python.exe -m poetry lock
+& .\.cache\poetry-tool\Scripts\python.exe -m poetry install
+python -m pip check
+```
+
+Network access is needed for initial setup and model preparation. Do not use
+`--user` or install application packages into the bootstrap interpreter.
+
+### Configuration
+
+Copy `.env-template` to `.env` only if `.env` does not already exist. Preserve an
+existing API key when updating configuration. Settings read the checkout's `.env`
+regardless of the current working directory; process environment variables take
+precedence.
+
+| Setting | Meaning |
+| --- | --- |
+| `STORAGE_ROOT` | Uploads, raw documents, and personal vector-store parent; default `data` |
+| `DATA_DIR` | Default vector-store directory; legacy values remain supported |
+| `VECTOR_COLLECTION` | Collection shared by indexing and retrieval; default `langchain` |
+| `EMBEDDING_MODEL` | One shared model for indexing and querying |
+| `EMBEDDING_MODEL_DEVICE` | `cpu` by default; `mps`/`cuda[:N]` must exist locally |
+| `EMBEDDING_NORMALIZE` | Shared embedding normalization, default `true` |
+| `EMBEDDING_LOCAL_FILES_ONLY` | Default `true`; runtime does not implicitly download models |
+| `LLM_PROVIDER` | `google` for real generation; explicit `mock` for offline development |
+| `CHAT_MODEL` | Gemini model ID; template uses `gemini-3.5-flash-lite` |
+| `GOOGLE_API_KEY` | Required for real generation; never committed or printed |
+| `GROQ_API_KEY` | Required when choosing Groq answers or comparing both providers |
+| `GROQ_CHAT_MODEL` | Groq answer model; defaults to `openai/gpt-oss-20b` |
+| `LLM_TIMEOUT`, `LLM_MAX_RETRIES` | Bounded provider request settings |
+| `API_HOST`, `API_PORT` | Default `127.0.0.1:8082` |
+| `API_BASE_URL` | Optional client-facing URL; otherwise derived from API host/port |
+| `GUI_HOST`, `GUI_PORT`, `GUI_SHARE` | Default `127.0.0.1:7860`, public sharing disabled |
+| `CORS_ORIGINS` | JSON array of permitted frontend origins |
+
+All relative data paths resolve from the checkout root. Existing Chroma
+collections are not migrated or merged automatically. If an older index uses
+`documentation`, select that collection explicitly; use the same embedding model
+and normalization that originally created the index, or reindex intentionally.
+The default indexer no longer recursively deletes the existing vector directory.
+
+Prepare the embedding model once, while network access is available:
+
+```powershell
+python scripts/prepare_models.py
+```
+
+This downloads into the project cache when the activation script has been used.
+Model access depends on the configured provider/account. Review the current
+[Gemini model catalog](https://ai.google.dev/gemini-api/docs/models) if generation
+reports an unavailable model. The API never switches to mock output on failure.
+The verified restoration default is `gemini-3.5-flash-lite`. The previous
+`gemini-3.8-flash` setting appeared in the model catalog but timed out during
+generation with this project's credential. A successful catalog/readiness check
+does not establish that a model can generate; run the opt-in live checks below
+after intentionally changing `CHAT_MODEL`.
+
+### Start and diagnose
+
+Backend only:
+
+```powershell
+python main.py
+```
+
+Maintained GUI, in another activated shell:
+
+```powershell
+python src/ragchallenge/gui/enhanced_main.py
+```
+
+Or start both with automatic child-process cleanup:
+
+```powershell
+python start_enhanced_app.py
+```
+
+The combined launcher waits for HTTP liveness rather than sleeping for a fixed
+five seconds. It stops the other child if either service fails. API docs are at
+`http://127.0.0.1:8082/docs`; the default GUI is `http://127.0.0.1:7860`.
+Change the settings above to use other ports.
+
+- `GET /health`: HTTP 200 means the process is alive. It does not initialize RAG.
+- `GET /ready`: HTTP 200 means configured local provider initialization, embedding
+  initialization, and vector-store access succeeded. Missing configuration,
+  uncached models, or unusable storage yields HTTP 503 with safe diagnostics.
+- Readiness does not make a Gemini API request. It reports
+  `provider_request_verified=false`; initialized credentials may still be invalid,
+  lack model access, or hit quota/network errors when generation is attempted.
+- Readiness in explicit mock mode labels the mode. It is not a live-model check.
+
+For an offline startup check in a temporary shell:
+
+```powershell
+$env:LLM_PROVIDER = "mock"
+python main.py
+```
+
+Mock mode still requires the actual embedding model for retrieval readiness;
+`/health` remains available without it. Close that shell to discard the override.
+
+### Verify restored core
+
+```powershell
+python -B scripts/verify_environment.py
+python -B -m unittest discover -s tests -p test_*.py -v
+python -B scripts/verify_startup.py
+python -m pip check
+```
+
+The automated suite uses deterministic fixture embeddings and mocked provider
+calls, alongside real Chroma persistence. It does not spend Gemini credits or
+measure answer quality. See [the restoration tracker](RED_CORE_RESTORATION_PLAN.md)
+for live smoke results, limitations, and the next tasks.
+
+The subprocess smoke check uses the real cached embedding model, temporary Chroma
+storage, and an explicitly mocked LLM. It starts the API and GUI on temporary
+ports, exercises their HTTP endpoints, and stops its own child processes. On
+Windows, the shell must permit termination of those child-process trees.
+
+## Document lifecycle (R3)
+
+Uploads now return a `document_id`. Use that ID for replacement and deletion;
+filenames are display labels, so different files with the same name remain
+independent. Reuploading already indexed identical bytes with the same file type in the same
+owner scope returns the existing ID with `duplicate=true` and creates no new
+chunks. A changed filename alone does not create another copy.
+
+Document records are persisted in a per-collection SQLite catalog alongside
+Chroma. Records contain owner, filename, SHA-256 content hash, file type, status,
+generation, and chunk IDs. Keep the catalog and vector files together when
+backing up or restoring an index. Do not manually remove catalog files.
+
+- Normal states are `processing`, `ready`, `failed`, and `deleting`.
+- Replacement publishes a new generation only after every chunk is indexed.
+  Failed replacement retains the previous ready generation and records
+  `last_error`. Files accepted for processing that fail extraction/indexing appear
+  as failed records and can be retried. Pre-validation rejections create no record.
+- Incomplete and retired generations are excluded from application similarity
+  retrieval. Pending indexing/deletion cleanup is recovered on the next
+  document-management operation; a storage failure returns 503 rather than an
+  empty list or false success. A successful replacement may report
+  `cleanup_pending=true` while old physical chunks await cleanup.
+- Mutating operations are serialized per collection with a cross-process SQLite
+  lock. This is a recoverable publication protocol across SQLite and Chroma,
+  not a single transaction spanning both stores. Long-running background jobs
+  and larger-scale ingestion belong to Orange.
+- PDF chunks preserve one-based page numbers. DOCX extraction preserves heading,
+  paragraph/table locations and basic table text. Markdown chunks retain section
+  titles. UTF-8, BOM-marked UTF-16, and Latin-1 fallback text are supported.
+- Blank/scanned PDFs without extractable text, encrypted PDFs, corrupt files,
+  binary text, and unsupported types return explicit errors. OCR and advanced
+  layout extraction remain later work.
+- Uploaded originals are temporary and removed after processing; extracted
+  passages and source-location metadata remain in Chroma. Retrying a failed
+  upload requires the original file again. This stage does not provide original
+  file downloads. Developer-provided raw seed files remain in `data/raw`.
+- Historical chunks are adopted into legacy document records without
+  re-embedding. Their original file hashes are unknown until replacement.
+  Previously merged same-filename legacy uploads cannot be separated without
+  the original files. Newly uploaded files have independent identities.
+
+Configurable defaults: 10 MiB per file, 10 files per batch, 1,000,000 extracted
+characters, 1,000 PDF pages, 2,000 chunks, and 50 MiB declared DOCX uncompressed
+content. See `.env-template` for `MAX_*` and `DOCUMENT_*` settings. Request bytes
+are also bounded before multipart parsing, allowing 64 KiB of envelope overhead
+per file. File copying uses 64 KiB reads; parsing/indexing runs outside the API
+event loop. Reverse-proxy limits and broader per-user quotas are later controls.
+
+Listing and deletion do not require downloading/loading an embedding model.
+Clear-all requires `confirm=true` and removes documents through the catalog,
+without recursively deleting an open Chroma directory. The maintained GUI shows
+document IDs/statuses and requires a confirmation checkbox before clear-all.
+
+Owner scope currently comes from `user_id`. **It is not authentication.** R6
+will resolve the owner from an authenticated identity and enforce authorization;
+do not expose the current API as a private multi-user service yet.
+
+Run the lifecycle regression checks after activation:
+
+```powershell
+python -B -m unittest discover -s tests -p test_r3_documents.py -v
+```
+
+`scripts/verify_startup.py` now also verifies upload deduplication, replacement,
+real API-process restart persistence, retrieval, and ID-based deletion, using
+actual cached embeddings and explicit mock generation.
 
 ## API Usage
+
+In the maintained GUI, choose **Gemini**, **Groq**, or **Compare both** under
+Answer provider. Compare both sends the same question to each provider using
+the selected document collection and retrieval settings, then displays their
+answers side by side with source details. Either provider's error is displayed
+in its own panel. The Groq model is an answer-generating chat model.
+
+API callers can pass `provider=google` or `provider=groq` to `/generate-answer`
+or `/generate-answer-personal`. Omitting it preserves the configured default.
+Responses identify `provider` and `model`, and use the same source/citation contract.
+Explicit selection uses that real provider even if the development default is mock.
+Set `GROQ_API_KEY` in `.env` and restart the API to enable Groq. No additional
+dependency installation is needed.
+
+Live Groq verification:
+
+```powershell
+python -B scripts/verify_startup.py --live --groq
+```
+
+Answer responses include `sources` with citation labels, filename, document and
+chunk IDs, source location, passage, and Chroma distance. `citations` identifies
+the labels used by the generated answer. Invalid or missing labels cause a 503;
+matching labels alone do not prove that every claim is supported. Empty or
+distance-filtered retrieval returns an insufficient-information answer.
+`RAG_TOP_K` and `RAG_CONTEXT_CHARS` are configurable. `RAG_MAX_DISTANCE`
+defaults to **0.4 squared L2** for the current normalized `thenlper/gte-small`
+embeddings. Eight synthetic queries separate answerable facts (0.065–0.141)
+from unrelated topics (0.546–0.630). This is a small restoration baseline;
+recalibrate for your corpus, embedding model, normalization, or distance metric.
+Relevance does not guarantee that a passage answers a question; the generation
+prompt separately requires abstention for missing facts.
+
+```powershell
+python -B scripts/evaluate_r4.py
+# Opt-in: six synthetic Gemini checks; save answers, sources and citations on D:
+python -B scripts/evaluate_r4.py --live --report tmp/r4-live-evaluation.json
+# Opt-in: real HTTP upload -> cited answer, plus restart and GUI smoke
+python -B scripts/verify_startup.py --live
+```
+
+Live checks use the checkout credential without printing it. Offline checks use
+explicit mock generation and real cached embeddings. See the restoration plan
+for actual results. The live fixture checks cover a cited fact, missing-fact
+abstention, multiple-source citations, and instruction/role/citation injection
+attempts. The HTTP smoke also verifies a retrieved injected document, source
+locations, and abstention through the actual application. Passing these fixtures
+does not establish resistance to every prompt injection or support for every
+claim on arbitrary documents; broader evaluation remains part of R7.
+
 **Upload Document:**
 ```bash
 curl -X POST "http://localhost:8082/documents/upload?user_id=my-user-123" -F "file=@/path/to/document.pdf"
@@ -122,9 +370,19 @@ curl -X POST "http://localhost:8082/generate-answer?user_id=my-user-123" \
   -d '{"messages": [{"role": "user", "content": "What is the main topic?"}]}'
 ```
 
-**Delete Document:**
+**Replace Document (keep its ID):**
 ```bash
-curl -X DELETE "http://localhost:8082/documents/my-user-123/document.pdf"
+curl -X PUT "http://localhost:8082/documents/my-user-123/DOCUMENT_ID" -F "file=@/path/to/replacement.pdf"
+```
+
+**Delete Document by ID:**
+```bash
+curl -X DELETE "http://localhost:8082/documents/my-user-123/DOCUMENT_ID"
+```
+
+**Clear Knowledge Base (explicit confirmation):**
+```bash
+curl -X POST "http://localhost:8082/documents/clear/my-user-123?confirm=true"
 ```
 
 ## Example Workflow

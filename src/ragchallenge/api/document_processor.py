@@ -1,287 +1,386 @@
-"""
-Document Processing Module
-Handles document upload, processing, and vector store management for RAG system.
-"""
-
-import os
-import tempfile
+"""Bounded ingestion and a recoverable document lifecycle over SQLite + Chroma."""
+import hashlib
+import json
+import logging
+from pathlib import Path, PureWindowsPath
+import re
+import sqlite3
 import uuid
-from pathlib import Path
-from typing import List, Optional
-import aiofiles
-from fastapi import UploadFile, HTTPException
+import zipfile
 
-# Document processing imports
-import PyPDF2
-from docx import Document
-from langchain.text_splitter import RecursiveCharacterTextSplitter
-from langchain.schema import Document as LangchainDocument
-from langchain_community.vectorstores import Chroma
-from langchain_huggingface import HuggingFaceEmbeddings
+import aiofiles
+from fastapi import HTTPException, UploadFile
+from langchain_core.documents import Document as Chunk
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from starlette.concurrency import run_in_threadpool
 
 from .config import Settings
+from .document_catalog import now
+from .storage import get_embeddings, open_vectorstore
+
+logger = logging.getLogger(__name__)
+MIME_TYPES = {
+    '.pdf': {'application/pdf'},
+    '.docx': {'application/vnd.openxmlformats-officedocument.wordprocessingml.document'},
+    '.txt': {'text/plain'}, '.md': {'text/plain', 'text/markdown', 'text/x-markdown'},
+}
 
 
 class DocumentProcessor:
-    """Handles document upload, processing, and vector store management."""
-    
     def __init__(self, config: Settings):
         self.config = config
-        self.upload_dir = Path("data/uploads")
-        self.upload_dir.mkdir(exist_ok=True)
-        
-        # Initialize text splitter
+        config.create_directories()
+        self.upload_dir = config.upload_dir
         self.text_splitter = RecursiveCharacterTextSplitter(
-            chunk_size=1000,
-            chunk_overlap=200,
-            length_function=len,
-            separators=["\n\n", "\n", " ", ""]
-        )
-        
-        # Lazy-load embeddings
+            chunk_size=config.document_chunk_size, chunk_overlap=config.document_chunk_overlap,
+            separators=['\n\n', '\n', ' ', ''])
         self.embeddings = None
-    
+        pipeline = (config.embedding_model, config.embedding_normalize,
+                    config.document_chunk_size, config.document_chunk_overlap, 'extraction-v1')
+        self.pipeline_hash = hashlib.sha256(json.dumps(pipeline).encode()).hexdigest()
+
     def get_embeddings(self):
-        """Lazy-load embeddings when needed."""
         if self.embeddings is None:
-            self.embeddings = HuggingFaceEmbeddings(
-                model_name=self.config.embedding_model,
-                model_kwargs={'device': self.config.embedding_model_device}
-            )
+            self.embeddings = get_embeddings(self.config)
         return self.embeddings
-    
-    async def save_upload_file(self, upload_file: UploadFile) -> str:
-        """Save uploaded file to disk and return file path."""
-        # Generate unique filename
-        file_extension = Path(upload_file.filename).suffix
-        unique_filename = f"{uuid.uuid4()}{file_extension}"
-        file_path = self.upload_dir / unique_filename
-        
-        # Save file
-        async with aiofiles.open(file_path, 'wb') as f:
-            content = await upload_file.read()
-            await f.write(content)
-        
-        return str(file_path)
-    
-    def extract_text_from_pdf(self, file_path: str) -> str:
-        """Extract text from PDF file."""
+
+    def _scope(self, user_id):
+        if user_id is None:
+            return '__default__', self.config.data_dir
         try:
-            with open(file_path, 'rb') as file:
-                reader = PyPDF2.PdfReader(file)
-                text = ""
-                for page in reader.pages:
-                    text += page.extract_text() + "\n"
-                return text
-        except Exception as e:
-            raise HTTPException(status_code=400, detail=f"Error processing PDF: {str(e)}")
-    
-    def extract_text_from_docx(self, file_path: str) -> str:
-        """Extract text from DOCX file."""
+            return user_id, self.config.user_vectorstore_path(user_id)
+        except ValueError:
+            raise HTTPException(422, 'Invalid user ID') from None
+
+    def _store(self, path, *, indexing=False):
+        return open_vectorstore(path, self.config,
+                                self.get_embeddings() if indexing else None,
+                                metadata_only=not indexing)
+
+    @staticmethod
+    def _filename(upload):
+        value = upload.filename or ''
+        name = PureWindowsPath(value.replace('\\', '/')).name
+        if not name or len(name) > 255 or any(ord(c) < 32 for c in name):
+            raise HTTPException(400, 'A valid filename is required')
+        extension = Path(name).suffix.lower()
+        if extension not in MIME_TYPES:
+            raise HTTPException(415, 'Supported file types: PDF, DOCX, TXT, MD')
+        mime = (upload.content_type or '').split(';', 1)[0].lower()
+        if mime and mime not in MIME_TYPES[extension] | {'application/octet-stream'}:
+            raise HTTPException(415, 'Content type does not match the supported file extension')
+        return name, extension
+
+    async def _save_upload(self, upload, extension):
+        path = self.upload_dir / f'{uuid.uuid4().hex}{extension}'
+        size = 0
+        digest = hashlib.sha256()
         try:
-            doc = Document(file_path)
-            text = ""
-            for paragraph in doc.paragraphs:
-                text += paragraph.text + "\n"
-            return text
-        except Exception as e:
-            raise HTTPException(status_code=400, detail=f"Error processing DOCX: {str(e)}")
-    
-    def extract_text_from_txt(self, file_path: str) -> str:
-        """Extract text from TXT file."""
+            await upload.seek(0)
+            async with aiofiles.open(path, 'xb') as handle:
+                while True:
+                    part = await upload.read(64 * 1024)
+                    if not part:
+                        break
+                    size += len(part)
+                    if size > self.config.max_upload_bytes:
+                        raise HTTPException(413, 'File exceeds MAX_UPLOAD_BYTES')
+                    digest.update(part)
+                    await handle.write(part)
+            if size == 0:
+                raise HTTPException(400, 'The uploaded file is empty')
+            return path, digest.hexdigest()
+        except BaseException:
+            path.unlink(missing_ok=True)
+            raise
+
+    def extract_segments(self, path, extension):
+        """Preserve source locations before splitting; no original file retention."""
+        segments = []
+        chars = 0
+
+        def add(text, **metadata):
+            nonlocal chars
+            text = text or ''
+            chars += len(text)
+            if chars > self.config.max_extracted_chars:
+                raise HTTPException(413, 'Extracted text exceeds MAX_EXTRACTED_CHARS')
+            if text.strip():
+                segments.append(Chunk(page_content=text, metadata=metadata))
+
         try:
-            with open(file_path, 'r', encoding='utf-8') as file:
-                return file.read()
-        except UnicodeDecodeError:
-            # Try with different encoding if UTF-8 fails
-            with open(file_path, 'r', encoding='latin-1') as file:
-                return file.read()
-        except Exception as e:
-            raise HTTPException(status_code=400, detail=f"Error processing TXT: {str(e)}")
-    
-    def extract_text_from_file(self, file_path: str, filename: str) -> str:
-        """Extract text from file based on its extension."""
-        file_extension = Path(filename).suffix.lower()
-        
-        if file_extension == '.pdf':
-            return self.extract_text_from_pdf(file_path)
-        elif file_extension == '.docx':
-            return self.extract_text_from_docx(file_path)
-        elif file_extension in ['.txt', '.md']:
-            return self.extract_text_from_txt(file_path)
-        else:
-            raise HTTPException(
-                status_code=400, 
-                detail=f"Unsupported file type: {file_extension}. Supported types: PDF, DOCX, TXT, MD"
-            )
-    
-    def create_documents_from_text(self, text: str, filename: str) -> List[LangchainDocument]:
-        """Split text into chunks and create LangChain documents."""
-        chunks = self.text_splitter.split_text(text)
-        documents = []
-        
-        for i, chunk in enumerate(chunks):
-            doc = LangchainDocument(
-                page_content=chunk,
-                metadata={
-                    "source": filename,
-                    "chunk_id": i,
-                    "document_type": "uploaded_document"
-                }
-            )
-            documents.append(doc)
-        
-        return documents
-    
-    def create_user_vectorstore(self, user_id: str) -> str:
-        """Create a user-specific vector store directory."""
-        user_vectorstore_dir = Path(f"data/user_vectorstores/{user_id}")
-        user_vectorstore_dir.mkdir(parents=True, exist_ok=True)
-        return str(user_vectorstore_dir)
-    
-    async def process_and_store_document(self, upload_file: UploadFile, user_id: Optional[str] = None) -> dict:
-        """Process uploaded document and add to vector store."""
-        try:
-            # Validate file type
-            allowed_extensions = ['.pdf', '.docx', '.txt', '.md']
-            file_extension = Path(upload_file.filename).suffix.lower()
-            
-            if file_extension not in allowed_extensions:
-                raise HTTPException(
-                    status_code=400,
-                    detail=f"File type {file_extension} not supported. Allowed types: {', '.join(allowed_extensions)}"
-                )
-            
-            # Save uploaded file
-            file_path = await self.save_upload_file(upload_file)
-            
-            try:
-                # Extract text from file
-                text = self.extract_text_from_file(file_path, upload_file.filename)
-                
-                if not text.strip():
-                    raise HTTPException(status_code=400, detail="No text content found in the file")
-                
-                # Create documents
-                documents = self.create_documents_from_text(text, upload_file.filename)
-                
-                # Determine vector store path
-                if user_id:
-                    vectorstore_path = self.create_user_vectorstore(user_id)
+            if extension == '.pdf':
+                from PyPDF2 import PdfReader
+                with path.open('rb') as handle:
+                    reader = PdfReader(handle)
+                    if reader.is_encrypted:
+                        raise HTTPException(400, 'Encrypted PDFs are not supported')
+                    if len(reader.pages) > self.config.max_document_pages:
+                        raise HTTPException(413, 'PDF exceeds MAX_DOCUMENT_PAGES')
+                    for number, page in enumerate(reader.pages, 1):
+                        text = page.extract_text() if '/Contents' in page else ''
+                        add(text, page=number)
+            elif extension == '.docx':
+                from docx import Document
+                from docx.table import Table
+                from docx.text.paragraph import Paragraph
+                with zipfile.ZipFile(path) as archive:
+                    entries = archive.infolist()
+                    if len(entries) > self.config.max_docx_archive_entries or sum(e.file_size for e in entries) > self.config.max_docx_uncompressed_bytes:
+                        raise HTTPException(413, 'DOCX archive exceeds extraction limits')
+                doc = Document(path)
+                section = ''
+                paragraph_index = table_index = 0
+                for element in doc.element.body:
+                    if element.tag.endswith('}p'):
+                        paragraph_index += 1
+                        paragraph = Paragraph(element, doc)
+                        if paragraph.style and paragraph.style.name.startswith('Heading'):
+                            section = paragraph.text
+                        add(paragraph.text, paragraph=paragraph_index, section=section)
+                    elif element.tag.endswith('}tbl'):
+                        table_index += 1
+                        table = Table(element, doc)
+                        add('\n'.join(' | '.join(c.text for c in row.cells) for row in table.rows),
+                            table=table_index, section=section)
+            else:
+                data = path.read_bytes()
+                if data.startswith((b'\xff\xfe', b'\xfe\xff')):
+                    text, encoding = data.decode('utf-16'), 'utf-16'
                 else:
-                    # Use default augmented vectorstore
-                    vectorstore_path = self.config.data_dir
-                
-                # Get embeddings
-                embeddings = self.get_embeddings()
-                
-                # Load existing vectorstore or create new one
+                    try:
+                        text, encoding = data.decode('utf-8-sig'), 'utf-8'
+                    except UnicodeDecodeError:
+                        text, encoding = data.decode('latin-1'), 'latin-1'
+                if any(ord(c) < 32 and c not in '\n\r\t\f' for c in text):
+                    raise HTTPException(400, 'File contains binary or unsupported control data')
+                if extension == '.md':
+                    section, lines, fenced = '', [], False
+                    for line in text.splitlines(keepends=True):
+                        if line.lstrip().startswith(('```', '~~~')):
+                            fenced = not fenced
+                        heading = re.match(r'^ {0,3}#{1,6}\s+(.+)', line) if not fenced else None
+                        if heading:
+                            add(''.join(lines), section=section, encoding=encoding)
+                            section, lines = heading.group(1).strip(), []
+                        lines.append(line)
+                    add(''.join(lines), section=section, encoding=encoding)
+                else:
+                    add(text, encoding=encoding)
+        except HTTPException:
+            raise
+        except Exception:
+            raise HTTPException(400, 'Cannot extract this document; it may be corrupt or unsupported') from None
+        if not segments:
+            raise HTTPException(400, 'No extractable text found; scanned PDFs require OCR, which is not supported yet')
+        return segments
+
+    @staticmethod
+    def _delete_ids(store, ids):
+        for start in range(0, len(ids), 128):
+            store.delete(ids=ids[start:start + 128])
+
+    def _cleanup_retired(self, store, record):
+        self._delete_ids(store, record.get('retired_ids', []))
+        record['retired_ids'] = []
+        store.catalog.write(record)
+
+    def _adopt_legacy(self, store, owner):
+        """Attach identities to historical chunks without deleting or re-embedding."""
+        result = store.get(include=['metadatas'])
+        groups = {}
+        for chunk_id, metadata in zip(result['ids'], result['metadatas']):
+            metadata = metadata or {}
+            if 'document_id' not in metadata:
+                groups.setdefault(metadata.get('source', 'legacy-document'), []).append((chunk_id, metadata))
+        for source, entries in groups.items():
+            document_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f'legacy:{owner}:{source}'))
+            record = store.catalog.get(document_id)
+            if record is None:
+                record = dict(document_id=document_id, owner_id=owner, filename=str(source),
+                              content_hash=None, file_type=Path(str(source)).suffix.lower(),
+                              status='ready', generation='legacy', pipeline_hash=None,
+                              chunk_ids=[entry[0] for entry in entries], retired_ids=[],
+                              created_at=now(), updated_at=now(), last_error=None, legacy=True)
+                store.catalog.write(record)
+            # Persist the original IDs before updating metadata so interrupted
+            # adoption and deletion remain recoverable without losing old chunks.
+            for start in range(0, len(entries), 128):
+                batch = entries[start:start + 128]
+                store._collection.update(ids=[e[0] for e in batch], metadatas=[
+                    {**e[1], 'document_id': document_id, 'generation': 'legacy', 'owner_id': owner} for e in batch])
+
+    def _recover(self, store):
+        for attempt in store.catalog.attempts():
+            record = store.catalog.get(attempt['document_id'])
+            self._delete_ids(store, attempt['chunk_ids'])
+            if record:
+                if record['status'] == 'processing':
+                    record.update(status='failed', last_error=record.get('last_error') or 'interrupted_processing', updated_at=now())
+                store.catalog.write(record, attempt=None)
+        for record in store.catalog.all():
+            if record['status'] == 'deleting':
+                self._delete_ids(store, record['chunk_ids'] + record.get('retired_ids', []))
+                store.catalog.remove(record['document_id'])
+            elif record.get('retired_ids'):
+                self._cleanup_retired(store, record)
+
+    def _response(self, record, duplicate=False):
+        return dict(status='success', message='Document already indexed' if duplicate else 'Document indexed',
+                    document_id=record['document_id'], document_name=record['filename'],
+                    chunks_created=0 if duplicate else len(record['chunk_ids']),
+                    chunks=len(record['chunk_ids']), duplicate=duplicate,
+                    processing_status=record['status'], cleanup_pending=bool(record.get('retired_ids')))
+
+    def _index_saved(self, path, digest, filename, extension, owner, directory, replace_id):
+        store = self._store(directory)
+        with store.catalog.mutation():
+            self._adopt_legacy(store, owner)
+            self._recover(store)
+            records = store.catalog.all(owner)
+            previous = store.catalog.get(replace_id) if replace_id else None
+            if replace_id and (not previous or previous['owner_id'] != owner):
+                raise HTTPException(404, 'Document not found')
+            matching = next((r for r in records if r['content_hash'] == digest and r['file_type'] == extension and r['status'] == 'ready'), None)
+            if matching:
+                if replace_id and matching['document_id'] != replace_id:
+                    raise HTTPException(409, 'This content is already indexed as another document')
+                if matching['pipeline_hash'] == self.pipeline_hash:
+                    return self._response(matching, duplicate=True)
+                if not replace_id:
+                    raise HTTPException(409, 'Index settings changed; replace this document by ID to reindex it')
+            if not replace_id:
+                previous = next((r for r in records if r['content_hash'] == digest and r['file_type'] == extension and r['status'] == 'failed'), None)
+            document_id = previous['document_id'] if previous else str(uuid.uuid5(uuid.NAMESPACE_URL, f'{owner}:{digest}:{extension}'))
+            sequence = 0
+            while not previous and store.catalog.get(document_id):
+                sequence += 1
+                document_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f'{owner}:{digest}:{extension}:{sequence}'))
+            generation = hashlib.sha256((digest + self.pipeline_hash).encode()).hexdigest()[:32]
+            record = previous or dict(document_id=document_id, owner_id=owner, filename=filename,
+                                     content_hash=digest, file_type=extension, status='processing',
+                                     generation=generation, pipeline_hash=self.pipeline_hash,
+                                     chunk_ids=[], retired_ids=[], created_at=now(), updated_at=now(),
+                                     last_error=None, legacy=False)
+            attempt = dict(document_id=document_id, generation=generation, chunk_ids=[])
+            store.catalog.write(record, attempt=attempt)
+            try:
+                segments = self.extract_segments(path, extension)
+                chunks = []
+                for segment in segments:
+                    for text in self.text_splitter.split_text(segment.page_content):
+                        index = len(chunks)
+                        if index >= self.config.max_document_chunks:
+                            raise HTTPException(413, 'Document exceeds MAX_DOCUMENT_CHUNKS')
+                        chunk_id = f'{document_id}:{generation}:{index}'
+                        chunks.append(Chunk(id=chunk_id, page_content=text, metadata={
+                            **segment.metadata, 'source': filename, 'document_id': document_id,
+                            'generation': generation, 'owner_id': owner, 'chunk_id': index,
+                            'file_type': extension, 'document_type': 'uploaded_document'}))
+                attempt['chunk_ids'] = [c.id for c in chunks]
+                store.catalog.write(record, attempt=attempt)
+                index_store = self._store(directory, indexing=True)
+                for start in range(0, len(chunks), 128):
+                    batch = chunks[start:start + 128]
+                    index_store.add_documents(batch, ids=[c.id for c in batch])
+                retired = record['chunk_ids'] + record.get('retired_ids', [])
+                published = dict(record, filename=filename, content_hash=digest, file_type=extension,
+                                 status='ready', generation=generation, pipeline_hash=self.pipeline_hash,
+                                 chunk_ids=attempt['chunk_ids'], retired_ids=retired,
+                                 updated_at=now(), last_error=None, legacy=False)
+                store.catalog.write(published, attempt=None)
+            except Exception as exc:
+                record.update(last_error='invalid_document' if isinstance(exc, HTTPException) else 'indexing_failed', updated_at=now())
+                if record['status'] != 'ready':
+                    record['status'] = 'failed'
+                # Retain recovery intent if vector cleanup cannot finish now.
+                store.catalog.write(record)
                 try:
-                    vectorstore = Chroma(
-                        persist_directory=vectorstore_path,
-                        embedding_function=embeddings
-                    )
-                    
-                    # Add documents to vectorstore
-                    vectorstore.add_documents(documents)
-                    
-                    # Persist the vectorstore
-                    vectorstore.persist()
-                    
-                except Exception as vs_error:
-                    # If vectorstore doesn't exist, create it
-                    vectorstore = Chroma.from_documents(
-                        documents,
-                        embeddings,
-                        persist_directory=vectorstore_path
-                    )
-                
-                return {
-                    "status": "success",
-                    "message": f"Successfully processed {upload_file.filename}",
-                    "document_name": upload_file.filename,
-                    "chunks_created": len(documents),
-                    "vectorstore_path": vectorstore_path,
-                    "text_preview": text[:200] + "..." if len(text) > 200 else text
-                }
-                
+                    self._delete_ids(store, attempt['chunk_ids'])
+                    store.catalog.write(record, attempt=None)
+                except Exception:
+                    logger.warning('Index cleanup pending for document %s', document_id)
+                if isinstance(exc, HTTPException):
+                    raise
+                logger.warning('Indexing failed for document %s (%s)', document_id, type(exc).__name__)
+                raise HTTPException(503, 'Document indexing failed; retry the upload') from None
+            try:
+                self._cleanup_retired(store, published)
+            except Exception:
+                logger.warning('Retired vector cleanup pending for document %s', document_id)
+            return self._response(published)
+
+    async def process_and_store_document(self, upload_file: UploadFile, user_id=None, replace_id=None):
+        path = None
+        try:
+            owner, directory = self._scope(user_id)
+            filename, extension = self._filename(upload_file)
+            path, digest = await self._save_upload(upload_file, extension)
+            return await run_in_threadpool(self._index_saved, path, digest, filename, extension, owner, directory, replace_id)
+        except HTTPException:
+            raise
+        except sqlite3.OperationalError:
+            raise HTTPException(503, 'Document catalog is unavailable or busy; retry later') from None
+        except Exception:
+            raise HTTPException(503, 'Document storage is unavailable; retry later') from None
+        finally:
+            try:
+                if path:
+                    path.unlink(missing_ok=True)
             finally:
-                # Clean up uploaded file
-                if os.path.exists(file_path):
-                    os.remove(file_path)
-                    
+                await upload_file.close()
+
+    def list_user_documents(self, user_id):
+        owner, directory = self._scope(user_id)
+        if not directory.exists():
+            return []
+        try:
+            store = self._store(directory)
+            with store.catalog.mutation():
+                self._adopt_legacy(store, owner)
+                self._recover(store)
+                return [dict(document_id=r['document_id'], owner_id=r['owner_id'], name=r['filename'],
+                             content_hash=r['content_hash'], file_type=r['file_type'], status=r['status'],
+                             chunks=len(r['chunk_ids']), chunk_ids=r['chunk_ids'],
+                             created_at=r['created_at'], updated_at=r['updated_at'],
+                             last_error=r['last_error'], legacy=r.get('legacy', False),
+                             document_type='uploaded_document') for r in store.catalog.all(owner)]
         except HTTPException:
             raise
-        except Exception as e:
-            raise HTTPException(status_code=500, detail=f"Error processing document: {str(e)}")
-    
-    def list_user_documents(self, user_id: str) -> List[dict]:
-        """List documents in user's vector store."""
-        user_vectorstore_path = Path(f"data/user_vectorstores/{user_id}")
-        
-        if not user_vectorstore_path.exists():
-            return []
-        
+        except Exception:
+            raise HTTPException(503, 'Document catalog or vector storage is unavailable') from None
+
+    def delete_user_document(self, user_id, document_id):
+        owner, directory = self._scope(user_id)
+        if not directory.exists():
+            raise HTTPException(404, 'Document not found')
         try:
-            vectorstore = Chroma(
-                persist_directory=str(user_vectorstore_path),
-                embedding_function=self.get_embeddings()
-            )
-            
-            # Get all documents
-            collection = vectorstore._collection
-            results = collection.get()
-            
-            # Extract unique document sources
-            documents = {}
-            for metadata in results.get('metadatas', []):
-                if metadata and 'source' in metadata:
-                    source = metadata['source']
-                    if source not in documents:
-                        documents[source] = {
-                            "name": source,
-                            "chunks": 0,
-                            "document_type": metadata.get('document_type', 'unknown')
-                        }
-                    documents[source]["chunks"] += 1
-            
-            return list(documents.values())
-            
-        except Exception as e:
-            return []
-    
-    def delete_user_document(self, user_id: str, document_name: str) -> dict:
-        """Delete a specific document from user's vector store."""
-        user_vectorstore_path = Path(f"data/user_vectorstores/{user_id}")
-        
-        if not user_vectorstore_path.exists():
-            raise HTTPException(status_code=404, detail="User vector store not found")
-        
-        try:
-            vectorstore = Chroma(
-                persist_directory=str(user_vectorstore_path),
-                embedding_function=self.get_embeddings()
-            )
-            
-            # Get collection and delete documents by source
-            collection = vectorstore._collection
-            
-            # Find documents with matching source
-            results = collection.get(where={"source": document_name})
-            
-            if not results.get('ids'):
-                raise HTTPException(status_code=404, detail="Document not found")
-            
-            # Delete the documents
-            collection.delete(ids=results['ids'])
-            
-            return {
-                "status": "success",
-                "message": f"Successfully deleted {document_name}",
-                "deleted_chunks": len(results['ids'])
-            }
-            
+            store = self._store(directory)
+            with store.catalog.mutation():
+                self._adopt_legacy(store, owner)
+                record = store.catalog.get(document_id)
+                if not record or record['owner_id'] != owner:
+                    raise HTTPException(404, 'Document not found')
+                count = len(record['chunk_ids'])
+                store.catalog.mark_deleting([record])
+                self._recover(store)
+                return dict(status='success', document_id=document_id, deleted_chunks=count, message='Document deleted')
         except HTTPException:
             raise
-        except Exception as e:
-            raise HTTPException(status_code=500, detail=f"Error deleting document: {str(e)}")
+        except Exception:
+            raise HTTPException(503, 'Deletion is pending; retry by document ID') from None
+
+    def clear_user_documents(self, user_id):
+        owner, directory = self._scope(user_id)
+        if not directory.exists():
+            return dict(status='success', deleted_documents=0, message='Knowledge base is empty')
+        try:
+            store = self._store(directory)
+            with store.catalog.mutation():
+                self._adopt_legacy(store, owner)
+                records = store.catalog.all(owner)
+                store.catalog.mark_deleting(records)
+                self._recover(store)
+                return dict(status='success', deleted_documents=len(records), message='Knowledge base cleared')
+        except Exception:
+            raise HTTPException(503, 'Clear operation is pending; retry to finish cleanup') from None

@@ -1,9 +1,9 @@
-from typing import List
-from pydantic import BaseModel, Field
+from typing import List, Literal
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 
 class ChatMessage(BaseModel):
-    role: str = Field(
+    role: Literal['user', 'assistant', 'system'] = Field(
         ...,
         title="Message Role",
         description="Role of the sender of the message, typically 'user' or 'system'.",
@@ -13,8 +13,15 @@ class ChatMessage(BaseModel):
         ...,
         title="Message Content",
         description="The actual content of the message.",
-        example="What is Conda?"
+        example="What is Conda?", min_length=1, max_length=10000
     )
+
+    @field_validator('content')
+    @classmethod
+    def nonblank(cls, value):
+        if not value.strip():
+            raise ValueError('Message cannot be blank')
+        return value
 
     class Config:
         json_schema_extra = {
@@ -42,6 +49,12 @@ class ChatRequest(BaseModel):
         ]
     )
 
+    @model_validator(mode='after')
+    def validate_messages(self):
+        if not self.messages or len(self.messages) > 50 or self.messages[-1].role != 'user':
+            raise ValueError('Provide 1–50 messages ending with a user message')
+        return self
+
     class Config:
         json_schema_extra = {
             "example": {
@@ -59,7 +72,22 @@ class ChatRequest(BaseModel):
         }
 
 
+class EvidenceSource(BaseModel):
+    citation_id: str
+    document_id: str | None = None
+    filename: str
+    chunk_id: str
+    page: int | None = None
+    section: str | None = None
+    passage: str
+    distance: float
+
+
 class ChatResponse(BaseModel):
+    provider: str = ''
+    model: str = ''
+    sources: List[EvidenceSource] = Field(default_factory=list)
+    citations: List[str] = Field(default_factory=list)
     messages: List[ChatMessage] = Field(
         ...,
         title="Messages",

@@ -1,6 +1,6 @@
 
-from langchain.schema import HumanMessage, SystemMessage
-from langchain.prompts import ChatPromptTemplate
+from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.prompts import ChatPromptTemplate
 from ragchallenge.api.llm import LLM
 from ragchallenge.api.interfaces.paraphraser import QueryParaphraser
 

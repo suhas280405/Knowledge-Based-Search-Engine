@@ -1,32 +1,42 @@
 [tool.poetry]
 name = "ragchallenge"
 version = "0.1.0"
-description = "Your task is to design and implement a data pipeline that processes technical documentation and uses RAG to let people ask questions on how to perform some of these technical tasks."
-authors = ["Julian Schelb <julian.schelb@uni-konstanz.de>"]
+description = "Document ingestion and retrieval-augmented question answering."
+authors = ["Venkata Suhas Boddu"]
 readme = "README.md"
+packages = [{include = "ragchallenge", from = "src"}]
 
 [tool.poetry.dependencies]
-python = ">=3.10,<3.15"
-langchain = "^0.3.0"
-transformers = "^4.44.2"
-torch = "^2.4.1"
-fastapi = {extras = ["standard"], version = "^0.114.2"}
-annoy = "^1.17.3"
-pandas = "^2.2.2"
-numpy = "^1.26.0"
-datasets = "^3.0.0"
-langchain-community = "^0.3.0"
-unstructured = {extras = ["md"], version = "^0.18.0"}
-sentence-transformers = "^5.1.0"
-sentencepiece = "^0.2.0"
-faiss-cpu = "^1.8.0.post1"
-uvicorn = "^0.30.6"
-pydantic-settings = "^2.5.2"
-gradio = "^4.44.0"
-langchain-huggingface = "^0.1.0"
-langchain-chroma = "^0.1.4"
-
+# Windows restoration baseline; verify other Python minors separately.
+python = ">=3.12,<3.13"
+fastapi = {extras = ["standard"], version = "0.119.1"}
+uvicorn = "0.38.0"
+pydantic-settings = "2.11.0"
+pydantic = "2.11.10"
+starlette = "0.48.0"
+python-multipart = "0.0.20"
+langchain-core = "1.0.0"
+langchain-community = "0.4"
+langchain-text-splitters = "1.0.0"
+langchain-google-genai = "3.0.0"
+langchain-huggingface = "1.0.0"
+langchain-chroma = "1.0.0"
+chromadb = "1.2.1"
+httpx = "0.28.1"
+transformers = "4.57.1"
+torch = "2.9.0"
+sentence-transformers = "5.1.2"
+sentencepiece = "0.2.1"
+numpy = "2.2.6"
+gradio = "5.49.1"
+PyPDF2 = "3.0.1"
+python-docx = "1.2.0"
+aiofiles = "24.1.0"
+requests = "2.34.2"
+# Keep the Google integration compatible with Chroma's telemetry stack.
+google-api-core = "2.28.1"
+opentelemetry-api = "1.38.0"
 
 [build-system]
-requires = ["poetry-core"]
+requires = ["poetry-core>=2.0,<3"]
 build-backend = "poetry.core.masonry.api"

@@ -1,9 +1,7 @@
 import os
 from typing import List
-from langchain.prompts import ChatPromptTemplate
-from langchain.schema import SystemMessage, HumanMessage
-from langchain_huggingface import ChatHuggingFace
-from langchain_huggingface import HuggingFaceEndpoint
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.messages import SystemMessage, HumanMessage
 
 
 class HypotheticalQuestionGenerator:
@@ -50,6 +48,7 @@ class HypotheticalQuestionGenerator:
 
 # Example usage of the class
 if __name__ == "__main__":
+    from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
     # Define the prompt template to generate hypothetical questions
     messages_hypothetical = [
         SystemMessage(

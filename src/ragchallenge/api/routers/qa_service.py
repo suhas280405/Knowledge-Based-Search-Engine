@@ -2,7 +2,9 @@
 from ragchallenge.api.rag import get_rag_model, get_user_rag_model, get_combined_rag_model
 from fastapi import APIRouter, HTTPException, Query
 from ragchallenge.api.schemas.messages import ChatResponse, ChatRequest, ChatMessage
-from typing import Optional
+from typing import Optional, Literal
+from ragchallenge.api.llm import ModelUnavailableError, get_answer_llm
+from ragchallenge.api.config import settings
 
 router = APIRouter(responses={404: {"description": "Not Found"}})
 
@@ -11,10 +13,11 @@ router = APIRouter(responses={404: {"description": "Not Found"}})
 
 
 @router.post("/generate-answer", response_model=ChatResponse)
-async def generate_answer(
+def generate_answer(
     request: ChatRequest, 
     user_id: Optional[str] = Query(None, description="User ID for personal knowledge base"),
-    use_combined: bool = Query(False, description="Search both personal and default knowledge base")
+    use_combined: bool = Query(False, description="Search both personal and default knowledge base"),
+    provider: Optional[Literal["google", "groq"]] = Query(None)
 ):
     """Generate an answer to a question and append it as the last message. Uses RAG, query expansion, and hypothetical question generation."""
     try:
@@ -29,38 +32,48 @@ async def generate_answer(
         else:
             rag_model = get_rag_model()
         
-        response = rag_model.answer_question(user_message)
-        request.messages.append(ChatMessage(role="system", content=response.get("answer")))
+        response = rag_model.answer_question(user_message, model=get_answer_llm(provider)) if provider else rag_model.answer_question(user_message)
+        request.messages.append(ChatMessage(role="assistant", content=response.get("answer")))
 
         # Return the updated messages list with the generated answer appended
         return ChatResponse(
+            provider=provider or settings.llm_provider,
+            model=settings.groq_chat_model if provider == "groq" else settings.chat_model if (provider or settings.llm_provider) == "google" else "mock",
             messages=request.messages, 
             questions=response.get("question"), 
             documents=response.get("documents"),
+            sources=response.get("sources", []), citations=response.get("citations", []),
             user_id=str(user_id) if user_id is not None else "",
             knowledge_base_type="personal" if user_id and not use_combined else "combined" if use_combined else "default"
         )
 
+    except ModelUnavailableError as e:
+        raise HTTPException(status_code=503, detail=str(e)) from None
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=503, detail="Question answering is temporarily unavailable") from None
 
 
 @router.post("/generate-answer-personal", response_model=ChatResponse)
-async def generate_answer_personal(request: ChatRequest, user_id: str):
+def generate_answer_personal(request: ChatRequest, user_id: str, provider: Optional[Literal["google", "groq"]] = Query(None)):
     """Generate an answer using only the user's personal knowledge base."""
     try:
         user_message = request.messages[-1].content
         rag_model = get_user_rag_model(user_id)
-        response = rag_model.answer_question(user_message)
-        request.messages.append(ChatMessage(role="system", content=response.get("answer")))
+        response = rag_model.answer_question(user_message, model=get_answer_llm(provider)) if provider else rag_model.answer_question(user_message)
+        request.messages.append(ChatMessage(role="assistant", content=response.get("answer")))
 
         return ChatResponse(
+            provider=provider or settings.llm_provider,
+            model=settings.groq_chat_model if provider == "groq" else settings.chat_model if (provider or settings.llm_provider) == "google" else "mock",
             messages=request.messages, 
             questions=response.get("question"), 
             documents=response.get("documents"),
+            sources=response.get("sources", []), citations=response.get("citations", []),
             user_id=user_id,
             knowledge_base_type="personal"
         )
 
+    except ModelUnavailableError as e:
+        raise HTTPException(status_code=503, detail=str(e)) from None
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=503, detail="Question answering is temporarily unavailable") from None

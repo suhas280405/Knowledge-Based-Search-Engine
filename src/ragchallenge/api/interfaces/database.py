@@ -2,36 +2,27 @@ import os
 import re
 from typing import List
 from langchain_community.document_loaders import DirectoryLoader, TextLoader
-from langchain.schema import Document
-from transformers import BertTokenizer
-from langchain.text_splitter import RecursiveCharacterTextSplitter
-from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_chroma import Chroma
+from langchain_core.documents import Document
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from ..config import settings
+from ..storage import get_embeddings, open_vectorstore
 
 
 class DocumentStore:
     """Class to load, process, split documents, and create a vector store."""
 
-    def __init__(self, model_name: str = "thenlper/gte-small", device="mps", persist_directory: str = "../data/vectorstore"):
-        """Initialize the DocumentStore class with an embedding model and Chroma vector store."""
-
-        # Initialize the HuggingFaceEmbeddings model
-        self.embedding_model = HuggingFaceEmbeddings(
-            # multi_process=True,
-            model_name=model_name,
-            model_kwargs={'device': device},
-            encode_kwargs={'normalize_embeddings': True},
-        )
-
-        # Initialize the Chroma vector store
-        self.vector_store = Chroma(
-            collection_name="documentation",
-            embedding_function=self.embedding_model,
-            persist_directory=persist_directory,
-        )
-
-        self.tokenizer = BertTokenizer.from_pretrained(
-            "bert-base-uncased", clean_up_tokenization_spaces=True)
+    def __init__(self, model_name=None, device=None, persist_directory=None, config=None):
+        self.config = config or settings
+        # Explicit legacy overrides still go through the same validated settings.
+        if model_name is not None or device is not None:
+            values = self.config.model_dump()
+            values.update(embedding_model=model_name or self.config.embedding_model,
+                          embedding_model_device=device or self.config.embedding_model_device)
+            self.config = type(self.config)(_env_file=None, **values)
+        self.embedding_model = get_embeddings(self.config)
+        self.vector_store = open_vectorstore(persist_directory or self.config.data_dir,
+                                             self.config, self.embedding_model)
+        self.tokenizer = None
 
     def validate_directory(self, directory_path: str) -> None:
         """Validate the directory path."""
@@ -120,6 +111,9 @@ class DocumentStore:
         return [doc for document in documents for doc in self.split_single_document(document, header)]
 
     def get_length(self, text: str) -> int:
+        if self.tokenizer is None:
+            from transformers import BertTokenizer
+            self.tokenizer = BertTokenizer.from_pretrained("bert-base-uncased", local_files_only=self.config.embedding_local_files_only)
         tokens = self.tokenizer.tokenize(text)
         return len(tokens)
 

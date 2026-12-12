@@ -3,6 +3,12 @@ Enhanced RAG GUI with Beautiful Chat Interface
 Premium design with modern UI, typography, and interactive elements.
 """
 
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from ragchallenge.api.config import settings
+
+from html import escape
 import gradio as gr
 import requests
 import json
@@ -12,7 +18,7 @@ import os
 from datetime import datetime
 
 # Configuration
-API_URL = "http://localhost:8082"
+API_URL = settings.api_base_url
 
 # Global user session
 user_session = {"user_id": str(uuid.uuid4())}
@@ -536,7 +542,7 @@ def clear_vectorstore(user_id: str = None) -> dict:
         user_id = user_session["user_id"]
     
     try:
-        response = requests.post(f"{API_URL}/documents/clear/{user_id}")
+        response = requests.post(f"{API_URL}/documents/clear/{user_id}", params={"confirm": True}, timeout=60)
         if response.status_code == 200:
             return response.json()
         else:
@@ -551,14 +557,14 @@ def format_chat_message(content: str, is_user: bool = True) -> str:
     if is_user:
         return f"""
         <div class="message user-message">
-            <div class="message-content">{content}</div>
+            <div class="message-content">{escape(content)}</div>
             <div class="message-time">{timestamp}</div>
         </div>
         """
     else:
         return f"""
         <div class="message assistant-message">
-            <div class="message-content">{content}</div>
+            <div class="message-content">{escape(content)}</div>
             <div class="message-time assistant-time">{timestamp}</div>
         </div>
         """
@@ -588,7 +594,7 @@ def ask_question_chat(question: str, chat_history: str, knowledge_base_type: str
         response = requests.post(
             f"{API_URL}/generate-answer",
             json={"messages": messages},
-            params=params
+            params=params, timeout=60
         )
         
         if response.status_code == 200:
@@ -597,7 +603,7 @@ def ask_question_chat(question: str, chat_history: str, knowledge_base_type: str
             # Extract answer
             answer = ""
             for msg in result.get("messages", []):
-                if msg.get("role") == "system":
+                if msg.get("role") == "assistant":
                     answer = msg.get("content", "")
             
             # Add assistant message to chat
@@ -605,7 +611,7 @@ def ask_question_chat(question: str, chat_history: str, knowledge_base_type: str
             
             # Format additional info
             questions = "\\n".join(result.get("questions", []))
-            documents = "\\n---\\n".join(result.get("documents", []))
+            documents = "\n\n".join(f"[{src['citation_id']}] {src['filename']} (page {src.get('page') or 'n/a'})\n{src['passage']}" for src in result.get("sources", []))
             kb_type = result.get("knowledge_base_type", knowledge_base_type)
             
             return new_chat, "", questions, documents, f"Knowledge Base: {kb_type}"
@@ -641,7 +647,7 @@ def handle_file_upload(file):
         return f"""
         <div class="status-success">
             <strong>✅ Upload Successful!</strong><br>
-            📄 <strong>Document:</strong> {result['document_name']}<br>
+            📄 <strong>Document:</strong> {escape(result['document_name'])}<br>
             📊 <strong>Chunks Created:</strong> {result['chunks_created']}<br>
             👤 <strong>User ID:</strong> {result['user_id']}
         </div>
@@ -705,7 +711,7 @@ def get_document_list_display():
     for doc in result["documents"]:
         docs_html += f"""
         <div class="document-item">
-            <div class="document-name">📄 {doc['name']}</div>
+            <div class="document-name">📄 {escape(doc['name'])}</div><div>Document ID: {doc['document_id']}</div><div>Status: {doc['status']}</div>
             <div class="document-meta">
                 📊 <strong>{doc['chunks']}</strong> chunks • 
                 🔧 Type: <strong>{doc['document_type']}</strong>
@@ -721,7 +727,7 @@ def handle_document_deletion(document_name):
         return """
         <div class="status-error">
             <strong>❌ Invalid Input</strong><br>
-            Please enter a document name to delete.
+            Please enter a document ID to delete.
         </div>
         """, ""
     
@@ -742,8 +748,10 @@ def handle_document_deletion(document_name):
         </div>
         """, get_document_list_display()
 
-def handle_vectorstore_clear():
+def handle_vectorstore_clear(confirmed=False):
     """Handle clearing the vectorstore with beautiful formatting."""
+    if not confirmed:
+        return "Confirm deletion using the checkbox first.", get_document_list_display()
     result = clear_vectorstore()
     
     if "error" in result:
@@ -959,8 +967,8 @@ def create_interface():
                         """)
                         
                         doc_to_delete = gr.Textbox(
-                            label="Document Name",
-                            placeholder="Enter exact document name...",
+                            label="Document ID",
+                            placeholder="Paste the document ID from the list...",
                             lines=1
                         )
                         delete_btn = gr.Button(
@@ -989,6 +997,7 @@ def create_interface():
                         </div>
                         """)
                         
+                        clear_confirm = gr.Checkbox(label="I confirm deletion of all my documents", value=False)
                         clear_btn = gr.Button(
                             "🧹 Clear All Documents",
                             variant="stop"
@@ -1038,6 +1047,7 @@ def create_interface():
         
         clear_btn.click(
             handle_vectorstore_clear,
+            inputs=[clear_confirm],
             outputs=[clear_result, doc_list]
         )
         
@@ -1059,8 +1069,8 @@ if __name__ == "__main__":
     # Create and launch the interface
     app = create_interface()
     app.launch(
-        server_name="127.0.0.1",
-        server_port=7860,
-        share=True,
+        server_name=settings.gui_host,
+        server_port=settings.gui_port,
+        share=settings.gui_share,
         show_error=True
     )

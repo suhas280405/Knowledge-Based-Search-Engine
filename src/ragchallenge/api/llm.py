@@ -1,140 +1,108 @@
-from langchain_google_genai import ChatGoogleGenerativeAI
-from ragchallenge.api.config import settings
-import os
+"""Lazy provider setup. Mock mode is explicit, never a failure fallback."""
+from functools import lru_cache
+import httpx
+from langchain_core.messages import AIMessage
+from langchain_core.runnables import RunnableLambda
+from .config import settings
 
-# ---------------------------- Load Model ---------------------------
+class ModelUnavailableError(RuntimeError):
+    pass
 
-# Set the Google API key
-os.environ["GOOGLE_API_KEY"] = settings.google_api_key
+def get_llm(config=None):
+    config = config or settings
+    return _build_llm(config.llm_provider, config.chat_model, config.google_api_key,
+                      config.llm_temperature, config.llm_max_output_tokens,
+                      config.llm_timeout, config.llm_max_retries)
 
-# Parameters for generation (you can adjust these as needed)
-generation_params = {
-    "temperature": 0.7,
-    "max_output_tokens": 2048,
-    "top_p": 0.9,
-}
 
-# Try to initialize Gemini LLM
-print("🔄 Initializing Gemini LLM...")
+@lru_cache(maxsize=4)
+def _build_llm(provider, model, api_key, temperature, max_output_tokens, timeout, max_retries):
+    if provider == 'mock':
+        from langchain_core.language_models.fake_chat_models import FakeListChatModel
+        return FakeListChatModel(responses=['[MOCK MODE] This is a development response, not an AI-generated answer.'])
+    key = api_key.get_secret_value().strip()
+    if not key or key.lower().startswith(('your_', 'replace_', 'changeme')):
+        raise ModelUnavailableError('Set GOOGLE_API_KEY or explicitly use LLM_PROVIDER=mock for offline development.')
+    try:
+        from langchain_google_genai import ChatGoogleGenerativeAI
+        return ChatGoogleGenerativeAI(model=model, google_api_key=key,
+            temperature=temperature, max_output_tokens=max_output_tokens,
+            timeout=timeout, max_retries=max_retries)
+    except ImportError:
+        raise ModelUnavailableError('Gemini integration is missing; install the declared project dependencies.') from None
+    except Exception:
+        raise ModelUnavailableError('Gemini initialization failed. Check provider/model configuration; no mock fallback was used.') from None
 
-# Create a simple mock LLM for testing that matches LangChain interface
-from langchain_core.language_models.base import BaseLanguageModel
-from langchain_core.messages import BaseMessage, AIMessage
-from langchain_core.outputs import LLMResult, Generation
-from typing import List, Any, Optional
+def invoke_llm(value):
+    model = get_llm()
+    try:
+        return model.invoke(value)
+    except Exception:
+        raise ModelUnavailableError('Gemini request failed or timed out. Check credentials, model access, and connectivity.') from None
 
-class MockLLM(BaseLanguageModel):
-    # Implement required abstract methods
-    def _generate(self, messages: List[BaseMessage], stop: Optional[List[str]] = None, **kwargs: Any) -> LLMResult:
-        # Extract content from messages to understand context
-        context = ""
-        user_question = ""
-        
-        for message in messages:
-            if hasattr(message, 'content'):
-                content = message.content
-                if "context" in content.lower() and len(content) > 100:
-                    # Extract context from RAG
-                    context = content
-                elif len(content) < 500:  # Assume shorter messages are questions
-                    user_question = content
-        
-        if not user_question and messages:
-            user_question = messages[-1].content if hasattr(messages[-1], 'content') else "Unknown question"
-        
-        # Create a generic mock response based on context
-        if context:
-            mock_response = f"""Based on the retrieved document context, here's the answer to your question: "{user_question}"
+async def ainvoke_llm(value):
+    model = get_llm()
+    try:
+        return await model.ainvoke(value)
+    except Exception:
+        raise ModelUnavailableError('Gemini request failed or timed out. Check credentials, model access, and connectivity.') from None
 
-**Answer:**
-The RAG system has successfully retrieved relevant information from your uploaded documents. 
+LLM = RunnableLambda(invoke_llm, afunc=ainvoke_llm)
 
-**Context Summary:**
-{context[:500]}{'...' if len(context) > 500 else ''}
 
-**Note:** This is a mock response. For AI-powered answers using Google Gemini, please ensure your Google API key is properly configured in the `.env` file.
+def invoke_groq(value):
+    key = settings.groq_api_key.get_secret_value().strip()
+    if not key:
+        raise ModelUnavailableError('Set GROQ_API_KEY to use Groq answers.')
+    messages = value.to_messages()
+    roles = {'system': 'system', 'human': 'user', 'ai': 'assistant'}
+    payload = dict(model=settings.groq_chat_model,
+        messages=[{'role': roles[m.type], 'content': m.content} for m in messages],
+        temperature=settings.llm_temperature, max_completion_tokens=settings.llm_max_output_tokens)
+    if settings.groq_chat_model.startswith('openai/gpt-oss-'):
+        payload['reasoning_effort'] = 'low'
+    for attempt in range(settings.llm_max_retries + 1):
+        try:
+            response = httpx.post('https://api.groq.com/openai/v1/chat/completions',
+                headers={'Authorization': f'Bearer {key}'}, json=payload, timeout=settings.llm_timeout)
+            if response.status_code == 429 or response.status_code >= 500:
+                if attempt < settings.llm_max_retries:
+                    continue
+            response.raise_for_status()
+            content = response.json()['choices'][0]['message']['content']
+            if not isinstance(content, str) or not content.strip():
+                raise ValueError('Empty answer')
+            return AIMessage(content=content)
+        except httpx.TransportError:
+            if attempt < settings.llm_max_retries:
+                continue
+            raise ModelUnavailableError('Groq connection failed or timed out. Please retry.') from None
+        except httpx.HTTPStatusError as exc:
+            if exc.response.status_code == 429:
+                raise ModelUnavailableError('Groq rate limit reached. Please retry shortly.') from None
+            raise ModelUnavailableError(f'Groq request failed (HTTP {exc.response.status_code}). Check key and model access.') from None
+        except (KeyError, IndexError, TypeError, ValueError):
+            raise ModelUnavailableError('Groq returned an empty or invalid answer. Please retry or select another chat model.') from None
+        except Exception:
+            pass
+        raise ModelUnavailableError('Groq generation failed. Check the key, model access, quota, and connectivity.') from None
 
-To get full AI-generated responses:
-1. Set `GOOGLE_API_KEY` in your `.env` file
-2. Restart the application
-3. The system will automatically use Google Gemini for intelligent responses
 
-The RAG pipeline is working correctly - documents are being retrieved based on your query."""
-        else:
-            mock_response = f"""I received your question: "{user_question}"
+GROQ_LLM = RunnableLambda(invoke_groq)
 
-However, I don't have sufficient context from the documents to provide a detailed answer. This could mean:
 
-1. No documents have been uploaded yet
-2. The uploaded documents don't contain information related to your query
-3. The query expansion didn't find relevant chunks
-
-**Note:** This is a mock LLM response. For better results:
-- Ensure documents are uploaded via the `/documents/upload` endpoint
-- Verify your Google API key is configured for Gemini integration
-- Try rephrasing your question to match document content
-
-The system is ready to process your documents once they are uploaded."""
-        
-        generation = Generation(text=mock_response)
-        return LLMResult(generations=[[generation]])
-    
-    def invoke(self, input_data, config=None, **kwargs):
-        if isinstance(input_data, str):
-            from langchain_core.messages import HumanMessage
-            messages = [HumanMessage(content=input_data)]
-        elif isinstance(input_data, list):
-            messages = input_data
-        elif isinstance(input_data, dict):
-            # Handle prompt template format
-            content = str(input_data)
-            from langchain_core.messages import HumanMessage
-            messages = [HumanMessage(content=content)]
-        else:
-            messages = [input_data]
-        
-        result = self._generate(messages, **kwargs)
-        return AIMessage(content=result.generations[0][0].text)
-    
-    @property
-    def _llm_type(self) -> str:
-        return "mock_llm"
-    
-    # Implement required abstract methods
-    def generate_prompt(self, prompts: List[str], stop: Optional[List[str]] = None, **kwargs: Any) -> LLMResult:
-        from langchain_core.messages import HumanMessage
-        messages = [HumanMessage(content=prompts[0])]
-        return self._generate(messages, stop, **kwargs)
-    
-    def predict(self, text: str, *, stop: Optional[List[str]] = None, **kwargs: Any) -> str:
-        from langchain_core.messages import HumanMessage
-        result = self._generate([HumanMessage(content=text)], stop, **kwargs)
-        return result.generations[0][0].text
-    
-    def predict_messages(self, messages: List[BaseMessage], *, stop: Optional[List[str]] = None, **kwargs: Any) -> BaseMessage:
-        result = self._generate(messages, stop, **kwargs)
-        return AIMessage(content=result.generations[0][0].text)
-    
-    # Async methods (simple implementations)
-    async def agenerate_prompt(self, prompts: List[str], stop: Optional[List[str]] = None, **kwargs: Any) -> LLMResult:
-        return self.generate_prompt(prompts, stop, **kwargs)
-    
-    async def apredict(self, text: str, *, stop: Optional[List[str]] = None, **kwargs: Any) -> str:
-        return self.predict(text, stop=stop, **kwargs)
-    
-    async def apredict_messages(self, messages: List[BaseMessage], *, stop: Optional[List[str]] = None, **kwargs: Any) -> BaseMessage:
-        return self.predict_messages(messages, stop=stop, **kwargs)
-
-# Try to create the Google Gemini LLM, fallback to mock if it fails
-try:
-    LLM = ChatGoogleGenerativeAI(
-        model=settings.chat_model,
-        google_api_key=settings.google_api_key,
-        **generation_params,
-    )
-    print(f"✅ Successfully initialized Gemini LLM: {settings.chat_model}")
-except Exception as e:
-    print(f"❌ Warning: Could not initialize Gemini LLM: {e}")
-    print("🔄 Falling back to mock LLM...")
-    LLM = MockLLM()
-    print(f"✅ Mock LLM initialized as fallback")
+def get_answer_llm(provider):
+    if provider == 'google':
+        # Explicit provider selection is independent of the development mock setting.
+        def invoke_google(value):
+            config = settings.model_copy(update={'llm_provider': 'google'})
+            try:
+                return get_llm(config).invoke(value)
+            except ModelUnavailableError:
+                raise
+            except Exception:
+                raise ModelUnavailableError('Gemini generation failed. Check provider configuration and connectivity.') from None
+        return RunnableLambda(invoke_google)
+    if provider == 'groq':
+        return GROQ_LLM
+    raise ValueError('Unsupported answer provider')

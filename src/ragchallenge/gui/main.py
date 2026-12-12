@@ -1,8 +1,13 @@
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from ragchallenge.api.config import settings
+
 import gradio as gr
 import requests
 
 # API endpoint URL
-API_URL = "http://localhost:8081/generate-answer"
+API_URL = settings.api_base_url + "/generate-answer"
 
 
 def prepare_request_payload(message, history):
@@ -64,4 +69,4 @@ demo = gr.ChatInterface(
 
 # Launch the Gradio interface
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(server_name=settings.gui_host, server_port=settings.gui_port, share=settings.gui_share)

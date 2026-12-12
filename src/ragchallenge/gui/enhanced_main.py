@@ -3,15 +3,22 @@ Enhanced RAG GUI with Document Upload Functionality
 Provides a comprehensive interface for document management and Q&A.
 """
 
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from ragchallenge.api.config import settings
+
+from html import escape
 import gradio as gr
 import requests
 import json
 import uuid
 from typing import List, Optional
 import os
+from concurrent.futures import ThreadPoolExecutor
 
 # Configuration
-API_URL = "http://localhost:8082"
+API_URL = settings.api_base_url
 
 # Global user session
 user_session = {"user_id": str(uuid.uuid4())}
@@ -28,7 +35,7 @@ def upload_document(file_path: str, user_id: str = None) -> dict:
         with open(file_path, 'rb') as f:
             files = {'file': f}
             params = {'user_id': user_id}
-            response = requests.post(f"{API_URL}/documents/upload", files=files, params=params)
+            response = requests.post(f"{API_URL}/documents/upload", files=files, params=params, timeout=60)
         
         if response.status_code == 200:
             return response.json()
@@ -55,7 +62,7 @@ def upload_multiple_documents(files: List[str], user_id: str = None) -> dict:
             return {"error": "No valid files found"}
         
         params = {'user_id': user_id}
-        response = requests.post(f"{API_URL}/documents/upload-multiple", files=files_data, params=params)
+        response = requests.post(f"{API_URL}/documents/upload-multiple", files=files_data, params=params, timeout=60)
         
         # Close all opened files
         for _, file_obj in files_data:
@@ -74,7 +81,7 @@ def list_user_documents(user_id: str = None) -> dict:
         user_id = user_session["user_id"]
     
     try:
-        response = requests.get(f"{API_URL}/documents/list/{user_id}")
+        response = requests.get(f"{API_URL}/documents/list/{user_id}", timeout=60)
         if response.status_code == 200:
             return response.json()
         else:
@@ -88,7 +95,7 @@ def delete_document(document_name: str, user_id: str = None) -> dict:
         user_id = user_session["user_id"]
     
     try:
-        response = requests.delete(f"{API_URL}/documents/{user_id}/{document_name}")
+        response = requests.delete(f"{API_URL}/documents/{user_id}/{document_name}", timeout=60)
         if response.status_code == 200:
             return response.json()
         else:
@@ -102,7 +109,7 @@ def get_vectorstore_info(user_id: str = None) -> dict:
         user_id = user_session["user_id"]
     
     try:
-        response = requests.get(f"{API_URL}/documents/vectorstore/info/{user_id}")
+        response = requests.get(f"{API_URL}/documents/vectorstore/info/{user_id}", timeout=60)
         if response.status_code == 200:
             return response.json()
         else:
@@ -116,7 +123,7 @@ def clear_vectorstore(user_id: str = None) -> dict:
         user_id = user_session["user_id"]
     
     try:
-        response = requests.post(f"{API_URL}/documents/clear/{user_id}")
+        response = requests.post(f"{API_URL}/documents/clear/{user_id}", params={"confirm": True}, timeout=60)
         if response.status_code == 200:
             return response.json()
         else:
@@ -124,10 +131,19 @@ def clear_vectorstore(user_id: str = None) -> dict:
     except Exception as e:
         return {"error": f"Error clearing vectorstore: {str(e)}"}
 
-def ask_question(question: str, knowledge_base_type: str = "personal", user_id: str = None) -> tuple:
+def ask_question(question: str, knowledge_base_type: str = "personal", user_id: str = None, provider=None) -> tuple:
     """Ask a question using the RAG system."""
     if not question.strip():
         return "Please enter a question.", "", "", ""
+    if provider == 'Compare both':
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            futures = [pool.submit(ask_question, question, knowledge_base_type, user_id, name)
+                       for name in ('Gemini', 'Groq')]
+            results = [future.result() for future in futures]
+        panels = ''.join(f'<section style="flex:1;min-width:250px"><h3>{name}</h3>{result[0]}</section>'
+                         for name, result in zip(('Gemini', 'Groq'), results))
+        evidence = '\n\n'.join(f'{name}\n{result[2]}' for name, result in zip(('Gemini', 'Groq'), results))
+        return f'<div style="display:flex;flex-wrap:wrap;gap:24px">{panels}</div>', results[0][1], evidence, f'Knowledge Base: {knowledge_base_type}'
     
     if not user_id:
         user_id = user_session["user_id"]
@@ -142,11 +158,13 @@ def ask_question(question: str, knowledge_base_type: str = "personal", user_id: 
             params = {"user_id": user_id, "use_combined": True}
         else:  # default
             params = {}
+        if provider is not None:
+            params['provider'] = {'Gemini': 'google', 'Groq': 'groq'}[provider]
         
         response = requests.post(
             f"{API_URL}/generate-answer",
             json={"messages": messages},
-            params=params
+            params=params, timeout=60
         )
         
         if response.status_code == 200:
@@ -155,25 +173,26 @@ def ask_question(question: str, knowledge_base_type: str = "personal", user_id: 
             # Extract answer
             answer = ""
             for msg in result.get("messages", []):
-                if msg.get("role") == "system":
+                if msg.get("role") == "assistant":
                     answer = msg.get("content", "")
             
             # Format additional info
             questions = "\\n".join(result.get("questions", []))
-            documents = "\\n---\\n".join(result.get("documents", []))
+            documents = "\n\n".join(f"[{src['citation_id']}] {src['filename']} (page {src.get('page') or 'n/a'})\n{src['passage']}" for src in result.get("sources", []))
             kb_type = result.get("knowledge_base_type", knowledge_base_type)
             
             # Enhance the answer display
-            enhanced_answer = enhance_answer_display(answer)
+            model_label = escape(result.get('model', ''))
+            enhanced_answer = f'<small>{model_label}</small><pre style="white-space:pre-wrap">' + escape(answer) + '</pre>'
             
             return enhanced_answer, questions, documents, f"Knowledge Base: {kb_type}"
         else:
             error_msg = f"API Error: {response.status_code} - {response.text}"
-            return error_msg, "", "", ""
+            return escape(error_msg), "", "", ""
     
     except Exception as e:
         error_msg = f"Error: {str(e)}"
-        return error_msg, "", "", ""
+        return escape(error_msg), "", "", ""
 
 def enhance_answer_display(answer):
     """Enhance the answer display with better formatting for skills and structured content."""
@@ -181,6 +200,7 @@ def enhance_answer_display(answer):
         return answer
     
     # Convert bullet points to HTML list format
+    answer = escape(answer)
     lines = answer.split('\n')
     enhanced_lines = []
     in_list = False
@@ -228,12 +248,12 @@ def handle_file_upload(file):
     result = upload_document(file.name)
     
     if "error" in result:
-        return f"<div style='color:#ff6b6b;padding:12px;background:#2d1b1b;border-radius:6px;border-left:4px solid #ff6b6b;'>❌ {result['error']}</div>", ""
+        return f"<div style='color:#ff6b6b;padding:12px;background:#2d1b1b;border-radius:6px;border-left:4px solid #ff6b6b;'>❌ {escape(str(result['error']))}</div>", ""
     else:
         success_html = f"""
         <div style='color:#51cf66;padding:16px;background:#1b2d1b;border-radius:8px;border-left:4px solid #51cf66;'>
-            <div style='font-weight:bold;margin-bottom:8px;'>✅ {result['message']}</div>
-            <div style='margin-bottom:4px;'>📄 <strong>Document:</strong> {result['document_name']}</div>
+            <div style='font-weight:bold;margin-bottom:8px;'>✅ {escape(str(result['message']))}</div>
+            <div style='margin-bottom:4px;'>📄 <strong>Document:</strong> {escape(result['document_name'])}</div>
             <div style='margin-bottom:4px;'>📊 <strong>Chunks:</strong> {result['chunks_created']}</div>
             <div>👤 <strong>User ID:</strong> {result['user_id']}</div>
         </div>
@@ -253,7 +273,7 @@ def handle_multiple_file_upload(files):
     result = upload_multiple_documents(file_paths)
     
     if "error" in result:
-        return f"<div style='color:#ff6b6b;padding:12px;background:#2d1b1b;border-radius:6px;border-left:4px solid #ff6b6b;'>❌ {result['error']}</div>", ""
+        return f"<div style='color:#ff6b6b;padding:12px;background:#2d1b1b;border-radius:6px;border-left:4px solid #ff6b6b;'>❌ {escape(str(result['error']))}</div>", ""
     else:
         success_html = f"""
         <div style='color:#51cf66;padding:16px;background:#1b2d1b;border-radius:8px;border-left:4px solid #51cf66;'>
@@ -274,7 +294,7 @@ def get_document_list_display():
     result = list_user_documents()
     
     if "error" in result:
-        return f"❌ {result['error']}"
+        return f"❌ {escape(str(result['error']))}"
     
     if not result.get("documents"):
         return "📭 No documents uploaded yet."
@@ -284,7 +304,7 @@ def get_document_list_display():
     for doc in result["documents"]:
         display += f"""
         <div style='background:#23272f;border-radius:12px;padding:18px 22px;min-width:220px;box-shadow:0 2px 8px #0002;display:flex;flex-direction:column;align-items:flex-start;'>
-            <div style='font-size:1.05em;font-weight:600;margin-bottom:8px;'>📄 {doc['name']}</div>
+            <div style='font-size:1.05em;font-weight:600;margin-bottom:8px;'>📄 {escape(doc['name'])}</div><div>Document ID: {doc['document_id']}</div><div>Status: {doc['status']}</div>
             <div style='margin-bottom:4px;'><span style='color:#7ee787;'>Chunks:</span> <b>{doc['chunks']}</b></div>
             <div style='margin-bottom:4px;'><span style='color:#e2b714;'>Type:</span> <b>{doc['document_type']}</b></div>
         </div>
@@ -295,32 +315,34 @@ def get_document_list_display():
 def handle_document_deletion(document_name):
     """Handle document deletion."""
     if not document_name.strip():
-        return "Please enter a document name", ""
+        return "Please enter a document ID", ""
     
     result = delete_document(document_name.strip())
     
     if "error" in result:
-        return f"❌ {result['error']}", get_document_list_display()
+        return f"❌ {escape(str(result['error']))}", get_document_list_display()
     else:
-        success_msg = f"✅ {result['message']}\\n"
+        success_msg = f"✅ {escape(str(result['message']))}\\n"
         success_msg += f"🗑️ Deleted {result['deleted_chunks']} chunks"
         return success_msg, get_document_list_display()
 
-def handle_vectorstore_clear():
+def handle_vectorstore_clear(confirmed=False):
     """Handle clearing the vectorstore."""
+    if not confirmed:
+        return "Confirm deletion using the checkbox first.", get_document_list_display()
     result = clear_vectorstore()
     
     if "error" in result:
-        return f"❌ {result['error']}", ""
+        return f"❌ {escape(str(result['error']))}", ""
     else:
-        return f"✅ {result['message']}", "📭 No documents uploaded yet."
+        return f"✅ {escape(str(result['message']))}", "📭 No documents uploaded yet."
 
 def get_vectorstore_info_display():
     """Get vectorstore information display."""
     result = get_vectorstore_info()
     
     if "error" in result:
-        return f"❌ {result['error']}"
+        return f"❌ {escape(str(result['error']))}"
     
     info = f"<b>📊 Vector Store Information</b><br><br>"
     # info += f"👤 User ID: {result['user_id']}<br>"
@@ -371,8 +393,8 @@ def create_interface():
                 with gr.Column(scale=1):
                     gr.Markdown("### 🗑️ Delete Document")
                     doc_to_delete = gr.Textbox(
-                        label="Document Name to Delete",
-                        placeholder="Enter exact document name..."
+                        label="Document ID to Delete",
+                        placeholder="Paste the document ID from the list..."
                     )
                     delete_btn = gr.Button("🗑️ Delete Document", variant="secondary")
                     delete_result = gr.Textbox(label="Delete Result", lines=2)
@@ -382,6 +404,7 @@ def create_interface():
                     vectorstore_info = gr.Markdown()
                     
                     gr.Markdown("### 🧹 Clear All")
+                    clear_confirm = gr.Checkbox(label="I confirm deletion of all my documents", value=False)
                     clear_btn = gr.Button("🧹 Clear All Documents", variant="stop")
                     clear_result = gr.Textbox(label="Clear Result", lines=2)
         
@@ -403,6 +426,8 @@ def create_interface():
                         info="Personal: Your documents only | Combined: Your + default docs | Default: Built-in docs only"
                     )
                     
+                    answer_provider = gr.Radio(choices=['Gemini', 'Groq', 'Compare both'],
+                        value='Gemini', label='Answer provider')
                     ask_btn = gr.Button("🤖 Ask Question", variant="primary", size="lg")
                 
                 with gr.Column(scale=3):
@@ -447,12 +472,13 @@ def create_interface():
         
         clear_btn.click(
             handle_vectorstore_clear,
+            inputs=[clear_confirm],
             outputs=[clear_result, doc_list]
         )
         
         ask_btn.click(
-            ask_question,
-            inputs=[question_input, knowledge_base_choice],
+            lambda q, kb, provider: ask_question(q, kb, provider=provider),
+            inputs=[question_input, knowledge_base_choice, answer_provider],
             outputs=[answer_output, questions_output, documents_output, kb_info_output]
         )
         
@@ -473,8 +499,8 @@ if __name__ == "__main__":
     # Create and launch the interface
     app = create_interface()
     app.launch(
-        server_name="127.0.0.1",
-        server_port=None,  # Let Gradio find an available port automatically
-        share=True,
+        server_name=settings.gui_host,
+        server_port=settings.gui_port,
+        share=settings.gui_share,
         show_error=True
     )
