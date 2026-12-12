@@ -22,7 +22,7 @@ class HypotheticalQuestionGenerator:
     @staticmethod
     def parse_output(result):
         """Parses the result and splits it into a list of questions based on newlines."""
-        result = result.content
+        result = str(result.text)
         return [line.strip() for line in result.split('\n') if line.strip()]
 
     def generate(self, document: str) -> list:

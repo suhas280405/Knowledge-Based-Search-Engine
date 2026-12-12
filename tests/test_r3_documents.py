@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 
 from docx import Document
 from fastapi import HTTPException, UploadFile
-from fastapi.testclient import TestClient
+from session_client import TestClient
 from langchain_core.documents import Document as Chunk
 from langchain_core.embeddings import Embeddings
 

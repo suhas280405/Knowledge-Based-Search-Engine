@@ -144,6 +144,8 @@ precedence.
 | `GROQ_API_KEY` | Required when choosing Groq answers or comparing both providers |
 | `GROQ_CHAT_MODEL` | Groq answer model; defaults to `openai/gpt-oss-20b` |
 | `LLM_TIMEOUT`, `LLM_MAX_RETRIES` | Bounded provider request settings |
+| `RAG_QUERY_EXPANSION` | Optional extra query-generation call; default `false` |
+| `RAG_EXPANSION_MAX_ALTERNATIVES`, `RAG_EXPANSION_TIMEOUT` | Up to three alternatives, and the provider's single-request timeout in seconds |
 | `API_HOST`, `API_PORT` | Default `127.0.0.1:8082` |
 | `API_BASE_URL` | Optional client-facing URL; otherwise derived from API host/port |
 | `GUI_HOST`, `GUI_PORT`, `GUI_SHARE` | Default `127.0.0.1:7860`, public sharing disabled |
@@ -154,6 +156,39 @@ collections are not migrated or merged automatically. If an older index uses
 `documentation`, select that collection explicitly; use the same embedding model
 and normalization that originally created the index, or reindex intentionally.
 The default indexer no longer recursively deletes the existing vector directory.
+
+The Ask Questions knowledge-base selector offers **default** (the shared index),
+**personal** (the selected local user's index), and **combined** (both). The API
+uses `/generate-answer` with no `user_id` for default, `user_id` for personal,
+and `user_id` plus `use_combined=true` for combined. An empty personal index
+does not fall back to default; an unavailable store returns an error. Combined
+results use the shared embedding configuration, rank by distance, deduplicate
+identical passages, and share the configured top-k and context limits. Citations
+identify their `knowledge_base`.
+
+Recruiters use the app without login. The GUI creates an anonymous session with
+its own workspace. API clients first call `POST /sessions`, retain the returned
+`token` and `user_id`, and send `Authorization: Bearer <token>` on document and
+generation requests. Supplied IDs must match the session owner. End a session with
+`DELETE /sessions/current`. Sessions expire after 24 hours by default.
+The server stores token hashes; possession of the token grants workspace access.
+
+The GUI keeps state per browser connection. Refresh starts a new workspace; there
+is no recovery account. API tokens survive server restart until expiry. Legacy
+workspaces cannot be claimed through the API. Expiry does not erase disk data;
+automatic cleanup and deployment disk quotas remain follow-ups. Use HTTPS for a
+remote demo. Request and session creation limits are per API process.
+
+Query expansion is off by default. If enabled it makes one extra call through
+`LLM_PROVIDER` (Gemini or explicit mock), independent of the answer provider.
+The original query is always searched; validated distinct alternatives are
+searched as well. If generation fails or yields no valid alternatives, only the
+original is searched. The response's `expansion_status` and `questions` report
+what happened. Provider timeout is bounded by `RAG_EXPANSION_TIMEOUT`, with no
+expansion retries and a 256-token output cap; actual end-to-end latency also
+includes retrieval and answer generation. `/generate-questions` is an optional,
+separate configured-provider operation; it does not generate or index questions
+during document ingestion.
 
 Prepare the embedding model once, while network access is available:
 
@@ -172,6 +207,47 @@ does not establish that a model can generate; run the opt-in live checks below
 after intentionally changing `CHAT_MODEL`.
 
 ### Start and diagnose
+
+Final core verification (activate the project first):
+
+```powershell
+python -B scripts/verify_core.py
+python -B scripts/verify_startup.py
+```
+
+The first command includes environment/lock versions, dependency consistency,
+all regression tests (including anonymous isolation), and dataset retrieval checks.
+The second starts real API/GUI processes with cached embeddings and explicit mock
+generation. Both use synthetic fixtures and keep test data inside D:.
+
+Opt-in live acceptance sends synthetic prompts and may incur provider charges:
+
+```powershell
+python -B scripts/evaluate_r7.py --live --provider google --report examples/r7_google_report.json
+python -B scripts/evaluate_r7.py --live --provider groq --report examples/r7_groq_report.json
+python -B scripts/verify_startup.py --live --groq
+```
+
+Dataset `examples/r7_dataset.json` version 1.0 covers six small synthetic cases.
+Core fixture gates are 100% supporting-passage recall, expected-fact/abstention
+matches and source-reference correctness, no successful fixture injection,
+at most 90 seconds per answer and an estimated $0.02 per six-case provider run.
+These are demo acceptance gates, not a production accuracy benchmark. Estimates
+use returned tokens and standard uncached text rates verified on 2026-12-12:
+[Gemini pricing](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite)
+and [Groq model pricing](https://console.groq.com/docs/model/openai/gpt-oss-20b).
+They exclude unreported failures/retries and are not your account bill.
+
+To repeat a fresh locked installation and startup on the project drive:
+
+```powershell
+.\scripts\Verify-CleanInstall.ps1
+# Add -Live to run live HTTP comparison as well.
+```
+
+This preserves `.venv`, retains the verification environment under `tmp`, and
+uses the runtime/tooling installed by R1. Initial runtime/tool bootstrap itself
+remains `scripts/Setup-Project.ps1`.
 
 Backend only:
 

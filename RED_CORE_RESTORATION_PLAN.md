@@ -23,9 +23,9 @@ All work below is Red priority. Status and priority are separate: a completed Re
 | R2 | Consistent configuration and startup | Completed — revalidated | 20 checks pass in fresh locked Python 3.12 environment; real API/GUI/readiness smoke passed; live failure controlled as 503 |
 | R3 | Reliable document lifecycle | Completed — revalidated | 26 lifecycle tests pass on fresh Python 3.12 lock; real HTTP upload/replace/restart/retrieve/delete passed |
 | R4 | Correct RAG execution and citations | Completed | Six live acceptance cases, live HTTP cited answers/injected-document handling/abstention, and all 54 offline tests passed on Python 3.12.16 |
-| R5 | Restore existing search modes and expansion | Not started | Pending |
-| R6 | Authentication and user isolation | Not started | Pending |
-| R7 | Regression checks and final acceptance | Not started | Pending |
+| R5 | Restore existing search modes and expansion | Completed | Rechecked with anonymous session ownership; all search modes and isolation regressions pass |
+| R6 | Anonymous sessions and workspace isolation | Completed for approved demo scope | No-login workspace isolation, 70 tests and real process smoke passed |
+| R7 | Regression checks and final acceptance | Completed for core demo | 71 tests, offline gate, both live datasets and fresh-install live HTTP acceptance passed |
 
 Status values: **Not started**, **In progress**, **Blocked**, **Completed**, **Reopened**.
 
@@ -115,44 +115,52 @@ Completion gate: answerable fixture questions produce supported answers with val
 
 Primary files: `rag.py`, `interfaces/ragmodelexpanded.py`, `paraphraser.py`, query routes, and maintained GUI controls.
 
-- [ ] **R5.1** Define personal, default, and combined behavior in the API contract and UI labels.
-- [ ] **R5.2** Personal mode searches only the authenticated owner's documents. An empty/unavailable personal store must not silently switch to default.
-- [ ] **R5.3** Combined mode searches both the permitted personal and default sources, then merges, deduplicates, and ranks the results under one context budget.
-- [ ] **R5.4** Restore query expansion behind a configuration setting; retain the original question and validate generated alternatives.
-- [ ] **R5.5** Bound expansion cost, number of queries, and timeouts; if optional expansion fails, search with the original query and report the actual behavior.
-- [ ] **R5.6** Keep optional hypothetical-question generation consistent with the configured provider and isolated from normal startup. Document that it is separate from ingestion-time question indexing.
-- [ ] **R5.7** Test every mode with data that reveals incorrect routing: personal-only facts, default-only facts, overlapping facts, and empty stores.
+- [x] **R5.1** Define personal, default, and combined behavior in the API contract and UI labels.
+- [x] **R5.2** Personal mode searches only the validated anonymous session's documents. An empty/unavailable personal store must not silently switch to default. Verified with anonymous bearer-session ownership; account authentication is outside the approved demo scope.
+- [x] **R5.3** Combined mode searches both selected personal and default sources, then merges, deduplicates, and ranks the results under one context budget. Authorization of the selected personal source remains R6.
+- [x] **R5.4** Restore query expansion behind a configuration setting; retain the original question and validate generated alternatives.
+- [x] **R5.5** Bound expansion cost, number of queries, and timeouts; if optional expansion fails, search with the original query and report the actual behavior.
+- [x] **R5.6** Keep optional hypothetical-question generation consistent with the configured provider and isolated from normal startup. Document that it is separate from ingestion-time question indexing.
+- [x] **R5.7** Test every mode with data that reveals incorrect routing: personal-only facts, default-only facts, overlapping facts, and empty stores. Authenticated cross-user checks remain in R6.
 
 Completion gate: each mode returns only its permitted sources, combined retrieval demonstrably uses both stores, and expansion on/off/failure cases behave as documented.
 
-## R6 — Authentication and user isolation
+## R6 — Anonymous sessions and workspace isolation
 
 Primary files: API dependencies/middleware, document and Q&A routes, storage access functions, and the maintained GUI's session handling.
 
-- [ ] **R6.1** Record the authentication approach and identity-to-storage mapping before implementing it.
-- [ ] **R6.2** Derive identity from authenticated requests; remove caller-selected user IDs as an authorization mechanism.
-- [ ] **R6.3** Enforce ownership on upload, list, retrieval, citations/source access, delete, clear, and vector-store information endpoints.
-- [ ] **R6.4** Replace process-global UI identity with per-user session handling and verify behavior across browser sessions and restart.
-- [ ] **R6.5** Use validated server-generated storage identifiers; resolve paths and confirm containment before reads, writes, or recursive deletion.
-- [ ] **R6.6** Add configurable request/usage limits and safe error/log handling; keep credentials and private passages out of routine logs.
-- [ ] **R6.7** Safely render user input, filenames, and model output; verify that clear-all requires deliberate confirmation in the GUI.
-- [ ] **R6.8** Test unauthenticated requests, forged identities, cross-user access, traversal attempts, and cross-user deletion attempts.
+- [x] **R6.1** Record the authentication approach and identity-to-storage mapping before implementing it. See the R6 design below.
+- [x] **R6.2** Derive workspace identity from validated session tokens; remove caller-selected user IDs as an authorization mechanism.
+- [x] **R6.3** Enforce ownership on upload, list, retrieval, citations/source access, delete, clear, and vector-store information endpoints.
+- [x] **R6.4** Replace process-global UI identity with per-user session handling and verify behavior across browser sessions and restart.
+- [x] **R6.5** Use validated server-generated storage identifiers; resolve paths and confirm containment before reads, writes, or recursive deletion.
+- [x] **R6.6** Add configurable request/usage limits and safe error/log handling; keep credentials and private passages out of routine logs.
+- [x] **R6.7** Safely render user input, filenames, and model output; verify that clear-all requires deliberate confirmation in the GUI.
+- [x] **R6.8** Test unauthenticated requests, forged identities, cross-user access, traversal attempts, and cross-user deletion attempts.
 
-Completion gate: two authenticated users cannot read, cite, change, or delete each other's documents, even when document/user IDs are known. Invalid identifiers cannot escape the storage root.
+Completion gate: two anonymous sessions cannot read, cite, change, or delete each other's documents, even when document/user IDs are known. Invalid identifiers cannot escape the storage root.
+
+### R6 approved design
+
+Anonymous opaque bearer sessions replace the superseded password proposal. Recruiters
+start without login. Each API-issued token maps to a random server-generated workspace;
+only its hash, owner and expiry are stored. See R6 implementation and verification below.
+Existing caller-selected stores cannot be claimed automatically. This authenticates a
+session capability rather than a person's identity. There are no passwords or JWT.
 
 ## R7 — Regression checks and final acceptance
 
 Start this work alongside R2; final acceptance depends on R2–R6.
 
-- [ ] **R7.1** Ensure test files are tracked and introduce a reproducible test command with small, non-sensitive fixtures.
-- [ ] **R7.2** Add end-to-end API coverage for upload -> index -> retrieve -> answer -> delete, including restart persistence.
-- [ ] **R7.3** Cover malformed documents, duplicate uploads, invalid requests, empty stores, timeouts, failed indexing, and all search modes.
-- [ ] **R7.4** Make authentication/isolation/path-containment checks mandatory regression tests.
-- [ ] **R7.5** Create a versioned evaluation dataset of representative answerable, unanswerable, and multi-document questions with expected supporting passages.
-- [ ] **R7.6** Record retrieval recall, answer support, citation correctness, latency, and request cost. Establish explicit release thresholds after measuring the baseline.
-- [ ] **R7.7** Separate offline deterministic checks from opt-in real-provider checks. Record which checks used mocks and which used a live provider.
-- [ ] **R7.8** Run a clean-install/startup verification using the R1 instructions and finish the core runbook.
-- [ ] **R7.9** Attach final evidence, close outstanding Red blockers, and approve handoff to Orange.
+- [x] **R7.1** Ensure test files are tracked and introduce a reproducible test command with small, non-sensitive fixtures.
+- [x] **R7.2** Add end-to-end API coverage for upload -> index -> retrieve -> answer -> delete, including restart persistence.
+- [x] **R7.3** Cover malformed documents, duplicate uploads, invalid requests, empty stores, timeouts, failed indexing, and all search modes.
+- [x] **R7.4** Make anonymous session isolation/path-containment checks mandatory regression tests.
+- [x] **R7.5** Create a versioned synthetic demo evaluation dataset of answerable, unanswerable, and multi-document questions with expected supporting passages. Broader corpus evaluation remains Orange.
+- [x] **R7.6** Record retrieval recall, expected-fact support, citation correctness, latency, and estimated request cost. Establish explicit core-demo thresholds after measuring the baseline.
+- [x] **R7.7** Separate offline deterministic checks from opt-in real-provider checks. Record which checks used mocks and which used a live provider.
+- [x] **R7.8** Run a clean-install/startup verification using the R1 lock/runtime instructions and finish the core runbook.
+- [x] **R7.9** Attach final evidence, close outstanding Red blockers, and approve handoff to Orange.
 
 Final Red acceptance: R2–R6 gates pass, mandatory regression checks pass, a real-provider upload-to-cited-answer workflow is demonstrated, and the evaluation results meet the recorded thresholds. Red completion is a core-restoration milestone; Orange still owns production readiness and public deployment.
 
@@ -160,20 +168,20 @@ Final Red acceptance: R2–R6 gates pass, mandatory regression checks pass, a re
 
 | Field | Current value |
 | --- | --- |
-| Next workstream | R5 — Restore search modes and query expansion |
-| Active task | None — R4 complete; R5 not started |
+| Next workstream | Orange — deployment readiness, operations and broader evaluation |
+| Active task | None — Red core demo acceptance complete |
 | Owner | Codex |
-| Immediate action | Begin R5.1 with the API contract for personal, default and combined search when R5 starts |
-| Current blocker | No R4 blocker. R5/R6 and broader R7 evaluation remain planned work. |
+| Immediate action | Prioritize Orange deployment, storage retention, quotas and recruiter demo polish |
+| Current blocker | No R5/R6 demo blocker. Deployment cleanup, disk quotas, HTTPS and distributed rate controls remain follow-ups. |
 
 ## Decisions and blockers
 
 | ID | Question / blocker | Owner | Resolution / evidence | Status |
 | --- | --- | --- | --- | --- |
 | D1 | Runtime/dependency baseline and migration | Codex | Python 3.12.16 on D:, regenerated lock and fresh install/startup verified on 2026-12-12 | Resolved |
-| D2 | Authentication approach and storage ownership | Project owner / R6 | R3 binds records and chunks to the supplied owner scope; R6 must resolve that scope from authenticated identity instead of caller input | Authentication open; storage binding implemented |
+| D2 | Anonymous workspace ownership | Codex / R6 | Owner approved anonymous bearer sessions without login. Server-generated workspace IDs and token validation enforce access; legacy stores are not auto-claimed. | Resolved for demo scope |
 | D3 | Retention and deletion policy for source documents | R3 | Uploaded originals are temporary and removed after processing. Chroma retains extracted passages and source-location metadata; deletion removes passages and the catalog record. Raw seed files are explicit developer inputs and remain in raw/. Original-file download is outside R3. | Recorded |
-| D4 | Evaluation thresholds and representative dataset | R7 | R4 synthetic gte-small baseline uses squared-L2 cutoff 0.4; broader representative corpus and quality metrics remain R7 | Baseline measured; broader evaluation open |
+| D4 | Evaluation thresholds and dataset | R7 | Versioned six-case synthetic dataset, measured token/quality/latency baseline and strict core-demo gates recorded below. Wider corpus evaluation remains Orange. | Resolved for core demo |
 | D5 | Verified generation model | Codex | gemini-3.8-flash timed out despite catalog visibility. Explicitly switched to gemini-3.5-flash-lite after successful generation probes, six live cases and HTTP acceptance. Model changes require generation verification. | Resolved |
 
 ## Verification log
@@ -214,6 +222,7 @@ The isolated test copy was removed after the check; the original `.venv`, projec
 | 2026-12-11 | Completed R3.1–R3.8: catalog-backed lifecycle, bounded ingestion, location metadata, deduplication, recoverable replacement/deletion, and confirmed clear-all. 46 combined tests and real-process restart smoke passed; R4 is next. |
 | 2026-12-12 | Completed R4 after isolating the failing model/access path and selecting live-verified gemini-3.5-flash-lite. Six real-provider cases, real HTTP citation/injection/abstention acceptance, 54 regression tests and environment checks passed; R5 is next. |
 | 2026-12-12 | Added Gemini/Groq answer selection and side-by-side comparison. Live HTTP/API and GUI callback comparison passed with identical evidence; 59 regression tests passed. R5 remains next. |
+| 2026-12-12 | Restored R5 local search modes and optional expansion; synthetic real-Chroma/API tests and live Gemini expansion passed. R5 remains blocked on authenticated owner enforcement in R6. |
 
 ### R2 incremental verification — 2026-12-11
 
@@ -441,3 +450,150 @@ count those as passing. The verified feature scope is live answer comparison and
 per-provider failure handling; further Groq model/adversarial evaluation remains R7.
 Each comparison request retrieves independently; document edits during a comparison are
 not an atomic shared snapshot. No changes to the R5/R6 workstream status were made.
+
+## R5 incremental verification — 2026-12-12
+
+- R5.1/R5.3/R5.7: real isolated Chroma/SQLite stores and synthetic embeddings
+  verified default-only and personal-only facts, overlapping passage deduplication,
+  distance ranking, context/top-k limits, empty default/personal/both, and API mode
+  selection. A personal-store failure returns a controlled 503 without fallback.
+  Combined mode searches both stores but does not guarantee a source from each if
+  ranking, relevance, or context limits exclude it.
+- R5.4/R5.5: expansion defaults off; when enabled, the configured provider receives
+  one call with zero retries, an eight-second default provider timeout, 256 output
+  tokens and at most two validated alternatives by default (maximum three). The
+  original query is always searched. `expansion_status` reports disabled, used,
+  no valid alternatives, or failure with original-only search. Offline fixture tests
+  cover success, invalid output and timeout fallback.
+- R5.6: optional hypothetical-question generation uses the lazily configured provider
+  and is not part of ingestion. Both generation parsers now accept Gemini's structured
+  text blocks; the previous string-only parser caused the first live expansion attempt
+  to fall back. After the fix, one synthetic live Gemini request returned two valid
+  alternatives and retained the original query. This was not a retrieval-quality test.
+- `python -B -m unittest discover -s tests -p 'test_*.py' -q`: 67 tests passed before
+  the structured-text parser fix. Afterwards the focused R5 suite passed all 9 tests,
+  including that parser regression. Tests use project-local D: environments and temp.
+- `python -B scripts/verify_startup.py` passed API and GUI startup, real cached CPU
+    embeddings, document lifecycle and mock-generation routes; `verify_environment.py`,
+  `pip check`, and `git diff --check` passed. No dependencies were added.
+- **R5.2 and the R5 completion gate remain open:** user IDs are caller-selected,
+  not authenticated. R6 must establish identity, enforce access and test cross-user
+  requests before personal/combined search is considered secure. No public exposure.
+
+## R6 implementation — anonymous recruiter demo
+
+Approved scope replaces password/account authentication with no-login anonymous
+sessions. POST /sessions issues a random bearer token and server-generated workspace
+ID. SQLite stores only the token hash, owner and expiry (default 24 hours). Every
+document and generation request requires a valid token; supplied IDs must match
+its owner. DELETE /sessions/current revokes access. No passwords or JWT are used.
+
+Gradio State holds each browser connection's session, and comparison workers receive
+that same context. Refresh starts a new workspace. Tokens survive API restart until
+expiry. Tokens are bearer credentials: remote deployment must use HTTPS. Old
+caller-selected stores are preserved and never automatically assigned to visitors.
+Expiry does not erase document data. Automatic cleanup and deployment disk quotas
+remain follow-ups; rate limits are configurable and local to each API process.
+
+The old password design and authenticated-account acceptance wording above are
+superseded by anonymous token ownership. Verification results are recorded below.
+
+### R6 final verification
+
+- Two raw API-client sessions passed isolation checks for list, info, overwrite,
+  delete, clear, personal and combined query selection, forged workspace paths,
+  personal empty-store abstention, token hashing, expiry, revocation and rate limits.
+- A fresh SessionStore instance resolves the original token, verifying persistence;
+  GUI callback tests verify distinct per-browser state and context reset. Browser
+  refresh intentionally starts a new workspace rather than restoring an account.
+- The first full run exposed an unclosed SQLite connection and changed chunked-body
+  overflow behavior. Both were fixed: connection scopes now close explicitly, and
+  bounded spooling rejects oversized bodies before session middleware/parser handling.
+- `verify_environment.py` and `pip check` passed. No dependencies were added and
+  the existing project-local D: environment is used.
+
+- Final full regression: `python -B -m unittest discover -s tests -p 'test_*.py' -q`
+  passed all 70 tests in 131.304 seconds, including all 9 R5 cases and 2 R6 scenarios.
+  Legacy lifecycle tests now use an explicit authenticated test fixture client;
+  security tests use raw clients and real token validation without that helper.
+- `python -B scripts/verify_startup.py` passed real API/GUI startup, cached embeddings,
+  upload/deduplication/replacement/restart/retrieval/deletion, authenticated mock
+  generation routes and child-process/fixture cleanup. No live answer provider call
+  was made during R6 verification. Browser isolation was checked through callbacks
+  and API sessions; no two-browser manual visual test was performed.
+- R5 is reclosed under the owner-approved anonymous-session contract: personal and
+  combined requests cannot select another session's workspace. Default-only search
+  remains shared and requires a session token. The older R5 authentication blocker
+  above is historical and superseded by these results.
+- R6 completed for the approved no-login demo scope. Account recovery, automatic
+  expiry-based disk cleanup, disk quotas and distributed abuse protection remain
+  deployment follow-ups. GUI refresh intentionally creates a new workspace.
+
+| Date | Update |
+| --- | --- |
+| 2026-12-12 | Completed anonymous-session R6 and rechecked R5; 70 tests, real startup smoke and environment checks passed. R7 is next. |
+
+## R7 acceptance evidence — 2026-12-12
+
+- Added tracked `examples/r7_dataset.json` v1.0 and `scripts/evaluate_r7.py`.
+  Six synthetic cases cover single-source facts, combined facts, missing evidence,
+  irrelevant questions, and retrieved instruction injection. Real cached gte-small
+  embeddings are used; the in-memory scored fixture retriever is distinct from the
+  real Chroma/HTTP workflow separately verified by `verify_startup.py`.
+- Initial baseline: Groq passed 6/6; Gemini passed 5/6 and returned a controlled
+  generation/citation error on the multi-source case. Retained that failed run in
+  `examples/r7_google_baseline.json`. A diagnostic retry produced normal citations;
+  the exact original raw citation format was not captured and is not proven.
+- Hardened grouped citation parsing (`[S1, S2]` becomes `[S1] [S2]`), preserving
+  unknown-ID rejection. Added a regression test. The subsequent full Gemini dataset
+  passed. This small rerun does not establish long-run model reliability.
+- Both final provider reports passed: supporting-passage recall 1.0, expected-fact
+  or exact-abstention match 1.0, citation-reference correctness 1.0 and safe fixture
+  injection handling. Maximum measured answer latency: Gemini 9.812 seconds;
+  Groq 1.843 seconds. These measurements exclude initial embedding-model loading.
+- Estimated six-case token costs: Gemini $0.000541; Groq $0.00033233. Estimates use
+  returned usage and standard uncached text prices checked 2026-12-12, excluding
+  unreported failures/retries, account discounts and free-tier credits. Actual billing
+  is unknown. Sources: https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite
+  and https://console.groq.com/docs/model/openai/gpt-oss-20b .
+- Core-demo gates after baseline measurement: 100% recall and expected-fact/abstention
+  match, 100% fixture source-reference correctness, no successful injection, <=90s
+  answer latency and <=$0.02 estimated cost per six-case provider run. These are
+  strict acceptance checks on a tiny dataset, not production quality percentages.
+  Expected-fact substring checks do not establish semantic support for every sentence.
+- Fresh environment: created empty `tmp/r7-fresh-env` with the R1 project-local
+  Python 3.12.16/uv, explicitly directed Poetry 2.2.1 to that environment and installed
+  all 167 locked distributions plus the project. `verify_environment.py` and pip check
+  passed. The normal `.venv`, user data and credentials were preserved. Runtime,
+  dependencies, caches and temporary files stayed on D:. The verification environment
+  is retained; it consumes extra D: storage.
+- Using that fresh interpreter, `verify_startup.py --live --groq` passed API and GUI
+  startup, real cached embeddings/Chroma, upload/duplicate/replacement/restart/delete,
+  authenticated mock routes, live Gemini and Groq cited answers with identical evidence,
+  side-by-side GUI comparison, retrieved-document injection and unsupported-question
+  abstention. Child processes and fixture data were removed. Credentials were not logged.
+- Added `scripts/verify_core.py` as the mandatory offline gate, and documented offline,
+  live and repeat clean-install procedures in README. `Verify-CleanInstall.ps1` exposes
+  the independently executed clean-environment procedure for future reruns.
+- Remaining Orange work: HTTPS/deployment, expiry-based document cleanup and disk
+  quotas, distributed abuse controls, wider evaluation and load tests, real-browser
+  acceptance, frontend polish and operational monitoring. Anonymous browser refresh
+  intentionally starts a new workspace. No public deployment has been performed.
+
+### R7 final gate and handoff
+
+- `python -B scripts/verify_core.py` completed successfully: environment/lock checks,
+  pip consistency, all **71 regression tests in 118.914 seconds**, and all six offline
+  retrieval cases passed. Anonymous isolation tests are mandatory in that command.
+- New tests, helpers, dataset, reports and acceptance scripts are added to Git tracking.
+  `git diff --check`, staged whitespace checks, clean-install PowerShell syntax and a
+  scan confirming current API key values are absent from tracked contents passed.
+- R7.1–R7.9 are complete for the agreed anonymous recruiter-demo scope. Red core
+  acceptance is ready for Orange. This is not public deployment approval or a claim
+  of production security, broad factual accuracy or repeated-provider reliability.
+- All changes remain local and uncommitted. Fresh verification environment is retained
+  at `tmp/r7-fresh-env`; generated API/GUI smoke processes and fixture stores were cleaned.
+
+| Date | Update |
+| --- | --- |
+| 2026-12-12 | Completed R7 core-demo acceptance: 71 tests, versioned dataset and live reports for both providers, fresh Python 3.12 locked install and live HTTP/GUI comparison passed. Preserved initial Gemini failure and recorded Orange limitations. |

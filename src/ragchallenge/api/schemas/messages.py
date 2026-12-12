@@ -81,11 +81,13 @@ class EvidenceSource(BaseModel):
     section: str | None = None
     passage: str
     distance: float
+    knowledge_base: str = 'default'
 
 
 class ChatResponse(BaseModel):
     provider: str = ''
     model: str = ''
+    expansion_status: str = 'disabled'
     sources: List[EvidenceSource] = Field(default_factory=list)
     citations: List[str] = Field(default_factory=list)
     messages: List[ChatMessage] = Field(

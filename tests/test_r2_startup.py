@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 
 from fastapi import UploadFile
-from fastapi.testclient import TestClient
+from session_client import TestClient
 from langchain_core.embeddings import Embeddings
 from pydantic import ValidationError
 

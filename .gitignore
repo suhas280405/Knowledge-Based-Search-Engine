@@ -139,6 +139,10 @@ temporary/
 !package.json
 !requirements.json
 !examples/r4_live_evaluation.json
+!examples/r7_dataset.json
+!examples/r7_google_report.json
+!examples/r7_groq_report.json
+!examples/r7_google_baseline.json
 *.parquet
 *.pickle
 *.pkl

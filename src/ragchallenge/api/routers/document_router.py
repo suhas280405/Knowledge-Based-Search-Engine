@@ -12,9 +12,9 @@ def get_processor(request: Request) -> DocumentProcessor:
 
 
 @router.post('/upload')
-async def upload_document(file: UploadFile = File(...), user_id: Optional[str] = Query(None),
+async def upload_document(request: Request, file: UploadFile = File(...), user_id: Optional[str] = Query(None),
                           processor: DocumentProcessor = Depends(get_processor)):
-    owner = str(uuid.uuid4()) if user_id is None else user_id
+    owner = request.state.owner
     result = await processor.process_and_store_document(file, owner)
     return dict(result, user_id=owner)
 
@@ -39,9 +39,9 @@ def delete_document(user_id: str, document_id: str, processor: DocumentProcessor
 
 
 @router.post('/upload-multiple')
-async def upload_multiple_documents(files: list[UploadFile] = File(...), user_id: Optional[str] = Query(None),
+async def upload_multiple_documents(request: Request, files: list[UploadFile] = File(...), user_id: Optional[str] = Query(None),
                                     processor: DocumentProcessor = Depends(get_processor)):
-    owner = str(uuid.uuid4()) if user_id is None else user_id
+    owner = request.state.owner
     try:
         processor._scope(owner)
         if len(files) > processor.config.max_batch_files:

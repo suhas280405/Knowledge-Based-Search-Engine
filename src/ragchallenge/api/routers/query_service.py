@@ -9,8 +9,8 @@ router = APIRouter(responses={404: {"description": "Not Found"}})
 # ---------------------------- Endpoints --------------------------- #
 
 @router.post("/expand-query", response_model=QueryResponse)
-async def generate_queries(request: ChatRequest):
-    """Generate expanded and hypothetical queries for a given question. Is used to expand the user's input."""
+def generate_queries(request: ChatRequest):
+    """Generate optional alternative queries using the configured provider."""
     try:
         # Get the user's question from the last message in the list and expand it
         user_message = request.messages[-1].content
@@ -19,5 +19,5 @@ async def generate_queries(request: ChatRequest):
 
     except ModelUnavailableError as e:
         raise HTTPException(status_code=503, detail=str(e)) from None
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        raise HTTPException(status_code=503, detail='Query expansion is temporarily unavailable') from None

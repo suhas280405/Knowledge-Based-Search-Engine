@@ -6,7 +6,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 import httpx
-from fastapi.testclient import TestClient
+from session_client import TestClient
 from langchain_core.documents import Document
 from langchain_core.runnables import RunnableLambda
 from ragchallenge.api import api, llm, rag
@@ -14,6 +14,7 @@ from ragchallenge.api.config import Settings
 from ragchallenge.api.interfaces.ragmodelexpanded import QuestionAnsweringWithQueryExpansion
 from ragchallenge.api.routers import qa_service
 from ragchallenge.gui import enhanced_main as gui
+gui._current_session.set({'user_id':'alice','token':'fixture'})
 
 
 class AnswerProviderTests(unittest.TestCase):

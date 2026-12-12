@@ -21,7 +21,7 @@ class QueryParaphraser:
     @staticmethod
     def parse_output(result):
         """Parses the result and splits it into a list of paraphrased queries based on newlines."""
-        result = result.content
+        result = str(result.text)
         return [line.strip() for line in result.split('\n') if line.strip()]
 
     def rephrase(self, question: str) -> list:

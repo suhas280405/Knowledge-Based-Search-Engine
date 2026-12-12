@@ -36,67 +36,27 @@ def get_rag_model():
     return RAG_MODEL
 
 
+class EmptyStore:
+    def similarity_search_with_score(self, query, k):
+        return []
+
+
 def get_user_rag_model(user_id: Optional[str] = None) -> QuestionAnsweringWithQueryExpansion:
-    """
-    Get RAG model for specific user or default model.
-    
-    Args:
-        user_id: User ID to load personal vector store, None for default
-        
-    Returns:
-        QuestionAnsweringWithQueryExpansion instance
-    """
-    if user_id:
-        # Load user-specific vector store
-        user_vectorstore_path = config.user_vectorstore_path(user_id)
-        
-        if user_vectorstore_path.exists():
-            try:
-                user_vectorstore = open_vectorstore(user_vectorstore_path, config)
-                
-                return QuestionAnsweringWithQueryExpansion(
-                    knowledge_vector_database=user_vectorstore,
-                    prompt_template=prompt_template,
-                    question_generator=PARAPHRASER,
-                    model=LLM
-                )
-            except Exception as e:
-                print(f"⚠️  Error loading user vectorstore for {user_id}: {e}")
-                # Fallback to default
-                return RAG_MODEL
-    
-    # Return default RAG model
-    return get_rag_model()
+    """Search only the selected personal store; missing stores are empty."""
+    if not user_id:
+        raise ValueError('A user ID is required for personal search')
+    path = config.user_vectorstore_path(user_id)
+    store = open_vectorstore(path, config) if path.exists() else EmptyStore()
+    return QuestionAnsweringWithQueryExpansion(knowledge_vector_database=store,
+        prompt_template=prompt_template, question_generator=PARAPHRASER, model=LLM,
+        store_name='personal')
 
 
 def get_combined_rag_model(user_id: Optional[str] = None) -> QuestionAnsweringWithQueryExpansion:
-    """
-    Get RAG model that searches both user documents and default knowledge base.
-    
-    Args:
-        user_id: User ID to include personal vector store
-        
-    Returns:
-        QuestionAnsweringWithQueryExpansion instance with combined search capability
-    """
-    if user_id:
-        user_vectorstore_path = config.user_vectorstore_path(user_id)
-        
-        if user_vectorstore_path.exists():
-            try:
-                # Create a combined retriever that searches both stores
-                user_vectorstore = open_vectorstore(user_vectorstore_path, config)
-                
-                # For now, return user-specific model
-                # TODO: Implement true combined search across multiple vector stores
-                return QuestionAnsweringWithQueryExpansion(
-                    knowledge_vector_database=user_vectorstore,
-                    prompt_template=prompt_template,
-                    question_generator=PARAPHRASER,
-                    model=LLM
-                )
-            except Exception as e:
-                print(f"⚠️  Error loading combined vectorstore for {user_id}: {e}")
-    
-    # Fallback to default
-    return get_rag_model()
+    """Search both selected personal and default stores, or fail visibly."""
+    personal = get_user_rag_model(user_id)
+    default = get_rag_model()
+    return QuestionAnsweringWithQueryExpansion(
+        knowledge_vector_database=default.knowledge_vector_database,
+        additional_stores=[('personal', personal.knowledge_vector_database)],
+        prompt_template=prompt_template, question_generator=PARAPHRASER, model=LLM)

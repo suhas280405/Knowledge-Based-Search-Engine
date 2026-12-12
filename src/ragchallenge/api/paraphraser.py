@@ -1,7 +1,9 @@
 
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.prompts import ChatPromptTemplate
-from ragchallenge.api.llm import LLM
+from ragchallenge.api.llm import get_llm
+from ragchallenge.api.config import settings
+from langchain_core.runnables import RunnableLambda
 from ragchallenge.api.interfaces.paraphraser import QueryParaphraser
 
 # ---------------------------- Load Paraphraser --------------------------- #
@@ -24,5 +26,12 @@ prompt_template_paraphrase = ChatPromptTemplate.from_messages(
 )
 
 # Create an instance of QueryParaphraser
+def invoke_expansion(prompt):
+    # A single bounded request, initialized only when expansion is requested.
+    config = settings.model_copy(update={'llm_timeout': settings.rag_expansion_timeout,
+                                          'llm_max_retries': 0,
+                                          'llm_max_output_tokens': 256})
+    return get_llm(config).invoke(prompt)
+
 PARAPHRASER = QueryParaphraser(
-    model=LLM, prompt_template=prompt_template_paraphrase)
+    model=RunnableLambda(invoke_expansion), prompt_template=prompt_template_paraphrase)

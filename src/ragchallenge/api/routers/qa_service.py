@@ -19,7 +19,12 @@ def generate_answer(
     use_combined: bool = Query(False, description="Search both personal and default knowledge base"),
     provider: Optional[Literal["google", "groq"]] = Query(None)
 ):
-    """Generate an answer to a question and append it as the last message. Uses RAG, query expansion, and hypothetical question generation."""
+    """Default: no user_id. Personal: user_id. Combined: user_id and use_combined=true.
+
+    User IDs select local stores; they are not authenticated until R6.
+    """
+    if use_combined and not user_id:
+        raise HTTPException(status_code=422, detail='Combined search requires a user ID')
     try:
         # Get the user's question from the last message in the list
         user_message = request.messages[-1].content
@@ -39,6 +44,7 @@ def generate_answer(
         return ChatResponse(
             provider=provider or settings.llm_provider,
             model=settings.groq_chat_model if provider == "groq" else settings.chat_model if (provider or settings.llm_provider) == "google" else "mock",
+            expansion_status=response.get('expansion_status', 'disabled'),
             messages=request.messages, 
             questions=response.get("question"), 
             documents=response.get("documents"),
@@ -65,6 +71,7 @@ def generate_answer_personal(request: ChatRequest, user_id: str, provider: Optio
         return ChatResponse(
             provider=provider or settings.llm_provider,
             model=settings.groq_chat_model if provider == "groq" else settings.chat_model if (provider or settings.llm_provider) == "google" else "mock",
+            expansion_status=response.get('expansion_status', 'disabled'),
             messages=request.messages, 
             questions=response.get("question"), 
             documents=response.get("documents"),

@@ -10,7 +10,8 @@ from ragchallenge.api.config import settings
 
 from html import escape
 import gradio as gr
-import requests
+import requests as http_requests
+from contextvars import ContextVar, copy_context
 import json
 import uuid
 from typing import List, Optional
@@ -20,8 +21,39 @@ from concurrent.futures import ThreadPoolExecutor
 # Configuration
 API_URL = settings.api_base_url
 
-# Global user session
-user_session = {"user_id": str(uuid.uuid4())}
+# Authentication state is supplied by Gradio for each browser session.
+_current_session = ContextVar('anonymous_session', default=None)
+
+def get_session():
+    state = _current_session.get()
+    if not state:
+        raise RuntimeError('Open the app to start an anonymous workspace.')
+    return state
+
+class SessionRequests:
+    def __getattr__(self, method):
+        def send(*args, **kwargs):
+            state = get_session()
+            kwargs['headers'] = dict(kwargs.get('headers', {}), Authorization='Bearer ' + state['token'])
+            return getattr(http_requests, method)(*args, **kwargs)
+        return send
+
+requests = SessionRequests()
+
+def browser_callback(function):
+    def callback(*args):
+        state = args[-1]
+        if not state:
+            response = http_requests.post(f'{API_URL}/sessions', timeout=15)
+            response.raise_for_status()
+            state = response.json()
+        marker = _current_session.set(state)
+        try:
+            result = function(*args[:-1])
+            return (*result, state) if isinstance(result, tuple) else (result, state)
+        finally:
+            _current_session.reset(marker)
+    return callback
 
 def upload_document(file_path: str, user_id: str = None) -> dict:
     """Upload a document to the RAG system."""
@@ -29,7 +61,7 @@ def upload_document(file_path: str, user_id: str = None) -> dict:
         return {"error": "No file selected"}
     
     if not user_id:
-        user_id = user_session["user_id"]
+        user_id = get_session()["user_id"]
     
     try:
         with open(file_path, 'rb') as f:
@@ -50,7 +82,7 @@ def upload_multiple_documents(files: List[str], user_id: str = None) -> dict:
         return {"error": "No files selected"}
     
     if not user_id:
-        user_id = user_session["user_id"]
+        user_id = get_session()["user_id"]
     
     try:
         files_data = []
@@ -78,7 +110,7 @@ def upload_multiple_documents(files: List[str], user_id: str = None) -> dict:
 def list_user_documents(user_id: str = None) -> dict:
     """List documents in user's knowledge base."""
     if not user_id:
-        user_id = user_session["user_id"]
+        user_id = get_session()["user_id"]
     
     try:
         response = requests.get(f"{API_URL}/documents/list/{user_id}", timeout=60)
@@ -92,7 +124,7 @@ def list_user_documents(user_id: str = None) -> dict:
 def delete_document(document_name: str, user_id: str = None) -> dict:
     """Delete a document from user's knowledge base."""
     if not user_id:
-        user_id = user_session["user_id"]
+        user_id = get_session()["user_id"]
     
     try:
         response = requests.delete(f"{API_URL}/documents/{user_id}/{document_name}", timeout=60)
@@ -106,7 +138,7 @@ def delete_document(document_name: str, user_id: str = None) -> dict:
 def get_vectorstore_info(user_id: str = None) -> dict:
     """Get information about user's vector store."""
     if not user_id:
-        user_id = user_session["user_id"]
+        user_id = get_session()["user_id"]
     
     try:
         response = requests.get(f"{API_URL}/documents/vectorstore/info/{user_id}", timeout=60)
@@ -120,7 +152,7 @@ def get_vectorstore_info(user_id: str = None) -> dict:
 def clear_vectorstore(user_id: str = None) -> dict:
     """Clear all documents from user's vector store."""
     if not user_id:
-        user_id = user_session["user_id"]
+        user_id = get_session()["user_id"]
     
     try:
         response = requests.post(f"{API_URL}/documents/clear/{user_id}", params={"confirm": True}, timeout=60)
@@ -137,16 +169,17 @@ def ask_question(question: str, knowledge_base_type: str = "personal", user_id: 
         return "Please enter a question.", "", "", ""
     if provider == 'Compare both':
         with ThreadPoolExecutor(max_workers=2) as pool:
-            futures = [pool.submit(ask_question, question, knowledge_base_type, user_id, name)
+            futures = [pool.submit(copy_context().run, ask_question, question, knowledge_base_type, user_id, name)
                        for name in ('Gemini', 'Groq')]
             results = [future.result() for future in futures]
         panels = ''.join(f'<section style="flex:1;min-width:250px"><h3>{name}</h3>{result[0]}</section>'
                          for name, result in zip(('Gemini', 'Groq'), results))
         evidence = '\n\n'.join(f'{name}\n{result[2]}' for name, result in zip(('Gemini', 'Groq'), results))
-        return f'<div style="display:flex;flex-wrap:wrap;gap:24px">{panels}</div>', results[0][1], evidence, f'Knowledge Base: {knowledge_base_type}'
+        details = '\n'.join(f'{name}: {result[3]}' for name, result in zip(('Gemini', 'Groq'), results))
+        return f'<div style="display:flex;flex-wrap:wrap;gap:24px">{panels}</div>', results[0][1], evidence, details
     
     if not user_id:
-        user_id = user_session["user_id"]
+        user_id = get_session()["user_id"]
     
     try:
         messages = [{"role": "user", "content": question}]
@@ -177,15 +210,15 @@ def ask_question(question: str, knowledge_base_type: str = "personal", user_id: 
                     answer = msg.get("content", "")
             
             # Format additional info
-            questions = "\\n".join(result.get("questions", []))
-            documents = "\n\n".join(f"[{src['citation_id']}] {src['filename']} (page {src.get('page') or 'n/a'})\n{src['passage']}" for src in result.get("sources", []))
+            questions = "\n".join(result.get("questions", []))
+            documents = "\n\n".join(f"[{src['citation_id']}] {src['filename']} (page {src.get('page') or 'n/a'}, {src.get('knowledge_base', 'default')})\n{src['passage']}" for src in result.get("sources", []))
             kb_type = result.get("knowledge_base_type", knowledge_base_type)
             
             # Enhance the answer display
             model_label = escape(result.get('model', ''))
             enhanced_answer = f'<small>{model_label}</small><pre style="white-space:pre-wrap">' + escape(answer) + '</pre>'
             
-            return enhanced_answer, questions, documents, f"Knowledge Base: {kb_type}"
+            return enhanced_answer, questions, documents, f"Knowledge Base: {kb_type} | Query expansion: {result.get('expansion_status', 'disabled')}"
         else:
             error_msg = f"API Error: {response.status_code} - {response.text}"
             return escape(error_msg), "", "", ""
@@ -260,7 +293,7 @@ def handle_file_upload(file):
         """
         
         # Update global user session
-        user_session["user_id"] = result["user_id"]
+        # Owner is assigned by the API session, never changed by an upload.
         
         return success_html, get_document_list_display()
 
@@ -285,7 +318,7 @@ def handle_multiple_file_upload(files):
         """
         
         # Update global user session
-        user_session["user_id"] = result["user_id"]
+        # Owner is assigned by the API session, never changed by an upload.
         
         return success_html, get_document_list_display()
 
@@ -355,6 +388,7 @@ def get_vectorstore_info_display():
 # Create Gradio interface
 def create_interface():
     with gr.Blocks(title="RAG Knowledge Base Manager", theme=gr.themes.Soft()) as app:
+        browser_session = gr.State(value=None)
         gr.Markdown("# 🧠 RAG Knowledge Base Manager")
         gr.Markdown("Upload documents and ask questions using Retrieval-Augmented Generation (RAG)")
         
@@ -387,7 +421,7 @@ def create_interface():
             with gr.Row():
                 with gr.Column(scale=2):
                     gr.Markdown("### 📋 Document List")
-                    doc_list = gr.Markdown(value=get_document_list_display())
+                    doc_list = gr.Markdown(value="Your workspace is ready. Upload a document to begin.")
                     refresh_btn = gr.Button("🔄 Refresh List")
                 
                 with gr.Column(scale=1):
@@ -443,49 +477,52 @@ def create_interface():
         
         # Event handlers
         upload_btn.click(
-            handle_file_upload,
-            inputs=[file_upload],
-            outputs=[upload_result, doc_list]
+            browser_callback(handle_file_upload),
+            inputs=[file_upload, browser_session],
+            outputs=[upload_result, doc_list, browser_session]
         )
         
         multi_upload_btn.click(
-            handle_multiple_file_upload,
-            inputs=[files_upload],
-            outputs=[multi_upload_result, doc_list]
+            browser_callback(handle_multiple_file_upload),
+            inputs=[files_upload, browser_session],
+            outputs=[multi_upload_result, doc_list, browser_session]
         )
         
         refresh_btn.click(
-            lambda: get_document_list_display(),
-            outputs=[doc_list]
+            browser_callback(lambda: get_document_list_display()),
+            inputs=[browser_session],
+            outputs=[doc_list, browser_session]
         )
         
         delete_btn.click(
-            handle_document_deletion,
-            inputs=[doc_to_delete],
-            outputs=[delete_result, doc_list]
+            browser_callback(handle_document_deletion),
+            inputs=[doc_to_delete, browser_session],
+            outputs=[delete_result, doc_list, browser_session]
         )
         
         info_btn.click(
-            get_vectorstore_info_display,
-            outputs=[vectorstore_info]
+            browser_callback(get_vectorstore_info_display),
+            inputs=[browser_session],
+            outputs=[vectorstore_info, browser_session]
         )
         
         clear_btn.click(
-            handle_vectorstore_clear,
-            inputs=[clear_confirm],
-            outputs=[clear_result, doc_list]
+            browser_callback(handle_vectorstore_clear),
+            inputs=[clear_confirm, browser_session],
+            outputs=[clear_result, doc_list, browser_session]
         )
         
         ask_btn.click(
-            lambda q, kb, provider: ask_question(q, kb, provider=provider),
-            inputs=[question_input, knowledge_base_choice, answer_provider],
-            outputs=[answer_output, questions_output, documents_output, kb_info_output]
+            browser_callback(lambda q, kb, provider: ask_question(q, kb, provider=provider)),
+            inputs=[question_input, knowledge_base_choice, answer_provider, browser_session],
+            outputs=[answer_output, questions_output, documents_output, kb_info_output, browser_session]
         )
         
         # Auto-refresh document list on tab switch
         app.load(
-            lambda: get_document_list_display(),
-            outputs=[doc_list]
+            browser_callback(lambda: get_document_list_display()),
+            inputs=[browser_session],
+            outputs=[doc_list, browser_session]
         )
     
     return app
@@ -493,7 +530,7 @@ def create_interface():
 if __name__ == "__main__":
     # Display user session info
     print(f"🚀 Starting RAG Knowledge Base Manager")
-    print(f"👤 User Session ID: {user_session['user_id']}")
+
     print(f"🔗 API URL: {API_URL}")
     
     # Create and launch the interface

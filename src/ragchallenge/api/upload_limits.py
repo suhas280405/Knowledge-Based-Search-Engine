@@ -20,15 +20,24 @@ class UploadBodyLimitMiddleware:
             return await JSONResponse({'detail': 'Invalid Content-Length'}, status_code=400)(scope, receive, send)
         if too_large:
             return await JSONResponse({'detail': 'Upload request exceeds the configured body limit'}, status_code=413)(scope, receive, send)
-        size = 0
-
-        async def bounded_receive():
-            nonlocal size
-            message = await receive()
-            if message['type'] == 'http.request':
-                size += len(message.get('body', b''))
+        # Validate before passing through HTTP session middleware, which can wrap
+        # receive exceptions and turn a chunked overflow into a parser error.
+        import tempfile
+        with tempfile.SpooledTemporaryFile(max_size=1024 * 1024) as body:
+            size = 0
+            while True:
+                message = await receive()
+                if message['type'] == 'http.disconnect':
+                    return
+                chunk = message.get('body', b'')
+                size += len(chunk)
                 if size > limit:
-                    raise HTTPException(413, 'Upload request exceeds the configured body limit')
-            return message
-
-        await self.app(scope, bounded_receive, send)
+                    return await JSONResponse({'detail':'Upload request exceeds the configured body limit'}, status_code=413)(scope, receive, send)
+                body.write(chunk)
+                if not message.get('more_body', False):
+                    break
+            body.seek(0)
+            async def bounded_receive():
+                chunk = body.read(65536)
+                return {'type':'http.request', 'body':chunk, 'more_body':body.tell() < size}
+            await self.app(scope, bounded_receive, send)

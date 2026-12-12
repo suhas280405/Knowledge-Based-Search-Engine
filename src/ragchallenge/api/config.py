@@ -39,6 +39,9 @@ class Settings(BaseSettings):
     gui_host: str = '127.0.0.1'
     gui_port: int = Field(default=7860, ge=1, le=65535)
     gui_share: bool = False
+    session_ttl_seconds: int = Field(default=86400, ge=60)
+    session_creations_per_minute: int = Field(default=30, ge=1)
+    session_requests_per_minute: int = Field(default=120, ge=1)
     cors_origins: list[str] = ['http://localhost:7860', 'http://127.0.0.1:7860']
     startup_timeout: float = Field(default=60, gt=0)
     max_upload_bytes: int = Field(default=10 * 1024 * 1024, gt=0)
@@ -52,6 +55,9 @@ class Settings(BaseSettings):
     document_chunk_overlap: int = Field(default=200, ge=0)
     document_lock_timeout: float = Field(default=30, gt=0)
     rag_top_k: int = Field(default=4, ge=1, le=20)
+    rag_query_expansion: bool = False
+    rag_expansion_max_alternatives: int = Field(default=2, ge=1, le=3)
+    rag_expansion_timeout: float = Field(default=8, gt=0, le=30)
     rag_context_chars: int = Field(default=12000, ge=100, le=100000)
     # Squared L2, normalized gte-small; measured by scripts/evaluate_r4.py.
     rag_max_distance: float | None = Field(default=0.4, ge=0)

@@ -10,5 +10,5 @@ def generate_questions(request: DocumentRequest):
     try:
         return QuestionsResponse(document=request.document,
             generated_questions=QUESTION_GENERATOR.generate(request.document))
-    except Exception as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from None
+    except Exception:
+        raise HTTPException(status_code=503, detail='Question generation is temporarily unavailable') from None

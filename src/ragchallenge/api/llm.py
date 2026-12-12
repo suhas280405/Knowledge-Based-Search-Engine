@@ -72,7 +72,7 @@ def invoke_groq(value):
             content = response.json()['choices'][0]['message']['content']
             if not isinstance(content, str) or not content.strip():
                 raise ValueError('Empty answer')
-            return AIMessage(content=content)
+            return AIMessage(content=content, response_metadata={'usage': response.json().get('usage', {})})
         except httpx.TransportError:
             if attempt < settings.llm_max_retries:
                 continue

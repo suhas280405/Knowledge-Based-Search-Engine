@@ -23,6 +23,8 @@ def create_app(config=settings):
 
     app = FastAPI(title=config.app_name, description=config.app_description,
                   version=config.app_version, lifespan=lifespan)
+    from .sessions import install_sessions
+    install_sessions(app, config)
     app.state.document_processor = DocumentProcessor(config)
     app.add_middleware(UploadBodyLimitMiddleware, config=config)
     app.add_middleware(CORSMiddleware, allow_origins=config.cors_origins,
