@@ -128,4 +128,3 @@ class FrontendTests(unittest.TestCase):
             dependency=next(d for d in config['dependencies'] if d['api_name']==name)
             self.assertEqual(dependency['trigger_mode'], 'once')
             self.assertEqual(dependency['show_progress'], 'full')
-
