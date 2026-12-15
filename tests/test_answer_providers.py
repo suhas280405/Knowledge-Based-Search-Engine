@@ -1,6 +1,7 @@
 """Provider selection, safe failures and answer comparison; no network calls."""
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
@@ -52,7 +53,8 @@ class AnswerProviderTests(unittest.TestCase):
         model = QuestionAnsweringWithQueryExpansion(default, rag.prompt_template, store)
         with patch.object(qa_service, 'get_rag_model', return_value=model), patch.object(
                 qa_service, 'get_answer_llm', side_effect=lambda p: RunnableLambda(lambda _: p + ' answer [S1]')):
-            with TestClient(api.app) as client:
+            with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[1]/'tmp') as folder, \
+                 TestClient(api.create_app(Settings(_env_file=None, storage_root=Path(folder), llm_provider='mock'))) as client:
                 for provider in ('google', 'groq'):
                     result = client.post('/generate-answer', params={'provider':provider},
                         json={'messages':[{'role':'user','content':'Who manages Cedar?'}]})

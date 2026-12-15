@@ -117,6 +117,8 @@ data/cv_vectorstore/
 *.md
 !README.md
 !RED_CORE_RESTORATION_PLAN.md
+!ORANGE_DEMO_READINESS_PLAN.md
+!examples/demo/*.md
 !DEMO_SCRIPT.md
 !*.example.txt
 

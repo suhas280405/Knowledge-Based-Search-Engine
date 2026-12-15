@@ -1,5 +1,7 @@
 """FastAPI startup and dependency diagnostics without remote calls on import."""
 from contextlib import asynccontextmanager
+import asyncio
+import logging
 import tempfile
 
 from fastapi import FastAPI
@@ -19,14 +21,37 @@ def create_app(config=settings):
     async def lifespan(app):
         config.create_directories()
         config.validate_device()
-        yield
+        if getattr(app.state, 'prepare_demo_samples', False):
+            from .demo_samples import prepare_demo_samples
+            await prepare_demo_samples(config)
+        from starlette.concurrency import run_in_threadpool
+        async def sweep():
+            try:
+                await run_in_threadpool(app.state.demo.cleanup)
+            except Exception as exc:
+                logging.getLogger(__name__).warning('Cleanup sweep deferred (%s)', type(exc).__name__)
+        await sweep()
+        stop = asyncio.Event()
+        async def cleanup_loop():
+            while not stop.is_set():
+                try:
+                    await asyncio.wait_for(stop.wait(), config.cleanup_interval_seconds)
+                except TimeoutError:
+                    await sweep()
+        task = asyncio.create_task(cleanup_loop())
+        try:
+            yield
+        finally:
+            stop.set()
+            await task
 
     app = FastAPI(title=config.app_name, description=config.app_description,
                   version=config.app_version, lifespan=lifespan)
-    from .sessions import install_sessions
-    install_sessions(app, config)
     app.state.document_processor = DocumentProcessor(config)
     app.add_middleware(UploadBodyLimitMiddleware, config=config)
+    # Admission precedes body buffering/parsing, including rejected concurrent uploads.
+    from .sessions import install_sessions
+    install_sessions(app, config)
     app.add_middleware(CORSMiddleware, allow_origins=config.cors_origins,
                        allow_credentials=True, allow_methods=['*'], allow_headers=['*'])
 
@@ -34,6 +59,15 @@ def create_app(config=settings):
     def health():
         """Liveness: the HTTP process is responding, not proof that RAG is ready."""
         return {'status': 'alive'}
+
+    @app.get('/demo-samples', tags=['Diagnostics'])
+    def demo_samples():
+        from .demo_samples import samples_ready
+        try:
+            available = samples_ready(config)
+        except Exception:
+            available = False
+        return {'available': available, 'corpus': 'synthetic-v1'}
 
     @app.get('/ready', tags=['Diagnostics'])
     def ready():

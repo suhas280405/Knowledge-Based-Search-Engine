@@ -1,6 +1,9 @@
 # RAG Knowledge-Based Search Engine
 
 ## Overview
+
+Development trackers: [Red core restoration](RED_CORE_RESTORATION_PLAN.md) and
+[Orange recruiter-demo readiness](ORANGE_DEMO_READINESS_PLAN.md).
 Retrieval-Augmented Generation (RAG) system for intelligent document Q&A. Upload documents, ask questions, and get AI-powered answers using Google Gemini. Each user has a private, secure knowledge base.
 
 ## Key Features
@@ -83,6 +86,122 @@ Retrieval-Augmented Generation (RAG) system for intelligent document Q&A. Upload
 ![API Endpoints](static/screenshot_api.png) -->
 
 ## Installation & Setup
+
+### Orange deployment candidate
+
+`python -B deploy.py` serves the maintained Gradio interface and FastAPI together
+on port 7860 (`PORT` overrides it). Activate the project environment first. The
+existing local development launcher remains available below.
+
+The candidate [Dockerfile](Dockerfile) uses Python 3.12.16, the existing Poetry
+lockfile, CPU embeddings prepared during the build, and an unprivileged user.
+Local `.env`, caches and visitor data are excluded from the build context.
+**Linux image verification is still pending**: Docker is unavailable on the current
+Windows machine. This is not a deployed or accepted release.
+Deployment work (O1) is currently paused while local Orange tasks proceed. Docker
+is optional; native Python hosting can be selected when deployment work resumes.
+
+On a Linux Docker host, run the offline acceptance build before the production
+build. The verification target runs the core tests, retrieval fixtures and mounted
+HTTP/UI smoke without provider keys or paid generation:
+
+```sh
+docker build --target verification -t rag-demo-check .
+docker build --target production -t rag-demo .
+docker image inspect rag-demo --format '{{.Size}}'
+docker run --name orange-demo --init --cpus=2 --memory=16g -p 127.0.0.1:7860:7860 -e LLM_PROVIDER=mock rag-demo
+```
+
+From another terminal, check `http://127.0.0.1:7860/health`, `/ready`, the UI,
+and `docker stats --no-stream orange-demo`. Record image size, build/start time
+and memory before accepting the host. This command uses visibly labeled mock
+answers. Live mode needs runtime Gemini/Groq secrets and separate acceptance;
+never pass keys as image build arguments. Public HTTPS hosting is tracked in O6.
+
+Visitor sessions, catalogs and vectors share ephemeral `/app/runtime/data`.
+Container replacement can reset them; an ordinary process restart may retain them.
+No visitor-data backup or persistence guarantee is provided. Retention cleanup and
+application quotas are implemented in O2; hosted capacity remains unverified.
+See the [Orange plan](ORANGE_DEMO_READINESS_PLAN.md)
+for the proposed host/budget, measurements and remaining gates.
+
+### Anonymous workspace limits (Orange O2)
+
+New workspaces expire after 24 hours. The API cleans registered expired document
+stores and ingestion temp files at startup and every five minutes, deferring active
+requests and retrying file errors. Unknown historical stores and the default index
+are preserved. Gradio staging is cleaned separately; deletion is not guaranteed
+during downtime or file-lock failures. Refresh creates a new workspace. The
+**Start new workspace** button clears the old view and creates an empty workspace;
+it does not restore previous documents. Use non-sensitive demo files.
+
+Defaults: 10 documents / 2,000 chunks per workspace, 64 MiB workspace and 512 MiB
+global disk admission watermarks, one concurrent ingestion and two generations.
+Disk admission includes Gradio staging, but is not an exact filesystem quota.
+The bounded GUI queue holds 16 events. Generation bodies are limited to 64 KiB.
+
+Live requests reserve a daily provider-attempt allowance (40 per session, 400
+globally), including configured retries and optional expansion. Comparison reserves
+both requests. Unused reservations are not refunded; these are not token counts or
+billing caps. Counters survive API restart and reset at 00:00 UTC. Session creation
+is also bounded globally (100/day). Loopback GUI traffic shares the 30/minute host
+limit; forwarded IP headers are not trusted. Run exactly one API worker.
+
+Settings are documented in [.env-template](.env-template). Provider-account billing
+limits remain an explicit pre-deployment check in Orange O6.1a. The [Orange plan](ORANGE_DEMO_READINESS_PLAN.md)
+records cleanup boundaries, verification and limitations.
+
+### Maintained frontend (Orange O3)
+
+The Gradio workspace puts **add documents -> ask -> check sources** on one page.
+Choose Gemini, Groq or Compare both; choose your documents, the built-in collection,
+or both. The mounted entry point prepares the shipped fictional sample collection
+before serving traffic; standalone local launchers use the preparation command below.
+Select a citation to focus its source, then expand the passage. Comparison keeps a
+successful answer visible if the other provider fails and stacks on mobile screens.
+
+Manage documents through the filename picker; clear-all requires confirmation.
+The UI shows upload limits, busy/expiry guidance and processing feedback, with
+light/dark styles, keyboard focus and safe rendering of answers and document text.
+
+Local UI acceptance previews use **synthetic documents and labeled mock answers**:
+[desktop](screenshots/o3-desktop.png), [mobile](screenshots/o3-mobile.png),
+[dark mobile](screenshots/o3-dark-mobile.png). These are not hosted/live-provider
+screenshots. Deployment remains paused; quality/browser/load acceptance continues
+under O5 before public release.
+
+### Try without uploading (Orange O4)
+
+Select **Sample question → Try a sample → Ask question**. The selector offers a
+supported fact, a two-document answer, a missing-salary question that should
+abstain, and a Gemini/Groq comparison. It selects **Built-in documents** and
+does not upload anything or search your personal documents. Selecting a sample
+does not call an answer provider; Ask does. Comparison sends two independent
+requests. Use **My documents** to return to searching your uploads.
+
+The [versioned synthetic corpus](examples/demo/README.md) contains two fictional
+Markdown documents dedicated under CC0 1.0, separate from visitor workspaces.
+`python -B deploy.py` seeds it before accepting traffic, with cached local CPU
+embeddings and no generation calls. The candidate image includes the corpus.
+For the existing two-process local launcher, stop the server, activate the project
+environment, then run:
+
+```powershell
+python -B scripts/prepare_demo_samples.py
+python -B start_enhanced_app.py
+```
+
+Preparation is idempotent for unchanged content/settings, preserves unrelated
+default documents, and never clears visitor data. Use fresh default storage for
+the public demo so only the shipped samples are in its built-in collection.
+Embedding/chunk-setting changes require an intentional offline rebuild and renewed
+evaluation. An unprepared local collection makes Try a sample show an unavailable
+message; uploads and the fallback remain usable.
+
+**Preview if AI is unavailable** contains a source-backed illustrative answer and
+a clearly labeled earlier local screenshot with synthetic mock answers. It makes
+no live-provider claim. The README screenshots remain available while the host is
+asleep or starting. Real sample-answer quality and hosted acceptance remain O5/O6.
 
 The maintained Windows runtime is Python **3.12.16** (64-bit). Python 3.12
 receives security support through October 2028. Older notebooks and CV-specific

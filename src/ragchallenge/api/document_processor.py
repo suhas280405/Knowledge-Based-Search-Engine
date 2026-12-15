@@ -17,6 +17,7 @@ from starlette.concurrency import run_in_threadpool
 from .config import Settings
 from .document_catalog import now
 from .storage import get_embeddings, open_vectorstore
+from .demo_limits import DemoPolicy, storage_admission
 
 logger = logging.getLogger(__name__)
 MIME_TYPES = {
@@ -71,8 +72,10 @@ class DocumentProcessor:
             raise HTTPException(415, 'Content type does not match the supported file extension')
         return name, extension
 
-    async def _save_upload(self, upload, extension):
-        path = self.upload_dir / f'{uuid.uuid4().hex}{extension}'
+    async def _save_upload(self, upload, extension, owner):
+        directory = self.upload_dir / owner
+        directory.mkdir(parents=True, exist_ok=True)
+        path = directory / f'{uuid.uuid4().hex}{extension}'
         size = 0
         digest = hashlib.sha256()
         try:
@@ -92,6 +95,10 @@ class DocumentProcessor:
             return path, digest.hexdigest()
         except BaseException:
             path.unlink(missing_ok=True)
+            try:
+                directory.rmdir()
+            except OSError:
+                pass
             raise
 
     def extract_segments(self, path, extension):
@@ -233,6 +240,10 @@ class DocumentProcessor:
                     processing_status=record['status'], cleanup_pending=bool(record.get('retired_ids')))
 
     def _index_saved(self, path, digest, filename, extension, owner, directory, replace_id):
+        with storage_admission(self.config):
+            return self._index_locked(path, digest, filename, extension, owner, directory, replace_id)
+
+    def _index_locked(self, path, digest, filename, extension, owner, directory, replace_id):
         store = self._store(directory)
         with store.catalog.mutation():
             self._adopt_legacy(store, owner)
@@ -251,6 +262,9 @@ class DocumentProcessor:
                     raise HTTPException(409, 'Index settings changed; replace this document by ID to reindex it')
             if not replace_id:
                 previous = next((r for r in records if r['content_hash'] == digest and r['file_type'] == extension and r['status'] == 'failed'), None)
+            others = [r for r in records if not previous or r['document_id'] != previous['document_id']]
+            if owner != '__default__' and len(others) >= self.config.max_workspace_documents:
+                raise HTTPException(413, 'Workspace document allowance reached; delete a document first')
             document_id = previous['document_id'] if previous else str(uuid.uuid5(uuid.NAMESPACE_URL, f'{owner}:{digest}:{extension}'))
             sequence = 0
             while not previous and store.catalog.get(document_id):
@@ -277,6 +291,11 @@ class DocumentProcessor:
                             **segment.metadata, 'source': filename, 'document_id': document_id,
                             'generation': generation, 'owner_id': owner, 'chunk_id': index,
                             'file_type': extension, 'document_type': 'uploaded_document'}))
+                if owner != '__default__' and len(chunks) + sum(len(r['chunk_ids']) for r in others) > self.config.max_workspace_chunks:
+                    raise HTTPException(413, 'Workspace chunk allowance reached; delete documents or upload a smaller file')
+                # Conservative admission estimate, not a promise of an exact physical cap.
+                reserve = 1024 * 1024 + sum(8192 + len(c.page_content.encode('utf-8')) * 4 for c in chunks)
+                DemoPolicy(self.config, None).check_disk(directory, reserve=reserve)
                 attempt['chunk_ids'] = [c.id for c in chunks]
                 store.catalog.write(record, attempt=attempt)
                 index_store = self._store(directory, indexing=True)
@@ -315,7 +334,8 @@ class DocumentProcessor:
         try:
             owner, directory = self._scope(user_id)
             filename, extension = self._filename(upload_file)
-            path, digest = await self._save_upload(upload_file, extension)
+            DemoPolicy(self.config, None).check_disk(directory, reserve=self.config.max_upload_bytes)
+            path, digest = await self._save_upload(upload_file, extension, owner)
             return await run_in_threadpool(self._index_saved, path, digest, filename, extension, owner, directory, replace_id)
         except HTTPException:
             raise
@@ -327,6 +347,10 @@ class DocumentProcessor:
             try:
                 if path:
                     path.unlink(missing_ok=True)
+                    try:
+                        path.parent.rmdir()
+                    except OSError:
+                        pass  # Another upload may still use the owner's staging directory.
             finally:
                 await upload_file.close()
 

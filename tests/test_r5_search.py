@@ -77,7 +77,7 @@ class SearchModeTests(unittest.TestCase):
             with self.assertRaises(OSError):
                 rag.get_user_rag_model('alice')
         with patch.object(qa_service, 'get_user_rag_model', side_effect=OSError('private storage details')):
-            with TestClient(api.app) as client:
+            with TestClient(api.create_app(self.config)) as client:
                 result = client.post('/generate-answer', params={'user_id':'alice'},
                     json={'messages':[{'role':'user','content':'fact'}]})
                 self.assertEqual(result.status_code, 503)
@@ -94,7 +94,7 @@ class SearchModeTests(unittest.TestCase):
 
     def test_api_selects_and_reports_each_mode(self):
         with patch.object(qa_service, 'get_rag_model', return_value=rag.get_rag_model()):
-            with TestClient(api.app) as client:
+            with TestClient(api.create_app(self.config)) as client:
                 request = {'messages':[{'role':'user','content':'fact'}]}
                 for params, mode, allowed in [({}, 'default', {'default'}),
                     ({'user_id':'alice'}, 'personal', {'personal'}),
