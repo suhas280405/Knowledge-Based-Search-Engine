@@ -110,7 +110,7 @@ class RAGTests(unittest.TestCase):
         self.assertNotIn('<script>', answer)
         self.assertIn('&lt;script&gt;', answer)
         self.assertIn('[S1] facts.txt', evidence)
-        self.assertEqual(call.call_args.kwargs['timeout'], 60)
+        self.assertEqual(call.call_args.kwargs['timeout'], 240)
         response.status_code = 503
         response.text = '<img src=x onerror=bad()>'
         with patch.object(gui.requests, 'post', return_value=response):

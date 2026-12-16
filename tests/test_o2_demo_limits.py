@@ -192,8 +192,8 @@ class DemoLimitsTests(unittest.TestCase):
         policy = self.app.state.demo
         self.config.rag_query_expansion = True
         self.config.llm_max_retries = 1
-        self.assertEqual(policy.request_cost('/generate-answer', 'google'), 3)
-        self.assertEqual(policy.request_cost('/generate-answer', 'groq'), 3)
+        self.assertEqual(policy.request_cost('/generate-answer', 'google'), 7)
+        self.assertEqual(policy.request_cost('/generate-answer', 'groq'), 7)
         self.config.max_global_provider_attempts_per_day = 6
         self.config.max_session_provider_attempts_per_day = 6
         for _ in range(2):
@@ -231,7 +231,7 @@ class DemoLimitsTests(unittest.TestCase):
 
     def test_http_allowance_blocks_second_provider_even_with_a_new_session(self):
         from ragchallenge.api.routers import qa_service
-        self.config.max_global_provider_attempts_per_day = 2
+        self.config.max_global_provider_attempts_per_day = 6
         model = Mock()
         model.answer_question.return_value = dict(answer='[MOCK MODE] fixture', question=[], documents=[], sources=[], citations=[])
         with patch.object(qa_service, 'get_rag_model', return_value=model), patch.object(qa_service, 'get_answer_llm'):

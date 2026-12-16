@@ -37,7 +37,7 @@ class DocumentProcessor:
             separators=['\n\n', '\n', ' ', ''])
         self.embeddings = None
         pipeline = (config.embedding_model, config.embedding_normalize,
-                    config.document_chunk_size, config.document_chunk_overlap, 'extraction-v1')
+                    config.document_chunk_size, config.document_chunk_overlap, 'extraction-v3-docx-tables')
         self.pipeline_hash = hashlib.sha256(json.dumps(pipeline).encode()).hexdigest()
 
     def get_embeddings(self):
@@ -148,8 +148,17 @@ class DocumentProcessor:
                     elif element.tag.endswith('}tbl'):
                         table_index += 1
                         table = Table(element, doc)
-                        add('\n'.join(' | '.join(c.text for c in row.cells) for row in table.rows),
-                            table=table_index, section=section)
+                        rows = iter(' | '.join(c.text for c in row.cells) for row in table.rows)
+                        first = next(rows, '')
+                        prefix = (section + '\n' if section else '') + first
+                        block = prefix
+                        for row in rows:
+                            if len(block) + 1 + len(row) > self.config.document_chunk_size and block != prefix:
+                                add(block, table=table_index, section=section)
+                                block = prefix
+                            block += '\n' + row
+                        if first or block != prefix:
+                            add(block, table=table_index, section=section)
             else:
                 data = path.read_bytes()
                 if data.startswith((b'\xff\xfe', b'\xfe\xff')):
@@ -178,6 +187,24 @@ class DocumentProcessor:
             raise
         except Exception:
             raise HTTPException(400, 'Cannot extract this document; it may be corrupt or unsupported') from None
+        if extension == '.docx':
+            grouped, pending = [], []
+            def flush():
+                if pending:
+                    meta = dict(pending[0].metadata)
+                    meta['paragraph_end'] = pending[-1].metadata.get('paragraph', 0)
+                    title = meta.get('section', '')
+                    grouped.append(Chunk(page_content='\n\n'.join(([title] if title else []) + [s.page_content for s in pending]), metadata=meta))
+                    pending.clear()
+            for segment in segments:
+                if pending and (segment.metadata.get('section') != pending[0].metadata.get('section') or 'table' in segment.metadata):
+                    flush()
+                if 'table' in segment.metadata:
+                    grouped.append(segment)
+                elif segment.page_content != segment.metadata.get('section'):
+                    pending.append(segment)
+            flush()
+            segments = grouped
         if not segments:
             raise HTTPException(400, 'No extractable text found; scanned PDFs require OCR, which is not supported yet')
         return segments

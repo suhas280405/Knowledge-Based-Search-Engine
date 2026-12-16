@@ -96,7 +96,8 @@ class DemoPolicy:
             return 0
         if path == '/expand-query':
             return 1  # Expansion has retries disabled.
-        return 1 + self.config.llm_max_retries + (
+        multiplier = 3 if path.startswith('/generate-answer') else 1
+        return multiplier * (1 + self.config.llm_max_retries) + (
             int(self.config.rag_query_expansion) if path.startswith('/generate-answer') else 0)
 
     def check_disk(self, directory=None, reserve=0):

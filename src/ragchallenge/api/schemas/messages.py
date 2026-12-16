@@ -85,6 +85,7 @@ class EvidenceSource(BaseModel):
 
 
 class ChatResponse(BaseModel):
+    retrieval: dict = Field(default_factory=dict)
     provider: str = ''
     model: str = ''
     expansion_status: str = 'disabled'

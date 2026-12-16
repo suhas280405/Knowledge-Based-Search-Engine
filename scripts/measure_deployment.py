@@ -87,6 +87,8 @@ def main():
                 from gradio_client import Client
                 gui = Client(base, verbose=False)
                 gui.predict(api_name='/' + config.json()['dependencies'][-1]['api_name'])
+                blocked = gui.predict('What are the certifications?', 'personal', 'Groq', api_name='/ask')
+                assert 'Add documents first' in blocked[0], blocked
                 selected = gui.predict('Compare providers', api_name='/try_sample')
                 assert selected[:3] == ('When does Cedar launch?', 'default', 'Compare both'), selected
                 a, b = [client.post(base + '/sessions').json() for _ in range(2)]
@@ -118,7 +120,7 @@ def main():
                               synthetic_data_mib=round(size(folder / 'data') / 2**20, 2),
                               model_cache_mib=round(size(Path(env.get('SENTENCE_TRANSFORMERS_HOME', str(Path(env['HF_HOME']) / 'hub'))) / 'models--thenlper--gte-small') / 2**20, 1),
                               environment_mib=round(size(ROOT / '.venv') / 2**20, 1),
-                              checks='health, readiness, mounted UI/config/load callback, sample preparation/selection and real CPU sample retrieval, upload/list, cross-session denial; mock LLM; no paid calls')
+                              checks='health, readiness, mounted UI/config/load callback, empty-workspace Ask preflight, sample preparation/selection and real CPU sample retrieval, upload/list, cross-session denial; mock LLM; no paid calls')
                 print(json.dumps(report, indent=2))
         except Exception:
             if process:

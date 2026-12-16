@@ -33,6 +33,8 @@ class Settings(BaseSettings):
     llm_max_output_tokens: int = Field(default=2048, gt=0)
     llm_timeout: float = Field(default=30, gt=0)
     llm_max_retries: int = Field(default=1, ge=0, le=5)
+    google_request_interval: float = Field(default=4, ge=0, le=60)
+    groq_request_interval: float = Field(default=12, ge=0, le=60)
     api_host: str = '127.0.0.1'
     api_port: int = Field(default=8082, ge=1, le=65535)
     api_base_url: str | None = None
@@ -74,6 +76,8 @@ class Settings(BaseSettings):
     rag_context_chars: int = Field(default=12000, ge=100, le=100000)
     # Squared L2, normalized gte-small; measured by scripts/evaluate_r4.py.
     rag_max_distance: float | None = Field(default=0.4, ge=0)
+    # Keep bounded same-page PDF context once that document/page has a strong hit.
+    rag_pdf_page_context: bool = True
 
     @field_validator('embedding_model_device')
     @classmethod

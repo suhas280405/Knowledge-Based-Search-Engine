@@ -42,6 +42,7 @@ def generate_answer(
 
         # Return the updated messages list with the generated answer appended
         return ChatResponse(
+            retrieval=response.get('retrieval', {}),
             provider=provider or settings.llm_provider,
             model=settings.groq_chat_model if provider == "groq" else settings.chat_model if (provider or settings.llm_provider) == "google" else "mock",
             expansion_status=response.get('expansion_status', 'disabled'),
@@ -54,7 +55,7 @@ def generate_answer(
         )
 
     except ModelUnavailableError as e:
-        raise HTTPException(status_code=503, detail=str(e)) from None
+        raise HTTPException(status_code=429 if e.code in ('rate_limit', 'quota_exhausted') else 503, detail=str(e), headers={'X-Provider-Error': e.code, **({'Retry-After':str(e.retry_after)} if e.retry_after else {})}) from None
     except Exception as e:
         raise HTTPException(status_code=503, detail="Question answering is temporarily unavailable") from None
 
@@ -69,6 +70,7 @@ def generate_answer_personal(request: ChatRequest, user_id: str, provider: Optio
         request.messages.append(ChatMessage(role="assistant", content=response.get("answer")))
 
         return ChatResponse(
+            retrieval=response.get('retrieval', {}),
             provider=provider or settings.llm_provider,
             model=settings.groq_chat_model if provider == "groq" else settings.chat_model if (provider or settings.llm_provider) == "google" else "mock",
             expansion_status=response.get('expansion_status', 'disabled'),
@@ -81,6 +83,6 @@ def generate_answer_personal(request: ChatRequest, user_id: str, provider: Optio
         )
 
     except ModelUnavailableError as e:
-        raise HTTPException(status_code=503, detail=str(e)) from None
+        raise HTTPException(status_code=429 if e.code in ('rate_limit', 'quota_exhausted') else 503, detail=str(e), headers={'X-Provider-Error': e.code, **({'Retry-After':str(e.retry_after)} if e.retry_after else {})}) from None
     except Exception as e:
         raise HTTPException(status_code=503, detail="Question answering is temporarily unavailable") from None

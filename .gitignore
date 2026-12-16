@@ -119,6 +119,13 @@ data/cv_vectorstore/
 !RED_CORE_RESTORATION_PLAN.md
 !ORANGE_DEMO_READINESS_PLAN.md
 !examples/demo/*.md
+!testing_data/stress_corpus/*.md
+!testing_data/stress_corpus/*.docx
+!testing_data/stress_corpus/*.json
+!testing_data/stress_corpus/*.csv
+!testing_data/stress_corpus/results/**/*.json
+!testing_data/stress_corpus/results/**/*.md
+!testing_data/stress_corpus/results/**/*.csv
 !DEMO_SCRIPT.md
 !*.example.txt
 
@@ -418,3 +425,11 @@ cython_debug/
 
 # Preserved environment from the R1 runtime migration
 .venv-r1-backup/
+
+# Persistent backend handoff and fictional benchmark evidence. Keep these after
+# the generic Markdown/CSV/JSON exclusions so another checkout retains them.
+!BACKEND_PROGRESS_TRACKER.md
+!testing_data/stress_corpus/*.json
+!testing_data/stress_corpus/*.csv
+!testing_data/stress_corpus/results/**/*.json
+!testing_data/stress_corpus/results/**/*.csv

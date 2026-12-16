@@ -1,11 +1,20 @@
 """Single-process deployment: API routes first, maintained Gradio UI at /."""
 import os
 import sys
+import logging
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'src'))
 
 from ragchallenge.api.config import settings
+
+# Keep provider accounting available in server logs without enabling verbose
+# third-party HTTP logs. Events contain metadata only, never evidence or keys.
+usage_logger = logging.getLogger('ragchallenge.provider_usage')
+usage_logger.setLevel(logging.INFO)
+if not usage_logger.handlers:
+    usage_logger.addHandler(logging.StreamHandler())
+usage_logger.propagate = False
 
 # GUI callbacks use HTTP on loopback, never the public hostname. Set before GUI import.
 port = int(os.environ.get('PORT', '7860'))

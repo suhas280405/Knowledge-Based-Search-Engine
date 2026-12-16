@@ -40,7 +40,7 @@ CSS = """
 """
 
 EMPTY_ANSWER = '<div class="ks-empty">Your answer will appear here. Try a sample above, or add your own document, then ask a question.</div>'
-EMPTY_DOCS = '<div class="ks-empty"><strong>No documents yet.</strong><br>Add a PDF, DOCX, TXT or Markdown file above to get started.</div>'
+EMPTY_DOCS = '<div class="ks-empty"><strong>No indexed documents in this workspace.</strong><br>Choose files, then click Add documents. Wait for Ready to search. Files shown in the picker are not searchable until added.</div>'
 EMPTY_SOURCES = '<div class="ks-empty">Supporting passages appear here after a search. Select a citation in the answer to find its source.</div>'
 
 
@@ -63,6 +63,10 @@ def friendly_error(response):
     if code == 404:
         return 'That document is no longer available. Refresh the list and select another document.'
     if code == 429:
+        if any(provider in detail.lower() for provider in ('groq','gemini')) and 'quota' in detail.lower():
+            return detail
+        if 'rate or quota' in detail.lower():
+            return detail
         if 'daily' in detail.lower():
             return 'The demo has reached its daily allowance. Please try again after 00:00 UTC.'
         return 'The demo is busy or receiving too many requests. Please wait a moment and try again.'
@@ -78,6 +82,8 @@ def friendly_error(response):
         return 'This file could not be read. Check that it is not empty or damaged, then try another file.'
     if code == 503 and 'citation' in detail.lower():
         return 'The model returned an answer without valid source citations. Try again or choose the other provider.'
+    if code == 503 and any(word in detail.lower() for word in ('gemini', 'groq', 'evidence check')):
+        return detail
     if code in (502, 503, 504):
         return f'The service could not complete this request ({code}). Try again shortly or choose the other answer provider.'
     return 'This request could not be completed. Check your selection and try again.'

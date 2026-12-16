@@ -171,7 +171,7 @@ def ask_question(question, knowledge_base_type='personal', user_id=None, provide
         params = {} if knowledge_base_type == 'default' else {'user_id':owner, 'use_combined':knowledge_base_type == 'combined'}
         if provider:
             params['provider'] = {'Gemini':'google', 'Groq':'groq'}[provider]
-        response = requests.post(f'{API_URL}/generate-answer', json={'messages':[{'role':'user','content':question}]}, params=params, timeout=60)
+        response = requests.post(f'{API_URL}/generate-answer', json={'messages':[{'role':'user','content':question}]}, params=params, timeout=240)
         if response.status_code != 200:
             return f'<section class="ks-answer"><h3>{escape(label)}</h3>{notice("Answer unavailable", friendly_error(response), True)}</section>', '', EMPTY_SOURCES, ''
         result = response.json()
@@ -181,9 +181,32 @@ def ask_question(question, knowledge_base_type='personal', user_id=None, provide
         evidence = render_sources(sources, label) or notice('No supporting passages', 'Try a more specific question or add a relevant document.')
         hint = ('Select a citation to find its source, then expand the passage to check the answer.' if sources
                 else 'No supporting passages were found in the selected collection. Add a relevant document or try a more specific question.')
+        status = result.get('retrieval', {}).get('status')
+        if status == 'no_candidates':
+            hint = ('No indexed passages were found in this collection. Check that your upload appears as Ready to search. '
+                    'Refresh starts an empty workspace. Built-in search does not search your uploads.')
+        elif status == 'filtered_out':
+            hint = 'Search found candidates, but none passed the relevance filter. Try a more specific question.'
+        elif status == 'provider_abstained':
+            hint = 'Passages were retrieved, but the AI could not support an answer. Inspect the sources below; try a more specific question or the other provider.'
         return panel, '\n'.join(result.get('questions', [])), evidence, hint
     except (OSError, http_requests.RequestException, ValueError, RuntimeError, KeyError) as exc:
         return f'<section class="ks-answer"><h3>{escape(label)}</h3>{notice("Answer unavailable", _failure(exc)["error"], True)}</section>', '', EMPTY_SOURCES, ''
+
+
+def ui_ask(question, knowledge_base_type, provider):
+    # A staged file in the picker is not an indexed document. Check the actual
+    # current workspace, including after refresh/reset, before asking a provider.
+    if knowledge_base_type == 'personal':
+        result = list_user_documents()
+        if 'error' in result:
+            return notice('Could not check your documents', result['error'], True), '', EMPTY_SOURCES, ''
+        ready = [d for d in result.get('documents', []) if d.get('status') == 'ready' and d.get('chunks', 0) > 0]
+        if not ready:
+            message = ('Selecting a file only stages it. Click Add documents and wait for Ready to search, then ask again. '
+                       'Refreshing or starting a new workspace clears the indexed-document list.')
+            return notice('Add documents first', message, True), '', EMPTY_SOURCES, message
+    return ask_question(question, knowledge_base_type, provider=provider)
 
 
 def _workspace_view():
@@ -305,6 +328,8 @@ def create_interface():
                     f'**{settings.max_workspace_chunks:,} passages** per workspace. Scanned PDFs need OCR and are not supported yet.')
                 gr.Markdown('No login. **Refresh starts a new workspace.** Use non-sensitive files; relevant passages are sent to your selected AI provider.')
                 files = gr.File(label='Choose documents', file_count='multiple', type='filepath', file_types=['.pdf','.docx','.txt','.md'])
+                gr.Markdown('**Selecting a file is step 1.** Click **Add documents** below, then wait for **Ready to search** before asking. '
+                            'A filename in the picker alone does not mean it has been indexed in this workspace.')
                 upload = gr.Button('Add documents', variant='primary', interactive=False)
                 status = gr.HTML(notice('Starting your workspace', 'No login required. Your documents stay separate from other visitors.'), elem_id='workspace-status')
                 docs = gr.HTML(EMPTY_DOCS, label='Your documents')
@@ -347,7 +372,7 @@ def create_interface():
         events.append(refresh.click(browser_callback(lambda:_after_action(notice('Documents refreshed'))), [state], base_outputs+[state], api_name='refresh_documents', **opts))
         events.append(delete.click(browser_callback(ui_delete), [selector,state], base_outputs+[state], api_name='delete_document', **opts))
         events.append(clear.click(browser_callback(ui_clear), [confirm,state], base_outputs+[state], api_name='clear_documents', **opts))
-        events.append(ask.click(browser_callback(lambda q,k,p:ask_question(q,k,provider=p)), [question,mode,provider,state], [answer,queries,evidence,info,state],
+        events.append(ask.click(browser_callback(ui_ask), [question,mode,provider,state], [answer,queries,evidence,info,state],
             api_name='ask', trigger_mode='once', show_progress='full', concurrency_limit=2))
         init_outputs = base_outputs + buttons + [state]
         def new_workspace(current):
