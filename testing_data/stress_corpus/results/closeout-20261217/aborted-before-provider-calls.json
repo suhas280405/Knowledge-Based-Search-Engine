@@ -1,0 +1,23 @@
+{
+  "work_directory": "D:\\Knowledge-Based-Search-Engine\\tmp\\gui-200-1797449387",
+  "server_log": "D:\\Knowledge-Based-Search-Engine\\tmp\\gui-200-1797449387\\server.log",
+  "closeout": true,
+  "transport_retries": 0,
+  "checks": [
+    "empty workspace asks for upload"
+  ],
+  "questions": [],
+  "ready_status": 200,
+  "empty_workspace": [
+    "<div class=\"ks-status\" role=\"alert\"><strong>Add documents first</strong>Selecting a file only stages it. Click Add documents and wait for Ready to search, then ask again. Refreshing or starting a new workspace clears the indexed-document list.</div>",
+    "",
+    "<div class=\"ks-empty\">Supporting passages appear here after a search. Select a citation in the answer to find its source.</div>",
+    "Selecting a file only stages it. Click Add documents and wait for Ready to search, then ask again. Refreshing or starting a new workspace clears the indexed-document list."
+  ],
+  "error": "",
+  "provider_events": [],
+  "provider_counts": {
+    "google": {},
+    "groq": {}
+  }
+}

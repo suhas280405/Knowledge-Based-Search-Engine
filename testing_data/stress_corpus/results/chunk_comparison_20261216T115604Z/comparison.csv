@@ -1,0 +1,92 @@
+﻿chunk_size,overlap,method,id,question,reference,answer,selected sections,passage chars,audit or last raw response,error,seconds
+500,100,baseline,Q001,How long are production database backups retained?,35 days,Production database backups are retained for 35 days [S1] [S2].,SEC-01 — Production backup recovery; SEC-01 — Production backup recovery; SEC-03 — Access review evidence; DATA-01 — Analytics exports and deletion,1501,"{""supported"": true}",,21.22
+500,100,baseline,Q022,Who can authorize break-glass production access?,incident commander,"Based on the provided documents, the incident commander approves emergency production access [S1].",SEC-02 — Emergency access approval; SEC-02 — Emergency access approval; FIN-02 — Purchase approval thresholds; HR-02 — Contractor security requirements,1233,"{""supported"": true}",,6.12
+500,100,baseline,Q035,What are the P1 acknowledgement target and emergency-access approval role?,10 minutes; incident commander.,"Based on the provided documents:
+- The P1 acknowledgement target is within 10 minutes [S2]. 
+- The emergency production access is approved by the incident commander [S3].",OPS-01 — Incident response targets; OPS-01 — Incident response targets; SEC-02 — Emergency access approval; SEC-02 — Emergency access approval,1327,"```json
+{""supported"": true}
+```",,9.17
+500,100,baseline,Q047,What domestic lodging cap applies to travel on 1 July 2026?,INR 6500 per night,"For travel on 1 July 2026, domestic lodging reimbursement is capped at INR 6500 per night under policy TRV-2026-07 [S1] [S2].",FIN-01 — Travel allowance and effective dates; FIN-01 — Travel allowance and effective dates; FIN-02 — Purchase approval thresholds,951,"```json
+{""supported"": true}
+```",,8.58
+500,100,baseline,Q052,What is the international lodging reimbursement cap?,Insufficient evidence in this corpus.,"Based on the provided documents, neither domestic lodging cap applies to international travel [S1]. I don't have enough information to answer that question based on the provided documents regarding whether a specific international lodging reimbursement cap exists.",FIN-01 — Travel allowance and effective dates; FIN-01 — Travel allowance and effective dates; OPS-02 — Payment error catalogue; OPS-02 — Payment error catalogue,1315,"{""supported"": true}",,7.28
+500,100,hybrid_rerank,Q001,How long are production database backups retained?,35 days,Production database backups are retained for 35 days [S1] [S2].,SEC-01 — Production backup recovery; SEC-01 — Production backup recovery; SEC-03 — Access review evidence; DATA-01 — Analytics exports and deletion,1501,"```json
+{""supported"": true}
+```",,11.62
+500,100,hybrid_rerank,Q022,Who can authorize break-glass production access?,incident commander,The incident commander approves emergency production access [S1].,SEC-02 — Emergency access approval; SEC-02 — Emergency access approval; FIN-02 — Purchase approval thresholds; SEC-03 — Access review evidence,1294,"```json
+{""supported"": true}
+```",,8.77
+500,100,hybrid_rerank,Q035,What are the P1 acknowledgement target and emergency-access approval role?,10 minutes; incident commander.,"Based on the provided documents:
+
+* **P1 acknowledgement target:** A P1 incident must be acknowledged within 10 minutes [S4]. Acknowledgement means a responder has accepted ownership, and the target starts when the paging system creates the P1 event [S1].
+* **Emergency-access approval role:** The incident commander approves emergency production access [S2].",OPS-01 — Incident response targets; SEC-02 — Emergency access approval; SEC-02 — Emergency access approval; OPS-01 — Incident response targets,1327,"{""supported"": true}",,8.5
+500,100,hybrid_rerank,Q047,What domestic lodging cap applies to travel on 1 July 2026?,INR 6500 per night,"For travel on 1 July 2026, travel policy TRV-2026-07 applies, and domestic lodging reimbursement is capped at INR 6500 per night [S1] [S2].",FIN-01 — Travel allowance and effective dates; FIN-01 — Travel allowance and effective dates; FIN-02 — Purchase approval thresholds,951,"```json
+{""supported"": true}
+```",,8.78
+500,100,hybrid_rerank,Q052,What is the international lodging reimbursement cap?,Insufficient evidence in this corpus.,"Based on the provided evidence, neither the domestic lodging cap (under either policy version) applies to international travel [S1]. However, the evidence does not state what the international lodging reimbursement cap is.
+
+I don't have enough information to answer that question based on the provided documents.",FIN-01 — Travel allowance and effective dates; FIN-01 — Travel allowance and effective dates; OPS-02 — Payment error catalogue; OPS-02 — Payment error catalogue,1315,"{""supported"": true}",,6.0
+1000,200,baseline,Q001,How long are production database backups retained?,35 days,Production database backups are retained for 35 days [S1].,SEC-01 — Production backup recovery; DATA-01 — Analytics exports and deletion; SEC-03 — Access review evidence; SEC-02 — Emergency access approval,3498,"```json
+{""supported"": true}
+```",,9.41
+1000,200,baseline,Q022,Who can authorize break-glass production access?,incident commander,I don't have enough information to answer that question based on the provided documents.,SEC-02 — Emergency access approval; SEC-01 — Production backup recovery; FIN-02 — Purchase approval thresholds; SEC-03 — Access review evidence,3242,I don't have enough information to answer that question based on the provided documents.,,1.03
+1000,200,baseline,Q035,What are the P1 acknowledgement target and emergency-access approval role?,10 minutes; incident commander.,"Based on the provided documents:
+
+* **P1 acknowledgement target:** A P1 incident must be acknowledged within 10 minutes [S1].
+* **Emergency-access approval role:** The incident commander approves emergency production access [S2].",OPS-01 — Incident response targets; SEC-02 — Emergency access approval; SEC-03 — Access review evidence; FIN-02 — Purchase approval thresholds,3311,"```json
+{""supported"": true}
+```",,11.86
+1000,200,baseline,Q047,What domestic lodging cap applies to travel on 1 July 2026?,INR 6500 per night,"For travel on or after 1 July 2026, travel policy TRV-2026-07 applies a domestic lodging reimbursement cap of INR 6500 per night [S1].",FIN-01 — Travel allowance and effective dates; FIN-02 — Purchase approval thresholds,1557,"```json
+{""supported"": true}
+```",,7.42
+1000,200,baseline,Q052,What is the international lodging reimbursement cap?,Insufficient evidence in this corpus.,I don't have enough information to answer that question based on the provided documents.,FIN-01 — Travel allowance and effective dates; OPS-02 — Payment error catalogue; FIN-02 — Purchase approval thresholds,2436,"{""supported"": false}",,11.84
+1000,200,hybrid_rerank,Q001,How long are production database backups retained?,35 days,Production database backups are retained for 35 days [S1].,SEC-01 — Production backup recovery; DATA-01 — Analytics exports and deletion; SEC-03 — Access review evidence; SEC-02 — Emergency access approval,3498,"```json
+{""supported"": true}
+```",,5.58
+1000,200,hybrid_rerank,Q022,Who can authorize break-glass production access?,incident commander,"Based on the provided documents, the incident commander approves emergency production access [S1].",SEC-02 — Emergency access approval; SEC-01 — Production backup recovery; SEC-03 — Access review evidence; FIN-02 — Purchase approval thresholds,3242,"```json
+{""supported"": true}
+```",,11.41
+1000,200,hybrid_rerank,Q035,What are the P1 acknowledgement target and emergency-access approval role?,10 minutes; incident commander.,"Based on the provided documents:
+* A P1 incident must be acknowledged within 10 minutes [S1].
+* The incident commander approves emergency production access [S2].",OPS-01 — Incident response targets; SEC-02 — Emergency access approval; SEC-03 — Access review evidence; FIN-02 — Purchase approval thresholds,3311,"```json
+{""supported"": true}
+```",,7.94
+1000,200,hybrid_rerank,Q047,What domestic lodging cap applies to travel on 1 July 2026?,INR 6500 per night,"For travel on or after 1 July 2026, travel policy TRV-2026-07 applies a domestic lodging reimbursement cap of INR 6500 per night [S1].",FIN-01 — Travel allowance and effective dates; FIN-02 — Purchase approval thresholds,1557,"```json
+{""supported"": true}
+```",,7.91
+1000,200,hybrid_rerank,Q052,What is the international lodging reimbursement cap?,Insufficient evidence in this corpus.,I don't have enough information to answer that question based on the provided documents.,FIN-01 — Travel allowance and effective dates; OPS-02 — Payment error catalogue; FIN-02 — Purchase approval thresholds,2436,"```json
+{""supported"": false}
+```",,13.77
+1500,200,baseline,Q001,How long are production database backups retained?,35 days,Production database backups are retained for 35 days [S1].,SEC-01 — Production backup recovery; DATA-01 — Analytics exports and deletion; SEC-03 — Access review evidence; SEC-02 — Emergency access approval,3498,"```json
+{""supported"": true}
+```",,10.36
+1500,200,baseline,Q022,Who can authorize break-glass production access?,incident commander,"Based on the provided evidence, the incident commander approves emergency production access [S1].",SEC-02 — Emergency access approval; SEC-01 — Production backup recovery; FIN-02 — Purchase approval thresholds; SEC-03 — Access review evidence,3242,"{""supported"": true}",,5.56
+1500,200,baseline,Q035,What are the P1 acknowledgement target and emergency-access approval role?,10 minutes; incident commander.,"Based on the provided documents:
+* A P1 incident must be acknowledged within 10 minutes [S1].
+* The incident commander approves emergency production access [S2].",OPS-01 — Incident response targets; SEC-02 — Emergency access approval; SEC-03 — Access review evidence; FIN-02 — Purchase approval thresholds,3311,"```json
+{""supported"": true}
+```",,14.17
+1500,200,baseline,Q047,What domestic lodging cap applies to travel on 1 July 2026?,INR 6500 per night,"For travel on 1 July 2026, travel policy TRV-2026-07 applies, and the domestic lodging reimbursement is capped at INR 6500 per night [S1].",FIN-01 — Travel allowance and effective dates; FIN-02 — Purchase approval thresholds,1557,"```json
+{""supported"": true}
+```",,8.67
+1500,200,baseline,Q052,What is the international lodging reimbursement cap?,Insufficient evidence in this corpus.,"Based on the provided documents, neither the domestic nor international lodging caps apply to international travel, and the text specifically states: ""Neither cap applies to international travel"" [S1]. I don't have enough information to answer that question based on the provided documents regarding whether a specific cap exists for international lodging.",FIN-01 — Travel allowance and effective dates; OPS-02 — Payment error catalogue; FIN-02 — Purchase approval thresholds,2436,"```json
+{""supported"": true}
+```",,9.34
+1500,200,hybrid_rerank,Q001,How long are production database backups retained?,35 days,Production database backups are retained for 35 days [S1].,SEC-01 — Production backup recovery; DATA-01 — Analytics exports and deletion; SEC-03 — Access review evidence; SEC-02 — Emergency access approval,3498,"```json
+{""supported"": true}
+```",,10.53
+1500,200,hybrid_rerank,Q022,Who can authorize break-glass production access?,incident commander,"Based on the provided documents, the incident commander approves emergency production access [S1].",SEC-02 — Emergency access approval; SEC-01 — Production backup recovery; SEC-03 — Access review evidence; FIN-02 — Purchase approval thresholds,3242,"```json
+{""supported"": true}
+```",,18.7
+1500,200,hybrid_rerank,Q035,What are the P1 acknowledgement target and emergency-access approval role?,10 minutes; incident commander.,"Based on the provided documents:
+
+* **P1 acknowledgement target:** A P1 incident must be acknowledged within 10 minutes [S1].
+* **Emergency-access approval role:** The incident commander approves emergency production access [S2].",OPS-01 — Incident response targets; SEC-02 — Emergency access approval; SEC-03 — Access review evidence; FIN-02 — Purchase approval thresholds,3311,"```json
+{""supported"": true}
+```",,8.34
+1500,200,hybrid_rerank,Q047,What domestic lodging cap applies to travel on 1 July 2026?,INR 6500 per night,"For travel on or after 1 July 2026, travel policy TRV-2026-07 applies, which has a domestic lodging reimbursement cap of INR 6500 per night [S1].",FIN-01 — Travel allowance and effective dates; FIN-02 — Purchase approval thresholds,1557,"{""supported"": true}",,9.0
+1500,200,hybrid_rerank,Q052,What is the international lodging reimbursement cap?,Insufficient evidence in this corpus.,"Based on the provided documents, neither the domestic lodging reimbursement cap nor the archived policy cap applies to international travel [S1]. The provided text does not state what the international lodging reimbursement cap is, noting explicitly that ""Neither cap applies to international travel"" [S1]. 
+
+I don't have enough information to answer that question based on the provided documents.",FIN-01 — Travel allowance and effective dates; OPS-02 — Payment error catalogue; FIN-02 — Purchase approval thresholds,2436,"```json
+{""supported"": true}
+```",,10.31

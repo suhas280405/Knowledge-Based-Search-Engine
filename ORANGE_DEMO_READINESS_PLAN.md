@@ -2,6 +2,16 @@
 
 Project: Knowledge-Based Search Engine (RAG)
 
+Current backend status and test handoff (updated 2026-12-17):
+[Backend progress tracker](D:/Knowledge-Based-Search-Engine/BACKEND_PROGRESS_TRACKER.md).
+This records the 200-block results, exact artifact paths and remaining closeout
+steps; it does not replace the broader Orange acceptance gates below.
+
+2026-12-17 backend checkpoint: focused 200-block closeout is complete. Final-code
+upload/QA callbacks passed with eight provider requests, and 141 tests plus six
+offline fixtures passed. Frontend work can proceed; visual/browser and hosted
+acceptance gates remain open. See the tracker for measured improvements and limits.
+
 Created / last updated: 2026-12-12
 
 Baseline: `7e0b14b` — Red restoration and acceptance committed and pushed.
@@ -467,6 +477,72 @@ the sample implementation and local offline checks are complete. O1 stays paused
 
 ## O5 — Browser acceptance and realistic quality checks
 
+**In progress — resume investigation, 2026-12-15.** A user-supplied PDF was
+inspected in disposable storage, without committing the document or extracted
+personal text. Extraction found 3,049 characters on one page; ingestion created
+four finite, normalized 384-dimensional vectors. Named-person queries strongly
+matched the opening chunk, while the certification passage scored 0.4116 and
+the second-internship passage 0.4253, outside the 0.4 cutoff. Strict selection
+kept only the opening chunk for both questions. The new bounded PDF page-context
+policy retains other candidates from the same anchored page/document/owner/store,
+preserving top-k/context bounds and the global cutoff for other pages/documents.
+It selected all four chunks for these questions without requiring re-ingestion.
+
+Added retrieval stage/count diagnostics to both answer routes, visitor guidance
+for empty/filter/provider-abstention outcomes, and an offline inspection CLI.
+Regression tests cover the named-resume failure, document/page/owner/store
+boundaries, empty/filtered abstention, context bounds and default-model initialization
+without Unicode console output. The latter avoids a first combined/default request
+failing on a Windows console that cannot encode the old checkmark print.
+
+The mandatory offline gate passed 106 tests in 138.533 seconds and all six existing
+retrieval fixtures, plus environment/lock/pip checks. After the console adjustment,
+the five targeted page-context/initialization tests also passed. Existing synthetic
+fixture accuracy remains small-scope evidence, not general resume accuracy.
+
+Live callback attempts did not establish provider success: two Gemini requests
+timed out, followed by busy responses while generation slots remained occupied.
+Those failures remain open evidence; connectivity/provider timeout handling needs
+further acceptance. A separate explicitly mocked provider checks whether required
+resume facts reach generation through real upload/CPU embeddings/Chroma and GUI
+callbacks, without treating fixture output as successful live Gemini/Groq answers.
+The final isolated rehearsal passed all 12 assertions: two questions, both provider
+selections and three modes. Personal/combined supplied required resume facts to the
+test provider with linked citations; built-in correctly abstained. This exercised
+Gradio client callbacks, not a manual browser session. Synthetic vector/staging
+stores and child servers were removed; personal diagnostic reports remain only in
+ignored `tmp/`. No resume file or extracted content was added to tracked fixtures.
+Manual browser and live hosted acceptance remain open. O1 remains paused.
+
+**Follow-up live investigation (2026-12-15):** previous sandbox connection timeouts
+were not evidence of provider failure; the actual host app was reachable outside
+the sandbox. After explicit approval for sending resume passages to Gemini/Groq,
+the live host API returned cited resume answers for both Gemini questions and a
+Groq certification answer; another Groq request failed citation validation. Real
+Gradio callbacks returned cited Groq answers for both questions. Citation validation
+remains enforced; occasional malformed provider answers are not silently accepted.
+
+Inspection of the user's actual Chrome window revealed the continuing symptom:
+the PDF was visible in the picker, but the current workspace showed **No documents
+yet** and retrieval reported **no indexed passages**. Clicking **Add documents**
+changed the catalog to **Ready to search — 4 passages**. Asking the same question
+then produced a live Groq answer listing all three certifications with source S2
+in that browser. Whether the empty state came from selection without indexing or
+a refresh cannot be determined from that screen; both now get actionable guidance.
+
+Added explicit selection-versus-indexing instructions and a personal-mode UI
+preflight that checks the current catalog. Empty/failed/zero-chunk workspaces now
+show **Add documents first**, without invoking generation or presenting the result
+as an AI abstention. Catalog failures stay separate. Built-in/combined collection
+semantics are preserved. Four regression tests cover this actual workflow issue.
+The user's live browser was left showing its successful Groq answer; loading the
+new preflight code requires the next application restart. Private diagnostic data
+remains only under ignored `tmp/`; the resume is not added to Git.
+Verification: 111 tests passed in 143.402 seconds. The mounted real-process probe
+also passed the empty-workspace Ask preflight through Gradio's actual callback,
+plus the existing sample/readiness/upload/isolation checks. Cached start-to-ready
+was 53.04 seconds and peak RSS 664.8 MiB; these are local fixture measurements.
+
 - [ ] **O5.1** Keep `python -B scripts/verify_core.py` mandatory. Add one modest CI
   workflow on the verified runtime when practical, without live keys or paid calls.
 - [ ] **O5.2** Use two independent browser contexts: verify A's documents cannot be seen,
@@ -542,8 +618,8 @@ checking its tasks. Keep live calls opt-in and preserve failed evaluations.
 
 | Field | Current value |
 | --- | --- |
-| Next task | O5 local browser/quality acceptance, including live O4 sample gate; local O7 documentation can proceed alongside it |
-| Active implementation | None; O4 implementation/offline acceptance completed; live/browser sample gate pending O5; O1 stays paused and O2.5 account settings remain deferred to O6.1a |
+| Next task | Continue O5 realistic document/provider acceptance, including live O4 sample gate; investigate provider timeout behavior |
+| Active implementation | O5 in progress: resume retrieval regression fixed and diagnostics added; live/provider and browser acceptance remain open; O1 stays paused |
 | Decision deferred with O1 | Choose host/budget and native Python versus Docker; actual target-runtime build/resource/cold-start acceptance remains required |
 | Orange completion gate | O1–O7 verified: HTTPS demo, no login, isolated workspaces, usable UI and accurate portfolio documentation |
 | Optional stopping point | Stop after O7; pursue O8/O9 only when the benefit warrants it |
@@ -560,3 +636,17 @@ checking its tasks. Keep live calls opt-in and preserve failed evaluations.
 | 2026-12-12 | O2 local implementation and acceptance completed | Added independent workspace retention records, startup/periodic safe cleanup, scoped ingestion staging, Gradio cache cleanup with elapsed-day handling, storage/document/chunk admission, bounded API work/UI queue, persistent daily provider reservations and explicit new-workspace recovery. Final offline gate: 89 tests in 129.258 s plus six retrieval fixtures; mounted and separate-process startup passed; real Gradio lifespan removed an expired synthetic cache file. No live provider calls or dependency upgrades. O2.5 account controls remain open at O6.1a; O1 stays paused. |
 | 2026-12-12 | O3 frontend implementation and local acceptance completed | One-page upload/question/source workflow, filename picker, escaped linked/expandable evidence, responsive provider comparison, clearer limits/errors/progress and reset invalidation. Offline gate: 98 tests and six retrieval fixtures; API/GUI startup smoke passed. Headless Edge checked desktop/mobile/dark mode, upload, duplicate-submit prevention, citation focus/expansion, keyboard selection, partial failure, confirmation and an independent empty workspace. Saved labeled synthetic mock previews. No paid calls, Python dependency changes, deployment or Git push. |
 | 2026-12-15 | O4 implementation and offline acceptance completed | Added two CC0 synthetic sample documents, idempotent preparation CLI and mounted startup seeding, sample availability check, four suggested questions, built-in/provider selection and clearly labeled illustrative/mock fallback. Four O4 tests added; mandatory offline gate passed 102 tests and six retrieval fixtures. Mounted sample selection and real CPU retrieval passed: 55.16 s start-to-ready, 664.0 MiB peak RSS. No live calls, dependency upgrades, deployment or Git push. O4 live/browser gate remains O5; O1 stays paused. |
+
+
+### Provider reliability follow-up — 2026-12-15
+
+Added provider pacing/cooldowns, explicit daily-quota and provider errors, bounded
+citation regeneration, and an evidence audit. DOCX paragraphs are now grouped by
+section (tables retain metadata); reindex existing DOCX files to apply this change.
+Final Gemini 10-block acceptance: 60/60 HTTP successes, 59/60 reference-correct,
+one false refusal (Q022 break-glass paraphrase), zero unsupported conclusions
+observed, all five unanswerable cases handled correctly. Mandatory offline gate:
+120 tests and six retrieval fixtures passed. Groq is explicitly pending at user
+request: provider confirmed 100/day, zero remaining, 24-hour reset. The full audited
+Groq set needs separate quota periods or a higher allowance. Larger documents have
+not been run. Evidence: testing_data/stress_corpus/results/20261215T112657Z/SUMMARY.md.

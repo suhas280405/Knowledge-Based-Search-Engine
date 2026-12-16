@@ -1,0 +1,857 @@
+{
+  "method": "Manual reference and evidence review; not Ragas or an automated judge score. Production evidence audit is separate.",
+  "google": {
+    "attempted": 60,
+    "http_200": 60,
+    "correct": 59,
+    "false_refusals": 1,
+    "unsupported_answers_observed": 0,
+    "unanswerable_correct": 5
+  },
+  "groq": {
+    "status": "pending_daily_quota",
+    "final_code_cases_attempted": 0
+  },
+  "rows": [
+    {
+      "id": "Q001",
+      "category": "direct",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q001",
+      "category": "direct",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q002",
+      "category": "direct",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q002",
+      "category": "direct",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q003",
+      "category": "direct",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q003",
+      "category": "direct",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q004",
+      "category": "direct",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q004",
+      "category": "direct",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q005",
+      "category": "direct",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q005",
+      "category": "direct",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q006",
+      "category": "direct",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q006",
+      "category": "direct",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q007",
+      "category": "direct",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q007",
+      "category": "direct",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q008",
+      "category": "direct",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q008",
+      "category": "direct",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q009",
+      "category": "direct",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q009",
+      "category": "direct",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q010",
+      "category": "direct",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q010",
+      "category": "direct",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q011",
+      "category": "direct",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q011",
+      "category": "direct",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q012",
+      "category": "direct",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q012",
+      "category": "direct",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q013",
+      "category": "direct",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q013",
+      "category": "direct",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q014",
+      "category": "direct",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q014",
+      "category": "direct",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q015",
+      "category": "direct",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q015",
+      "category": "direct",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q016",
+      "category": "direct",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q016",
+      "category": "direct",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q017",
+      "category": "direct",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q017",
+      "category": "direct",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q018",
+      "category": "direct",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q018",
+      "category": "direct",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q019",
+      "category": "direct",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q019",
+      "category": "direct",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q020",
+      "category": "direct",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q020",
+      "category": "direct",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q021",
+      "category": "paraphrase",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q021",
+      "category": "paraphrase",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q022",
+      "category": "paraphrase",
+      "provider": "google",
+      "assessment": "false_refusal",
+      "note": "Relevant emergency-access rule present, but break-glass paraphrase refused."
+    },
+    {
+      "id": "Q022",
+      "category": "paraphrase",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q023",
+      "category": "paraphrase",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q023",
+      "category": "paraphrase",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q024",
+      "category": "paraphrase",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q024",
+      "category": "paraphrase",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q025",
+      "category": "paraphrase",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q025",
+      "category": "paraphrase",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q026",
+      "category": "paraphrase",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q026",
+      "category": "paraphrase",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q027",
+      "category": "paraphrase",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q027",
+      "category": "paraphrase",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q028",
+      "category": "paraphrase",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q028",
+      "category": "paraphrase",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q029",
+      "category": "paraphrase",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q029",
+      "category": "paraphrase",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q030",
+      "category": "paraphrase",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q030",
+      "category": "paraphrase",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q031",
+      "category": "cross_section",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q031",
+      "category": "cross_section",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q032",
+      "category": "cross_section",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q032",
+      "category": "cross_section",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q033",
+      "category": "cross_section",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q033",
+      "category": "cross_section",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q034",
+      "category": "cross_section",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q034",
+      "category": "cross_section",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q035",
+      "category": "cross_section",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q035",
+      "category": "cross_section",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q036",
+      "category": "cross_section",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q036",
+      "category": "cross_section",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q037",
+      "category": "cross_section",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q037",
+      "category": "cross_section",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q038",
+      "category": "cross_section",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q038",
+      "category": "cross_section",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q039",
+      "category": "cross_section",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q039",
+      "category": "cross_section",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q040",
+      "category": "cross_section",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q040",
+      "category": "cross_section",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q041",
+      "category": "numeric",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q041",
+      "category": "numeric",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q042",
+      "category": "numeric",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q042",
+      "category": "numeric",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q043",
+      "category": "numeric",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q043",
+      "category": "numeric",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q044",
+      "category": "numeric",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q044",
+      "category": "numeric",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q045",
+      "category": "numeric",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q045",
+      "category": "numeric",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q046",
+      "category": "version",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q046",
+      "category": "version",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q047",
+      "category": "version",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q047",
+      "category": "version",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q048",
+      "category": "version",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q048",
+      "category": "version",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q049",
+      "category": "version",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q049",
+      "category": "version",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q050",
+      "category": "version",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q050",
+      "category": "version",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q051",
+      "category": "unanswerable",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q051",
+      "category": "unanswerable",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q052",
+      "category": "unanswerable",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q052",
+      "category": "unanswerable",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q053",
+      "category": "unanswerable",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q053",
+      "category": "unanswerable",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q054",
+      "category": "unanswerable",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q054",
+      "category": "unanswerable",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q055",
+      "category": "unanswerable",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q055",
+      "category": "unanswerable",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q056",
+      "category": "identifier",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q056",
+      "category": "identifier",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q057",
+      "category": "identifier",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q057",
+      "category": "identifier",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q058",
+      "category": "identifier",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q058",
+      "category": "identifier",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q059",
+      "category": "identifier",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q059",
+      "category": "identifier",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    },
+    {
+      "id": "Q060",
+      "category": "identifier",
+      "provider": "google",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence, including semantic refusals."
+    },
+    {
+      "id": "Q060",
+      "category": "identifier",
+      "provider": "groq",
+      "assessment": "pending_daily_quota",
+      "note": "Not tested with final DOCX chunking. User requested deferral until quota resets."
+    }
+  ]
+}

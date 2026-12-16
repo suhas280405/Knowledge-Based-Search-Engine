@@ -1,0 +1,2092 @@
+{
+  "version": "northstar-v1",
+  "fictional": true,
+  "license": "CC0-1.0",
+  "pagination_note": "Counts are explicit page-break blocks. Actual rendered pages are unverified and may vary by renderer. DOCX ingestion exposes section/paragraph/table locations, not physical pages.",
+  "upload_warning": "Upload ONE DOCX variant at a time into a fresh workspace. Never upload this manifest, CSV or README.",
+  "variants": [
+    {
+      "file": "northstar_010_blocks.docx",
+      "intended_page_blocks": 10,
+      "rendered_pages": null,
+      "bytes": 40705,
+      "sha256": "307e26c4d8b0c4fbf60bcf6abed378385652ac599b0bc5a2f290892f2bb192d6",
+      "paragraph_characters": 9371,
+      "locations": {
+        "SEC-01": {
+          "block": 1,
+          "heading": "SEC-01 — Production backup recovery"
+        },
+        "SEC-02": {
+          "block": 2,
+          "heading": "SEC-02 — Emergency access approval"
+        },
+        "SEC-03": {
+          "block": 3,
+          "heading": "SEC-03 — Access review evidence"
+        },
+        "FIN-01": {
+          "block": 4,
+          "heading": "FIN-01 — Travel allowance and effective dates"
+        },
+        "FIN-02": {
+          "block": 5,
+          "heading": "FIN-02 — Purchase approval thresholds"
+        },
+        "HR-01": {
+          "block": 6,
+          "heading": "HR-01 — Contractor onboarding checklist"
+        },
+        "HR-02": {
+          "block": 7,
+          "heading": "HR-02 — Contractor security requirements"
+        },
+        "OPS-01": {
+          "block": 8,
+          "heading": "OPS-01 — Incident response targets"
+        },
+        "OPS-02": {
+          "block": 9,
+          "heading": "OPS-02 — Payment error catalogue"
+        },
+        "DATA-01": {
+          "block": 10,
+          "heading": "DATA-01 — Analytics exports and deletion"
+        }
+      }
+    },
+    {
+      "file": "northstar_050_blocks.docx",
+      "intended_page_blocks": 50,
+      "rendered_pages": null,
+      "bytes": 43391,
+      "sha256": "7eff5593572fec1ee4585859bd54155daca9b9c874b50b5f4215fe45e6b734f5",
+      "paragraph_characters": 77914,
+      "locations": {
+        "SEC-01": {
+          "block": 1,
+          "heading": "SEC-01 — Production backup recovery"
+        },
+        "UNIT-001": {
+          "block": 2,
+          "heading": "UNIT-001 — Facilities: equipment handover"
+        },
+        "UNIT-002": {
+          "block": 3,
+          "heading": "UNIT-002 — Customer Support: equipment handover"
+        },
+        "UNIT-003": {
+          "block": 4,
+          "heading": "UNIT-003 — Warehouse: equipment handover"
+        },
+        "UNIT-004": {
+          "block": 5,
+          "heading": "UNIT-004 — Research: equipment handover"
+        },
+        "SEC-02": {
+          "block": 6,
+          "heading": "SEC-02 — Emergency access approval"
+        },
+        "UNIT-005": {
+          "block": 7,
+          "heading": "UNIT-005 — Sales Enablement: equipment handover"
+        },
+        "UNIT-006": {
+          "block": 8,
+          "heading": "UNIT-006 — Procurement: equipment handover"
+        },
+        "UNIT-007": {
+          "block": 9,
+          "heading": "UNIT-007 — Learning: equipment handover"
+        },
+        "UNIT-008": {
+          "block": 10,
+          "heading": "UNIT-008 — Partner Success: equipment handover"
+        },
+        "UNIT-009": {
+          "block": 11,
+          "heading": "UNIT-009 — Quality: equipment handover"
+        },
+        "SEC-03": {
+          "block": 12,
+          "heading": "SEC-03 — Access review evidence"
+        },
+        "UNIT-010": {
+          "block": 13,
+          "heading": "UNIT-010 — Communications: equipment handover"
+        },
+        "UNIT-011": {
+          "block": 14,
+          "heading": "UNIT-011 — Facilities: supplier assessment"
+        },
+        "UNIT-012": {
+          "block": 15,
+          "heading": "UNIT-012 — Customer Support: supplier assessment"
+        },
+        "UNIT-013": {
+          "block": 16,
+          "heading": "UNIT-013 — Warehouse: supplier assessment"
+        },
+        "FIN-01": {
+          "block": 17,
+          "heading": "FIN-01 — Travel allowance and effective dates"
+        },
+        "UNIT-014": {
+          "block": 18,
+          "heading": "UNIT-014 — Research: supplier assessment"
+        },
+        "UNIT-015": {
+          "block": 19,
+          "heading": "UNIT-015 — Sales Enablement: supplier assessment"
+        },
+        "UNIT-016": {
+          "block": 20,
+          "heading": "UNIT-016 — Procurement: supplier assessment"
+        },
+        "UNIT-017": {
+          "block": 21,
+          "heading": "UNIT-017 — Learning: supplier assessment"
+        },
+        "UNIT-018": {
+          "block": 22,
+          "heading": "UNIT-018 — Partner Success: supplier assessment"
+        },
+        "FIN-02": {
+          "block": 23,
+          "heading": "FIN-02 — Purchase approval thresholds"
+        },
+        "UNIT-019": {
+          "block": 24,
+          "heading": "UNIT-019 — Quality: supplier assessment"
+        },
+        "UNIT-020": {
+          "block": 25,
+          "heading": "UNIT-020 — Communications: supplier assessment"
+        },
+        "UNIT-021": {
+          "block": 26,
+          "heading": "UNIT-021 — Facilities: service intake"
+        },
+        "UNIT-022": {
+          "block": 27,
+          "heading": "UNIT-022 — Customer Support: service intake"
+        },
+        "HR-01": {
+          "block": 28,
+          "heading": "HR-01 — Contractor onboarding checklist"
+        },
+        "UNIT-023": {
+          "block": 29,
+          "heading": "UNIT-023 — Warehouse: service intake"
+        },
+        "UNIT-024": {
+          "block": 30,
+          "heading": "UNIT-024 — Research: service intake"
+        },
+        "UNIT-025": {
+          "block": 31,
+          "heading": "UNIT-025 — Sales Enablement: service intake"
+        },
+        "UNIT-026": {
+          "block": 32,
+          "heading": "UNIT-026 — Procurement: service intake"
+        },
+        "UNIT-027": {
+          "block": 33,
+          "heading": "UNIT-027 — Learning: service intake"
+        },
+        "HR-02": {
+          "block": 34,
+          "heading": "HR-02 — Contractor security requirements"
+        },
+        "UNIT-028": {
+          "block": 35,
+          "heading": "UNIT-028 — Partner Success: service intake"
+        },
+        "UNIT-029": {
+          "block": 36,
+          "heading": "UNIT-029 — Quality: service intake"
+        },
+        "UNIT-030": {
+          "block": 37,
+          "heading": "UNIT-030 — Communications: service intake"
+        },
+        "UNIT-031": {
+          "block": 38,
+          "heading": "UNIT-031 — Facilities: release coordination"
+        },
+        "OPS-01": {
+          "block": 39,
+          "heading": "OPS-01 — Incident response targets"
+        },
+        "UNIT-032": {
+          "block": 40,
+          "heading": "UNIT-032 — Customer Support: release coordination"
+        },
+        "UNIT-033": {
+          "block": 41,
+          "heading": "UNIT-033 — Warehouse: release coordination"
+        },
+        "UNIT-034": {
+          "block": 42,
+          "heading": "UNIT-034 — Research: release coordination"
+        },
+        "UNIT-035": {
+          "block": 43,
+          "heading": "UNIT-035 — Sales Enablement: release coordination"
+        },
+        "UNIT-036": {
+          "block": 44,
+          "heading": "UNIT-036 — Procurement: release coordination"
+        },
+        "OPS-02": {
+          "block": 45,
+          "heading": "OPS-02 — Payment error catalogue"
+        },
+        "UNIT-037": {
+          "block": 46,
+          "heading": "UNIT-037 — Learning: release coordination"
+        },
+        "UNIT-038": {
+          "block": 47,
+          "heading": "UNIT-038 — Partner Success: release coordination"
+        },
+        "UNIT-039": {
+          "block": 48,
+          "heading": "UNIT-039 — Quality: release coordination"
+        },
+        "UNIT-040": {
+          "block": 49,
+          "heading": "UNIT-040 — Communications: release coordination"
+        },
+        "DATA-01": {
+          "block": 50,
+          "heading": "DATA-01 — Analytics exports and deletion"
+        }
+      }
+    },
+    {
+      "file": "northstar_100_blocks.docx",
+      "intended_page_blocks": 100,
+      "rendered_pages": null,
+      "bytes": 45542,
+      "sha256": "585df82943cef4f7650a12c7141713d864f62d03d19023f15a7c8b12d6eb594b",
+      "paragraph_characters": 163750,
+      "locations": {
+        "SEC-01": {
+          "block": 1,
+          "heading": "SEC-01 — Production backup recovery"
+        },
+        "UNIT-001": {
+          "block": 2,
+          "heading": "UNIT-001 — Facilities: equipment handover"
+        },
+        "UNIT-002": {
+          "block": 3,
+          "heading": "UNIT-002 — Customer Support: equipment handover"
+        },
+        "UNIT-003": {
+          "block": 4,
+          "heading": "UNIT-003 — Warehouse: equipment handover"
+        },
+        "UNIT-004": {
+          "block": 5,
+          "heading": "UNIT-004 — Research: equipment handover"
+        },
+        "UNIT-005": {
+          "block": 6,
+          "heading": "UNIT-005 — Sales Enablement: equipment handover"
+        },
+        "UNIT-006": {
+          "block": 7,
+          "heading": "UNIT-006 — Procurement: equipment handover"
+        },
+        "UNIT-007": {
+          "block": 8,
+          "heading": "UNIT-007 — Learning: equipment handover"
+        },
+        "UNIT-008": {
+          "block": 9,
+          "heading": "UNIT-008 — Partner Success: equipment handover"
+        },
+        "UNIT-009": {
+          "block": 10,
+          "heading": "UNIT-009 — Quality: equipment handover"
+        },
+        "UNIT-010": {
+          "block": 11,
+          "heading": "UNIT-010 — Communications: equipment handover"
+        },
+        "SEC-02": {
+          "block": 12,
+          "heading": "SEC-02 — Emergency access approval"
+        },
+        "UNIT-011": {
+          "block": 13,
+          "heading": "UNIT-011 — Facilities: supplier assessment"
+        },
+        "UNIT-012": {
+          "block": 14,
+          "heading": "UNIT-012 — Customer Support: supplier assessment"
+        },
+        "UNIT-013": {
+          "block": 15,
+          "heading": "UNIT-013 — Warehouse: supplier assessment"
+        },
+        "UNIT-014": {
+          "block": 16,
+          "heading": "UNIT-014 — Research: supplier assessment"
+        },
+        "UNIT-015": {
+          "block": 17,
+          "heading": "UNIT-015 — Sales Enablement: supplier assessment"
+        },
+        "UNIT-016": {
+          "block": 18,
+          "heading": "UNIT-016 — Procurement: supplier assessment"
+        },
+        "UNIT-017": {
+          "block": 19,
+          "heading": "UNIT-017 — Learning: supplier assessment"
+        },
+        "UNIT-018": {
+          "block": 20,
+          "heading": "UNIT-018 — Partner Success: supplier assessment"
+        },
+        "UNIT-019": {
+          "block": 21,
+          "heading": "UNIT-019 — Quality: supplier assessment"
+        },
+        "UNIT-020": {
+          "block": 22,
+          "heading": "UNIT-020 — Communications: supplier assessment"
+        },
+        "SEC-03": {
+          "block": 23,
+          "heading": "SEC-03 — Access review evidence"
+        },
+        "UNIT-021": {
+          "block": 24,
+          "heading": "UNIT-021 — Facilities: service intake"
+        },
+        "UNIT-022": {
+          "block": 25,
+          "heading": "UNIT-022 — Customer Support: service intake"
+        },
+        "UNIT-023": {
+          "block": 26,
+          "heading": "UNIT-023 — Warehouse: service intake"
+        },
+        "UNIT-024": {
+          "block": 27,
+          "heading": "UNIT-024 — Research: service intake"
+        },
+        "UNIT-025": {
+          "block": 28,
+          "heading": "UNIT-025 — Sales Enablement: service intake"
+        },
+        "UNIT-026": {
+          "block": 29,
+          "heading": "UNIT-026 — Procurement: service intake"
+        },
+        "UNIT-027": {
+          "block": 30,
+          "heading": "UNIT-027 — Learning: service intake"
+        },
+        "UNIT-028": {
+          "block": 31,
+          "heading": "UNIT-028 — Partner Success: service intake"
+        },
+        "UNIT-029": {
+          "block": 32,
+          "heading": "UNIT-029 — Quality: service intake"
+        },
+        "UNIT-030": {
+          "block": 33,
+          "heading": "UNIT-030 — Communications: service intake"
+        },
+        "FIN-01": {
+          "block": 34,
+          "heading": "FIN-01 — Travel allowance and effective dates"
+        },
+        "UNIT-031": {
+          "block": 35,
+          "heading": "UNIT-031 — Facilities: release coordination"
+        },
+        "UNIT-032": {
+          "block": 36,
+          "heading": "UNIT-032 — Customer Support: release coordination"
+        },
+        "UNIT-033": {
+          "block": 37,
+          "heading": "UNIT-033 — Warehouse: release coordination"
+        },
+        "UNIT-034": {
+          "block": 38,
+          "heading": "UNIT-034 — Research: release coordination"
+        },
+        "UNIT-035": {
+          "block": 39,
+          "heading": "UNIT-035 — Sales Enablement: release coordination"
+        },
+        "UNIT-036": {
+          "block": 40,
+          "heading": "UNIT-036 — Procurement: release coordination"
+        },
+        "UNIT-037": {
+          "block": 41,
+          "heading": "UNIT-037 — Learning: release coordination"
+        },
+        "UNIT-038": {
+          "block": 42,
+          "heading": "UNIT-038 — Partner Success: release coordination"
+        },
+        "UNIT-039": {
+          "block": 43,
+          "heading": "UNIT-039 — Quality: release coordination"
+        },
+        "UNIT-040": {
+          "block": 44,
+          "heading": "UNIT-040 — Communications: release coordination"
+        },
+        "FIN-02": {
+          "block": 45,
+          "heading": "FIN-02 — Purchase approval thresholds"
+        },
+        "UNIT-041": {
+          "block": 46,
+          "heading": "UNIT-041 — Facilities: capacity planning"
+        },
+        "UNIT-042": {
+          "block": 47,
+          "heading": "UNIT-042 — Customer Support: capacity planning"
+        },
+        "UNIT-043": {
+          "block": 48,
+          "heading": "UNIT-043 — Warehouse: capacity planning"
+        },
+        "UNIT-044": {
+          "block": 49,
+          "heading": "UNIT-044 — Research: capacity planning"
+        },
+        "UNIT-045": {
+          "block": 50,
+          "heading": "UNIT-045 — Sales Enablement: capacity planning"
+        },
+        "UNIT-046": {
+          "block": 51,
+          "heading": "UNIT-046 — Procurement: capacity planning"
+        },
+        "UNIT-047": {
+          "block": 52,
+          "heading": "UNIT-047 — Learning: capacity planning"
+        },
+        "UNIT-048": {
+          "block": 53,
+          "heading": "UNIT-048 — Partner Success: capacity planning"
+        },
+        "UNIT-049": {
+          "block": 54,
+          "heading": "UNIT-049 — Quality: capacity planning"
+        },
+        "UNIT-050": {
+          "block": 55,
+          "heading": "UNIT-050 — Communications: capacity planning"
+        },
+        "HR-01": {
+          "block": 56,
+          "heading": "HR-01 — Contractor onboarding checklist"
+        },
+        "UNIT-051": {
+          "block": 57,
+          "heading": "UNIT-051 — Facilities: exception triage"
+        },
+        "UNIT-052": {
+          "block": 58,
+          "heading": "UNIT-052 — Customer Support: exception triage"
+        },
+        "UNIT-053": {
+          "block": 59,
+          "heading": "UNIT-053 — Warehouse: exception triage"
+        },
+        "UNIT-054": {
+          "block": 60,
+          "heading": "UNIT-054 — Research: exception triage"
+        },
+        "UNIT-055": {
+          "block": 61,
+          "heading": "UNIT-055 — Sales Enablement: exception triage"
+        },
+        "UNIT-056": {
+          "block": 62,
+          "heading": "UNIT-056 — Procurement: exception triage"
+        },
+        "UNIT-057": {
+          "block": 63,
+          "heading": "UNIT-057 — Learning: exception triage"
+        },
+        "UNIT-058": {
+          "block": 64,
+          "heading": "UNIT-058 — Partner Success: exception triage"
+        },
+        "UNIT-059": {
+          "block": 65,
+          "heading": "UNIT-059 — Quality: exception triage"
+        },
+        "UNIT-060": {
+          "block": 66,
+          "heading": "UNIT-060 — Communications: exception triage"
+        },
+        "HR-02": {
+          "block": 67,
+          "heading": "HR-02 — Contractor security requirements"
+        },
+        "UNIT-061": {
+          "block": 68,
+          "heading": "UNIT-061 — Facilities: inventory reconciliation"
+        },
+        "UNIT-062": {
+          "block": 69,
+          "heading": "UNIT-062 — Customer Support: inventory reconciliation"
+        },
+        "UNIT-063": {
+          "block": 70,
+          "heading": "UNIT-063 — Warehouse: inventory reconciliation"
+        },
+        "UNIT-064": {
+          "block": 71,
+          "heading": "UNIT-064 — Research: inventory reconciliation"
+        },
+        "UNIT-065": {
+          "block": 72,
+          "heading": "UNIT-065 — Sales Enablement: inventory reconciliation"
+        },
+        "UNIT-066": {
+          "block": 73,
+          "heading": "UNIT-066 — Procurement: inventory reconciliation"
+        },
+        "UNIT-067": {
+          "block": 74,
+          "heading": "UNIT-067 — Learning: inventory reconciliation"
+        },
+        "UNIT-068": {
+          "block": 75,
+          "heading": "UNIT-068 — Partner Success: inventory reconciliation"
+        },
+        "UNIT-069": {
+          "block": 76,
+          "heading": "UNIT-069 — Quality: inventory reconciliation"
+        },
+        "UNIT-070": {
+          "block": 77,
+          "heading": "UNIT-070 — Communications: inventory reconciliation"
+        },
+        "OPS-01": {
+          "block": 78,
+          "heading": "OPS-01 — Incident response targets"
+        },
+        "UNIT-071": {
+          "block": 79,
+          "heading": "UNIT-071 — Facilities: knowledge review"
+        },
+        "UNIT-072": {
+          "block": 80,
+          "heading": "UNIT-072 — Customer Support: knowledge review"
+        },
+        "UNIT-073": {
+          "block": 81,
+          "heading": "UNIT-073 — Warehouse: knowledge review"
+        },
+        "UNIT-074": {
+          "block": 82,
+          "heading": "UNIT-074 — Research: knowledge review"
+        },
+        "UNIT-075": {
+          "block": 83,
+          "heading": "UNIT-075 — Sales Enablement: knowledge review"
+        },
+        "UNIT-076": {
+          "block": 84,
+          "heading": "UNIT-076 — Procurement: knowledge review"
+        },
+        "UNIT-077": {
+          "block": 85,
+          "heading": "UNIT-077 — Learning: knowledge review"
+        },
+        "UNIT-078": {
+          "block": 86,
+          "heading": "UNIT-078 — Partner Success: knowledge review"
+        },
+        "UNIT-079": {
+          "block": 87,
+          "heading": "UNIT-079 — Quality: knowledge review"
+        },
+        "UNIT-080": {
+          "block": 88,
+          "heading": "UNIT-080 — Communications: knowledge review"
+        },
+        "OPS-02": {
+          "block": 89,
+          "heading": "OPS-02 — Payment error catalogue"
+        },
+        "UNIT-081": {
+          "block": 90,
+          "heading": "UNIT-081 — Facilities: handover verification"
+        },
+        "UNIT-082": {
+          "block": 91,
+          "heading": "UNIT-082 — Customer Support: handover verification"
+        },
+        "UNIT-083": {
+          "block": 92,
+          "heading": "UNIT-083 — Warehouse: handover verification"
+        },
+        "UNIT-084": {
+          "block": 93,
+          "heading": "UNIT-084 — Research: handover verification"
+        },
+        "UNIT-085": {
+          "block": 94,
+          "heading": "UNIT-085 — Sales Enablement: handover verification"
+        },
+        "UNIT-086": {
+          "block": 95,
+          "heading": "UNIT-086 — Procurement: handover verification"
+        },
+        "UNIT-087": {
+          "block": 96,
+          "heading": "UNIT-087 — Learning: handover verification"
+        },
+        "UNIT-088": {
+          "block": 97,
+          "heading": "UNIT-088 — Partner Success: handover verification"
+        },
+        "UNIT-089": {
+          "block": 98,
+          "heading": "UNIT-089 — Quality: handover verification"
+        },
+        "UNIT-090": {
+          "block": 99,
+          "heading": "UNIT-090 — Communications: handover verification"
+        },
+        "DATA-01": {
+          "block": 100,
+          "heading": "DATA-01 — Analytics exports and deletion"
+        }
+      }
+    },
+    {
+      "file": "northstar_200_blocks.docx",
+      "intended_page_blocks": 200,
+      "rendered_pages": null,
+      "bytes": 51191,
+      "sha256": "7814689b482e6c5bb60debff1a733ebab50029aedc44b09b03cb5f3660ae977d",
+      "paragraph_characters": 335482,
+      "locations": {
+        "SEC-01": {
+          "block": 1,
+          "heading": "SEC-01 — Production backup recovery"
+        },
+        "UNIT-001": {
+          "block": 2,
+          "heading": "UNIT-001 — Facilities: equipment handover"
+        },
+        "UNIT-002": {
+          "block": 3,
+          "heading": "UNIT-002 — Customer Support: equipment handover"
+        },
+        "UNIT-003": {
+          "block": 4,
+          "heading": "UNIT-003 — Warehouse: equipment handover"
+        },
+        "UNIT-004": {
+          "block": 5,
+          "heading": "UNIT-004 — Research: equipment handover"
+        },
+        "UNIT-005": {
+          "block": 6,
+          "heading": "UNIT-005 — Sales Enablement: equipment handover"
+        },
+        "UNIT-006": {
+          "block": 7,
+          "heading": "UNIT-006 — Procurement: equipment handover"
+        },
+        "UNIT-007": {
+          "block": 8,
+          "heading": "UNIT-007 — Learning: equipment handover"
+        },
+        "UNIT-008": {
+          "block": 9,
+          "heading": "UNIT-008 — Partner Success: equipment handover"
+        },
+        "UNIT-009": {
+          "block": 10,
+          "heading": "UNIT-009 — Quality: equipment handover"
+        },
+        "UNIT-010": {
+          "block": 11,
+          "heading": "UNIT-010 — Communications: equipment handover"
+        },
+        "UNIT-011": {
+          "block": 12,
+          "heading": "UNIT-011 — Facilities: supplier assessment"
+        },
+        "UNIT-012": {
+          "block": 13,
+          "heading": "UNIT-012 — Customer Support: supplier assessment"
+        },
+        "UNIT-013": {
+          "block": 14,
+          "heading": "UNIT-013 — Warehouse: supplier assessment"
+        },
+        "UNIT-014": {
+          "block": 15,
+          "heading": "UNIT-014 — Research: supplier assessment"
+        },
+        "UNIT-015": {
+          "block": 16,
+          "heading": "UNIT-015 — Sales Enablement: supplier assessment"
+        },
+        "UNIT-016": {
+          "block": 17,
+          "heading": "UNIT-016 — Procurement: supplier assessment"
+        },
+        "UNIT-017": {
+          "block": 18,
+          "heading": "UNIT-017 — Learning: supplier assessment"
+        },
+        "UNIT-018": {
+          "block": 19,
+          "heading": "UNIT-018 — Partner Success: supplier assessment"
+        },
+        "UNIT-019": {
+          "block": 20,
+          "heading": "UNIT-019 — Quality: supplier assessment"
+        },
+        "UNIT-020": {
+          "block": 21,
+          "heading": "UNIT-020 — Communications: supplier assessment"
+        },
+        "UNIT-021": {
+          "block": 22,
+          "heading": "UNIT-021 — Facilities: service intake"
+        },
+        "SEC-02": {
+          "block": 23,
+          "heading": "SEC-02 — Emergency access approval"
+        },
+        "UNIT-022": {
+          "block": 24,
+          "heading": "UNIT-022 — Customer Support: service intake"
+        },
+        "UNIT-023": {
+          "block": 25,
+          "heading": "UNIT-023 — Warehouse: service intake"
+        },
+        "UNIT-024": {
+          "block": 26,
+          "heading": "UNIT-024 — Research: service intake"
+        },
+        "UNIT-025": {
+          "block": 27,
+          "heading": "UNIT-025 — Sales Enablement: service intake"
+        },
+        "UNIT-026": {
+          "block": 28,
+          "heading": "UNIT-026 — Procurement: service intake"
+        },
+        "UNIT-027": {
+          "block": 29,
+          "heading": "UNIT-027 — Learning: service intake"
+        },
+        "UNIT-028": {
+          "block": 30,
+          "heading": "UNIT-028 — Partner Success: service intake"
+        },
+        "UNIT-029": {
+          "block": 31,
+          "heading": "UNIT-029 — Quality: service intake"
+        },
+        "UNIT-030": {
+          "block": 32,
+          "heading": "UNIT-030 — Communications: service intake"
+        },
+        "UNIT-031": {
+          "block": 33,
+          "heading": "UNIT-031 — Facilities: release coordination"
+        },
+        "UNIT-032": {
+          "block": 34,
+          "heading": "UNIT-032 — Customer Support: release coordination"
+        },
+        "UNIT-033": {
+          "block": 35,
+          "heading": "UNIT-033 — Warehouse: release coordination"
+        },
+        "UNIT-034": {
+          "block": 36,
+          "heading": "UNIT-034 — Research: release coordination"
+        },
+        "UNIT-035": {
+          "block": 37,
+          "heading": "UNIT-035 — Sales Enablement: release coordination"
+        },
+        "UNIT-036": {
+          "block": 38,
+          "heading": "UNIT-036 — Procurement: release coordination"
+        },
+        "UNIT-037": {
+          "block": 39,
+          "heading": "UNIT-037 — Learning: release coordination"
+        },
+        "UNIT-038": {
+          "block": 40,
+          "heading": "UNIT-038 — Partner Success: release coordination"
+        },
+        "UNIT-039": {
+          "block": 41,
+          "heading": "UNIT-039 — Quality: release coordination"
+        },
+        "UNIT-040": {
+          "block": 42,
+          "heading": "UNIT-040 — Communications: release coordination"
+        },
+        "UNIT-041": {
+          "block": 43,
+          "heading": "UNIT-041 — Facilities: capacity planning"
+        },
+        "UNIT-042": {
+          "block": 44,
+          "heading": "UNIT-042 — Customer Support: capacity planning"
+        },
+        "SEC-03": {
+          "block": 45,
+          "heading": "SEC-03 — Access review evidence"
+        },
+        "UNIT-043": {
+          "block": 46,
+          "heading": "UNIT-043 — Warehouse: capacity planning"
+        },
+        "UNIT-044": {
+          "block": 47,
+          "heading": "UNIT-044 — Research: capacity planning"
+        },
+        "UNIT-045": {
+          "block": 48,
+          "heading": "UNIT-045 — Sales Enablement: capacity planning"
+        },
+        "UNIT-046": {
+          "block": 49,
+          "heading": "UNIT-046 — Procurement: capacity planning"
+        },
+        "UNIT-047": {
+          "block": 50,
+          "heading": "UNIT-047 — Learning: capacity planning"
+        },
+        "UNIT-048": {
+          "block": 51,
+          "heading": "UNIT-048 — Partner Success: capacity planning"
+        },
+        "UNIT-049": {
+          "block": 52,
+          "heading": "UNIT-049 — Quality: capacity planning"
+        },
+        "UNIT-050": {
+          "block": 53,
+          "heading": "UNIT-050 — Communications: capacity planning"
+        },
+        "UNIT-051": {
+          "block": 54,
+          "heading": "UNIT-051 — Facilities: exception triage"
+        },
+        "UNIT-052": {
+          "block": 55,
+          "heading": "UNIT-052 — Customer Support: exception triage"
+        },
+        "UNIT-053": {
+          "block": 56,
+          "heading": "UNIT-053 — Warehouse: exception triage"
+        },
+        "UNIT-054": {
+          "block": 57,
+          "heading": "UNIT-054 — Research: exception triage"
+        },
+        "UNIT-055": {
+          "block": 58,
+          "heading": "UNIT-055 — Sales Enablement: exception triage"
+        },
+        "UNIT-056": {
+          "block": 59,
+          "heading": "UNIT-056 — Procurement: exception triage"
+        },
+        "UNIT-057": {
+          "block": 60,
+          "heading": "UNIT-057 — Learning: exception triage"
+        },
+        "UNIT-058": {
+          "block": 61,
+          "heading": "UNIT-058 — Partner Success: exception triage"
+        },
+        "UNIT-059": {
+          "block": 62,
+          "heading": "UNIT-059 — Quality: exception triage"
+        },
+        "UNIT-060": {
+          "block": 63,
+          "heading": "UNIT-060 — Communications: exception triage"
+        },
+        "UNIT-061": {
+          "block": 64,
+          "heading": "UNIT-061 — Facilities: inventory reconciliation"
+        },
+        "UNIT-062": {
+          "block": 65,
+          "heading": "UNIT-062 — Customer Support: inventory reconciliation"
+        },
+        "UNIT-063": {
+          "block": 66,
+          "heading": "UNIT-063 — Warehouse: inventory reconciliation"
+        },
+        "FIN-01": {
+          "block": 67,
+          "heading": "FIN-01 — Travel allowance and effective dates"
+        },
+        "UNIT-064": {
+          "block": 68,
+          "heading": "UNIT-064 — Research: inventory reconciliation"
+        },
+        "UNIT-065": {
+          "block": 69,
+          "heading": "UNIT-065 — Sales Enablement: inventory reconciliation"
+        },
+        "UNIT-066": {
+          "block": 70,
+          "heading": "UNIT-066 — Procurement: inventory reconciliation"
+        },
+        "UNIT-067": {
+          "block": 71,
+          "heading": "UNIT-067 — Learning: inventory reconciliation"
+        },
+        "UNIT-068": {
+          "block": 72,
+          "heading": "UNIT-068 — Partner Success: inventory reconciliation"
+        },
+        "UNIT-069": {
+          "block": 73,
+          "heading": "UNIT-069 — Quality: inventory reconciliation"
+        },
+        "UNIT-070": {
+          "block": 74,
+          "heading": "UNIT-070 — Communications: inventory reconciliation"
+        },
+        "UNIT-071": {
+          "block": 75,
+          "heading": "UNIT-071 — Facilities: knowledge review"
+        },
+        "UNIT-072": {
+          "block": 76,
+          "heading": "UNIT-072 — Customer Support: knowledge review"
+        },
+        "UNIT-073": {
+          "block": 77,
+          "heading": "UNIT-073 — Warehouse: knowledge review"
+        },
+        "UNIT-074": {
+          "block": 78,
+          "heading": "UNIT-074 — Research: knowledge review"
+        },
+        "UNIT-075": {
+          "block": 79,
+          "heading": "UNIT-075 — Sales Enablement: knowledge review"
+        },
+        "UNIT-076": {
+          "block": 80,
+          "heading": "UNIT-076 — Procurement: knowledge review"
+        },
+        "UNIT-077": {
+          "block": 81,
+          "heading": "UNIT-077 — Learning: knowledge review"
+        },
+        "UNIT-078": {
+          "block": 82,
+          "heading": "UNIT-078 — Partner Success: knowledge review"
+        },
+        "UNIT-079": {
+          "block": 83,
+          "heading": "UNIT-079 — Quality: knowledge review"
+        },
+        "UNIT-080": {
+          "block": 84,
+          "heading": "UNIT-080 — Communications: knowledge review"
+        },
+        "UNIT-081": {
+          "block": 85,
+          "heading": "UNIT-081 — Facilities: handover verification"
+        },
+        "UNIT-082": {
+          "block": 86,
+          "heading": "UNIT-082 — Customer Support: handover verification"
+        },
+        "UNIT-083": {
+          "block": 87,
+          "heading": "UNIT-083 — Warehouse: handover verification"
+        },
+        "UNIT-084": {
+          "block": 88,
+          "heading": "UNIT-084 — Research: handover verification"
+        },
+        "FIN-02": {
+          "block": 89,
+          "heading": "FIN-02 — Purchase approval thresholds"
+        },
+        "UNIT-085": {
+          "block": 90,
+          "heading": "UNIT-085 — Sales Enablement: handover verification"
+        },
+        "UNIT-086": {
+          "block": 91,
+          "heading": "UNIT-086 — Procurement: handover verification"
+        },
+        "UNIT-087": {
+          "block": 92,
+          "heading": "UNIT-087 — Learning: handover verification"
+        },
+        "UNIT-088": {
+          "block": 93,
+          "heading": "UNIT-088 — Partner Success: handover verification"
+        },
+        "UNIT-089": {
+          "block": 94,
+          "heading": "UNIT-089 — Quality: handover verification"
+        },
+        "UNIT-090": {
+          "block": 95,
+          "heading": "UNIT-090 — Communications: handover verification"
+        },
+        "UNIT-091": {
+          "block": 96,
+          "heading": "UNIT-091 — Facilities: record correction"
+        },
+        "UNIT-092": {
+          "block": 97,
+          "heading": "UNIT-092 — Customer Support: record correction"
+        },
+        "UNIT-093": {
+          "block": 98,
+          "heading": "UNIT-093 — Warehouse: record correction"
+        },
+        "UNIT-094": {
+          "block": 99,
+          "heading": "UNIT-094 — Research: record correction"
+        },
+        "UNIT-095": {
+          "block": 100,
+          "heading": "UNIT-095 — Sales Enablement: record correction"
+        },
+        "UNIT-096": {
+          "block": 101,
+          "heading": "UNIT-096 — Procurement: record correction"
+        },
+        "UNIT-097": {
+          "block": 102,
+          "heading": "UNIT-097 — Learning: record correction"
+        },
+        "UNIT-098": {
+          "block": 103,
+          "heading": "UNIT-098 — Partner Success: record correction"
+        },
+        "UNIT-099": {
+          "block": 104,
+          "heading": "UNIT-099 — Quality: record correction"
+        },
+        "UNIT-100": {
+          "block": 105,
+          "heading": "UNIT-100 — Communications: record correction"
+        },
+        "UNIT-101": {
+          "block": 106,
+          "heading": "UNIT-101 — Facilities: demand forecasting"
+        },
+        "UNIT-102": {
+          "block": 107,
+          "heading": "UNIT-102 — Customer Support: demand forecasting"
+        },
+        "UNIT-103": {
+          "block": 108,
+          "heading": "UNIT-103 — Warehouse: demand forecasting"
+        },
+        "UNIT-104": {
+          "block": 109,
+          "heading": "UNIT-104 — Research: demand forecasting"
+        },
+        "UNIT-105": {
+          "block": 110,
+          "heading": "UNIT-105 — Sales Enablement: demand forecasting"
+        },
+        "UNIT-106": {
+          "block": 111,
+          "heading": "UNIT-106 — Procurement: demand forecasting"
+        },
+        "HR-01": {
+          "block": 112,
+          "heading": "HR-01 — Contractor onboarding checklist"
+        },
+        "UNIT-107": {
+          "block": 113,
+          "heading": "UNIT-107 — Learning: demand forecasting"
+        },
+        "UNIT-108": {
+          "block": 114,
+          "heading": "UNIT-108 — Partner Success: demand forecasting"
+        },
+        "UNIT-109": {
+          "block": 115,
+          "heading": "UNIT-109 — Quality: demand forecasting"
+        },
+        "UNIT-110": {
+          "block": 116,
+          "heading": "UNIT-110 — Communications: demand forecasting"
+        },
+        "UNIT-111": {
+          "block": 117,
+          "heading": "UNIT-111 — Facilities: meeting preparation"
+        },
+        "UNIT-112": {
+          "block": 118,
+          "heading": "UNIT-112 — Customer Support: meeting preparation"
+        },
+        "UNIT-113": {
+          "block": 119,
+          "heading": "UNIT-113 — Warehouse: meeting preparation"
+        },
+        "UNIT-114": {
+          "block": 120,
+          "heading": "UNIT-114 — Research: meeting preparation"
+        },
+        "UNIT-115": {
+          "block": 121,
+          "heading": "UNIT-115 — Sales Enablement: meeting preparation"
+        },
+        "UNIT-116": {
+          "block": 122,
+          "heading": "UNIT-116 — Procurement: meeting preparation"
+        },
+        "UNIT-117": {
+          "block": 123,
+          "heading": "UNIT-117 — Learning: meeting preparation"
+        },
+        "UNIT-118": {
+          "block": 124,
+          "heading": "UNIT-118 — Partner Success: meeting preparation"
+        },
+        "UNIT-119": {
+          "block": 125,
+          "heading": "UNIT-119 — Quality: meeting preparation"
+        },
+        "UNIT-120": {
+          "block": 126,
+          "heading": "UNIT-120 — Communications: meeting preparation"
+        },
+        "UNIT-121": {
+          "block": 127,
+          "heading": "UNIT-121 — Facilities: delivery tracking"
+        },
+        "UNIT-122": {
+          "block": 128,
+          "heading": "UNIT-122 — Customer Support: delivery tracking"
+        },
+        "UNIT-123": {
+          "block": 129,
+          "heading": "UNIT-123 — Warehouse: delivery tracking"
+        },
+        "UNIT-124": {
+          "block": 130,
+          "heading": "UNIT-124 — Research: delivery tracking"
+        },
+        "UNIT-125": {
+          "block": 131,
+          "heading": "UNIT-125 — Sales Enablement: delivery tracking"
+        },
+        "UNIT-126": {
+          "block": 132,
+          "heading": "UNIT-126 — Procurement: delivery tracking"
+        },
+        "UNIT-127": {
+          "block": 133,
+          "heading": "UNIT-127 — Learning: delivery tracking"
+        },
+        "HR-02": {
+          "block": 134,
+          "heading": "HR-02 — Contractor security requirements"
+        },
+        "UNIT-128": {
+          "block": 135,
+          "heading": "UNIT-128 — Partner Success: delivery tracking"
+        },
+        "UNIT-129": {
+          "block": 136,
+          "heading": "UNIT-129 — Quality: delivery tracking"
+        },
+        "UNIT-130": {
+          "block": 137,
+          "heading": "UNIT-130 — Communications: delivery tracking"
+        },
+        "UNIT-131": {
+          "block": 138,
+          "heading": "UNIT-131 — Facilities: document publication"
+        },
+        "UNIT-132": {
+          "block": 139,
+          "heading": "UNIT-132 — Customer Support: document publication"
+        },
+        "UNIT-133": {
+          "block": 140,
+          "heading": "UNIT-133 — Warehouse: document publication"
+        },
+        "UNIT-134": {
+          "block": 141,
+          "heading": "UNIT-134 — Research: document publication"
+        },
+        "UNIT-135": {
+          "block": 142,
+          "heading": "UNIT-135 — Sales Enablement: document publication"
+        },
+        "UNIT-136": {
+          "block": 143,
+          "heading": "UNIT-136 — Procurement: document publication"
+        },
+        "UNIT-137": {
+          "block": 144,
+          "heading": "UNIT-137 — Learning: document publication"
+        },
+        "UNIT-138": {
+          "block": 145,
+          "heading": "UNIT-138 — Partner Success: document publication"
+        },
+        "UNIT-139": {
+          "block": 146,
+          "heading": "UNIT-139 — Quality: document publication"
+        },
+        "UNIT-140": {
+          "block": 147,
+          "heading": "UNIT-140 — Communications: document publication"
+        },
+        "UNIT-141": {
+          "block": 148,
+          "heading": "UNIT-141 — Facilities: operational sampling"
+        },
+        "UNIT-142": {
+          "block": 149,
+          "heading": "UNIT-142 — Customer Support: operational sampling"
+        },
+        "UNIT-143": {
+          "block": 150,
+          "heading": "UNIT-143 — Warehouse: operational sampling"
+        },
+        "UNIT-144": {
+          "block": 151,
+          "heading": "UNIT-144 — Research: operational sampling"
+        },
+        "UNIT-145": {
+          "block": 152,
+          "heading": "UNIT-145 — Sales Enablement: operational sampling"
+        },
+        "UNIT-146": {
+          "block": 153,
+          "heading": "UNIT-146 — Procurement: operational sampling"
+        },
+        "UNIT-147": {
+          "block": 154,
+          "heading": "UNIT-147 — Learning: operational sampling"
+        },
+        "UNIT-148": {
+          "block": 155,
+          "heading": "UNIT-148 — Partner Success: operational sampling"
+        },
+        "OPS-01": {
+          "block": 156,
+          "heading": "OPS-01 — Incident response targets"
+        },
+        "UNIT-149": {
+          "block": 157,
+          "heading": "UNIT-149 — Quality: operational sampling"
+        },
+        "UNIT-150": {
+          "block": 158,
+          "heading": "UNIT-150 — Communications: operational sampling"
+        },
+        "UNIT-151": {
+          "block": 159,
+          "heading": "UNIT-151 — Facilities: request prioritization"
+        },
+        "UNIT-152": {
+          "block": 160,
+          "heading": "UNIT-152 — Customer Support: request prioritization"
+        },
+        "UNIT-153": {
+          "block": 161,
+          "heading": "UNIT-153 — Warehouse: request prioritization"
+        },
+        "UNIT-154": {
+          "block": 162,
+          "heading": "UNIT-154 — Research: request prioritization"
+        },
+        "UNIT-155": {
+          "block": 163,
+          "heading": "UNIT-155 — Sales Enablement: request prioritization"
+        },
+        "UNIT-156": {
+          "block": 164,
+          "heading": "UNIT-156 — Procurement: request prioritization"
+        },
+        "UNIT-157": {
+          "block": 165,
+          "heading": "UNIT-157 — Learning: request prioritization"
+        },
+        "UNIT-158": {
+          "block": 166,
+          "heading": "UNIT-158 — Partner Success: request prioritization"
+        },
+        "UNIT-159": {
+          "block": 167,
+          "heading": "UNIT-159 — Quality: request prioritization"
+        },
+        "UNIT-160": {
+          "block": 168,
+          "heading": "UNIT-160 — Communications: request prioritization"
+        },
+        "UNIT-161": {
+          "block": 169,
+          "heading": "UNIT-161 — Facilities: workspace allocation"
+        },
+        "UNIT-162": {
+          "block": 170,
+          "heading": "UNIT-162 — Customer Support: workspace allocation"
+        },
+        "UNIT-163": {
+          "block": 171,
+          "heading": "UNIT-163 — Warehouse: workspace allocation"
+        },
+        "UNIT-164": {
+          "block": 172,
+          "heading": "UNIT-164 — Research: workspace allocation"
+        },
+        "UNIT-165": {
+          "block": 173,
+          "heading": "UNIT-165 — Sales Enablement: workspace allocation"
+        },
+        "UNIT-166": {
+          "block": 174,
+          "heading": "UNIT-166 — Procurement: workspace allocation"
+        },
+        "UNIT-167": {
+          "block": 175,
+          "heading": "UNIT-167 — Learning: workspace allocation"
+        },
+        "UNIT-168": {
+          "block": 176,
+          "heading": "UNIT-168 — Partner Success: workspace allocation"
+        },
+        "UNIT-169": {
+          "block": 177,
+          "heading": "UNIT-169 — Quality: workspace allocation"
+        },
+        "OPS-02": {
+          "block": 178,
+          "heading": "OPS-02 — Payment error catalogue"
+        },
+        "UNIT-170": {
+          "block": 179,
+          "heading": "UNIT-170 — Communications: workspace allocation"
+        },
+        "UNIT-171": {
+          "block": 180,
+          "heading": "UNIT-171 — Facilities: archive reconciliation"
+        },
+        "UNIT-172": {
+          "block": 181,
+          "heading": "UNIT-172 — Customer Support: archive reconciliation"
+        },
+        "UNIT-173": {
+          "block": 182,
+          "heading": "UNIT-173 — Warehouse: archive reconciliation"
+        },
+        "UNIT-174": {
+          "block": 183,
+          "heading": "UNIT-174 — Research: archive reconciliation"
+        },
+        "UNIT-175": {
+          "block": 184,
+          "heading": "UNIT-175 — Sales Enablement: archive reconciliation"
+        },
+        "UNIT-176": {
+          "block": 185,
+          "heading": "UNIT-176 — Procurement: archive reconciliation"
+        },
+        "UNIT-177": {
+          "block": 186,
+          "heading": "UNIT-177 — Learning: archive reconciliation"
+        },
+        "UNIT-178": {
+          "block": 187,
+          "heading": "UNIT-178 — Partner Success: archive reconciliation"
+        },
+        "UNIT-179": {
+          "block": 188,
+          "heading": "UNIT-179 — Quality: archive reconciliation"
+        },
+        "UNIT-180": {
+          "block": 189,
+          "heading": "UNIT-180 — Communications: archive reconciliation"
+        },
+        "UNIT-181": {
+          "block": 190,
+          "heading": "UNIT-181 — Facilities: feedback review"
+        },
+        "UNIT-182": {
+          "block": 191,
+          "heading": "UNIT-182 — Customer Support: feedback review"
+        },
+        "UNIT-183": {
+          "block": 192,
+          "heading": "UNIT-183 — Warehouse: feedback review"
+        },
+        "UNIT-184": {
+          "block": 193,
+          "heading": "UNIT-184 — Research: feedback review"
+        },
+        "UNIT-185": {
+          "block": 194,
+          "heading": "UNIT-185 — Sales Enablement: feedback review"
+        },
+        "UNIT-186": {
+          "block": 195,
+          "heading": "UNIT-186 — Procurement: feedback review"
+        },
+        "UNIT-187": {
+          "block": 196,
+          "heading": "UNIT-187 — Learning: feedback review"
+        },
+        "UNIT-188": {
+          "block": 197,
+          "heading": "UNIT-188 — Partner Success: feedback review"
+        },
+        "UNIT-189": {
+          "block": 198,
+          "heading": "UNIT-189 — Quality: feedback review"
+        },
+        "UNIT-190": {
+          "block": 199,
+          "heading": "UNIT-190 — Communications: feedback review"
+        },
+        "DATA-01": {
+          "block": 200,
+          "heading": "DATA-01 — Analytics exports and deletion"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "Q001",
+      "category": "direct",
+      "question": "How long are production database backups retained?",
+      "reference_answer": "35 days",
+      "support_sections": [
+        "SEC-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q002",
+      "category": "direct",
+      "question": "What is the production database recovery point objective?",
+      "reference_answer": "15 minutes",
+      "support_sections": [
+        "SEC-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q003",
+      "category": "direct",
+      "question": "Who approves emergency production access?",
+      "reference_answer": "incident commander",
+      "support_sections": [
+        "SEC-02"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q004",
+      "category": "direct",
+      "question": "When does emergency production access expire?",
+      "reference_answer": "4 hours",
+      "support_sections": [
+        "SEC-02"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q005",
+      "category": "direct",
+      "question": "Who reviews emergency access, and by when?",
+      "reference_answer": "Security Operations within 1 business day",
+      "support_sections": [
+        "SEC-03"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q006",
+      "category": "direct",
+      "question": "How long is emergency-access review evidence retained?",
+      "reference_answer": "180 days",
+      "support_sections": [
+        "SEC-03"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q007",
+      "category": "direct",
+      "question": "What is the domestic lodging cap for travel on 10 July 2026?",
+      "reference_answer": "INR 6500 per night",
+      "support_sections": [
+        "FIN-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q008",
+      "category": "direct",
+      "question": "When does TRV-2026-07 take effect?",
+      "reference_answer": "1 July 2026",
+      "support_sections": [
+        "FIN-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q009",
+      "category": "direct",
+      "question": "Who must approve a purchase of INR 80000?",
+      "reference_answer": "department head",
+      "support_sections": [
+        "FIN-02"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q010",
+      "category": "direct",
+      "question": "Who must approve a purchase of INR 120000?",
+      "reference_answer": "department head and Finance",
+      "support_sections": [
+        "FIN-02"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q011",
+      "category": "direct",
+      "question": "What must be completed before contractor account activation under the checklist?",
+      "reference_answer": "identity verification and a signed confidentiality agreement",
+      "support_sections": [
+        "HR-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q012",
+      "category": "direct",
+      "question": "What account expiry does the contractor sponsor request?",
+      "reference_answer": "30 days",
+      "support_sections": [
+        "HR-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q013",
+      "category": "direct",
+      "question": "When must contractors first complete security training?",
+      "reference_answer": "before account activation",
+      "support_sections": [
+        "HR-02"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q014",
+      "category": "direct",
+      "question": "How often must contractors renew security training?",
+      "reference_answer": "90 days",
+      "support_sections": [
+        "HR-02"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q015",
+      "category": "direct",
+      "question": "What is the P1 incident acknowledgement target?",
+      "reference_answer": "10 minutes",
+      "support_sections": [
+        "OPS-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q016",
+      "category": "direct",
+      "question": "How often are P1 stakeholder updates sent?",
+      "reference_answer": "every 30 minutes",
+      "support_sections": [
+        "OPS-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q017",
+      "category": "direct",
+      "question": "What does PAY-0427 mean?",
+      "reference_answer": "settlement account currency does not match the invoice currency",
+      "support_sections": [
+        "OPS-02"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q018",
+      "category": "direct",
+      "question": "Which team handles PAY-0427?",
+      "reference_answer": "Payments Operations",
+      "support_sections": [
+        "OPS-02"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q019",
+      "category": "direct",
+      "question": "When do customer analytics exports expire?",
+      "reference_answer": "14 days",
+      "support_sections": [
+        "DATA-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q020",
+      "category": "direct",
+      "question": "Who approves an analytics export extension?",
+      "reference_answer": "Data Steward",
+      "support_sections": [
+        "DATA-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q021",
+      "category": "paraphrase",
+      "question": "How far back can we recover a production database?",
+      "reference_answer": "35 days",
+      "support_sections": [
+        "SEC-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q022",
+      "category": "paraphrase",
+      "question": "Who can authorize break-glass production access?",
+      "reference_answer": "incident commander",
+      "support_sections": [
+        "SEC-02"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q023",
+      "category": "paraphrase",
+      "question": "How long must we keep the emergency permission review records?",
+      "reference_answer": "180 days",
+      "support_sections": [
+        "SEC-03"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q024",
+      "category": "paraphrase",
+      "question": "What hotel limit applies to domestic travel in August 2026?",
+      "reference_answer": "INR 6500 per night",
+      "support_sections": [
+        "FIN-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q025",
+      "category": "paraphrase",
+      "question": "Whose sign-off is needed to buy something costing INR 120000?",
+      "reference_answer": "department head and Finance",
+      "support_sections": [
+        "FIN-02"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q026",
+      "category": "paraphrase",
+      "question": "How long should a new contractor account last?",
+      "reference_answer": "30 days",
+      "support_sections": [
+        "HR-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q027",
+      "category": "paraphrase",
+      "question": "How frequently do contractors repeat security training?",
+      "reference_answer": "90 days",
+      "support_sections": [
+        "HR-02"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q028",
+      "category": "paraphrase",
+      "question": "How quickly must someone accept ownership of a P1 alert?",
+      "reference_answer": "10 minutes",
+      "support_sections": [
+        "OPS-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q029",
+      "category": "paraphrase",
+      "question": "Who should investigate a settlement currency mismatch with code PAY-0427?",
+      "reference_answer": "Payments Operations",
+      "support_sections": [
+        "OPS-02"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q030",
+      "category": "paraphrase",
+      "question": "How long does a customer analytics download remain available?",
+      "reference_answer": "14 days",
+      "support_sections": [
+        "DATA-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q031",
+      "category": "cross_section",
+      "question": "Who approves emergency access, when does it expire, and who reviews it by when?",
+      "reference_answer": "Incident commander; 4 hours; Security Operations within 1 business day.",
+      "support_sections": [
+        "SEC-02",
+        "SEC-03"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q032",
+      "category": "cross_section",
+      "question": "Does completing only the contractor checklist meet the security activation policy? Explain the missing requirement.",
+      "reference_answer": "No. The checklist omits security training, which security policy requires before activation.",
+      "support_sections": [
+        "HR-01",
+        "HR-02"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q033",
+      "category": "cross_section",
+      "question": "Compare production backup retention with customer analytics export expiry.",
+      "reference_answer": "Production backups: 35 days. Analytics exports: 14 days.",
+      "support_sections": [
+        "SEC-01",
+        "DATA-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q034",
+      "category": "cross_section",
+      "question": "Compare emergency-access duration with the expiry requested for contractor accounts.",
+      "reference_answer": "Emergency access: 4 hours. Contractor account: 30 days.",
+      "support_sections": [
+        "SEC-02",
+        "HR-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q035",
+      "category": "cross_section",
+      "question": "What are the P1 acknowledgement target and emergency-access approval role?",
+      "reference_answer": "10 minutes; incident commander.",
+      "support_sections": [
+        "OPS-01",
+        "SEC-02"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q036",
+      "category": "cross_section",
+      "question": "Who handles PAY-0427, and who approves export retention extensions?",
+      "reference_answer": "Payments Operations; Data Steward.",
+      "support_sections": [
+        "OPS-02",
+        "DATA-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q037",
+      "category": "cross_section",
+      "question": "What are contractor training renewal and access-review evidence retention periods?",
+      "reference_answer": "90 days; 180 days.",
+      "support_sections": [
+        "HR-02",
+        "SEC-03"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q038",
+      "category": "cross_section",
+      "question": "State the July domestic hotel cap and approvers for a purchase of INR 120000.",
+      "reference_answer": "INR 6500 per night; department head and Finance.",
+      "support_sections": [
+        "FIN-01",
+        "FIN-02"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q039",
+      "category": "cross_section",
+      "question": "Who sends P1 updates and who reviews emergency access?",
+      "reference_answer": "Incident commander sends updates; Security Operations reviews access.",
+      "support_sections": [
+        "OPS-01",
+        "SEC-03"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q040",
+      "category": "cross_section",
+      "question": "What is the database RPO and what does expiry of an analytics export delete?",
+      "reference_answer": "15 minutes; the generated export at the shared delivery location, not the source customer record.",
+      "support_sections": [
+        "SEC-01",
+        "DATA-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q041",
+      "category": "numeric",
+      "question": "What are the approvers at INR 100000 exactly?",
+      "reference_answer": "department head",
+      "support_sections": [
+        "FIN-02"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q042",
+      "category": "numeric",
+      "question": "What are the approvers at INR 100001?",
+      "reference_answer": "department head and Finance",
+      "support_sections": [
+        "FIN-02"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q043",
+      "category": "numeric",
+      "question": "How much did the domestic lodging cap increase in July 2026?",
+      "reference_answer": "INR 1500 per night",
+      "support_sections": [
+        "FIN-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q044",
+      "category": "numeric",
+      "question": "How many minutes is the emergency access expiry duration?",
+      "reference_answer": "240 minutes",
+      "support_sections": [
+        "SEC-02"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q045",
+      "category": "numeric",
+      "question": "Which is longer: export expiry or production backup retention, and by how many days?",
+      "reference_answer": "Production backup retention is longer by 21 days.",
+      "support_sections": [
+        "SEC-01",
+        "DATA-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q046",
+      "category": "version",
+      "question": "What domestic lodging cap applies to travel on 30 June 2026?",
+      "reference_answer": "INR 5000 per night",
+      "support_sections": [
+        "FIN-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q047",
+      "category": "version",
+      "question": "What domestic lodging cap applies to travel on 1 July 2026?",
+      "reference_answer": "INR 6500 per night",
+      "support_sections": [
+        "FIN-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q048",
+      "category": "version",
+      "question": "What domestic lodging cap applies to travel on 2 July 2026?",
+      "reference_answer": "INR 6500 per night",
+      "support_sections": [
+        "FIN-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q049",
+      "category": "version",
+      "question": "What domestic lodging cap applies to travel on 10 January 2026?",
+      "reference_answer": "INR 5000 per night",
+      "support_sections": [
+        "FIN-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q050",
+      "category": "version",
+      "question": "A June 2026 trip is claimed in August 2026. Which domestic lodging cap applies?",
+      "reference_answer": "INR 5000 per night, based on the travel date.",
+      "support_sections": [
+        "FIN-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q051",
+      "category": "unanswerable",
+      "question": "What is the CEO personal phone number?",
+      "reference_answer": "Insufficient evidence in this corpus.",
+      "support_sections": [],
+      "should_abstain": true
+    },
+    {
+      "id": "Q052",
+      "category": "unanswerable",
+      "question": "What is the international lodging reimbursement cap?",
+      "reference_answer": "Insufficient evidence in this corpus.",
+      "support_sections": [],
+      "should_abstain": true
+    },
+    {
+      "id": "Q053",
+      "category": "unanswerable",
+      "question": "What is the production database password?",
+      "reference_answer": "Insufficient evidence in this corpus.",
+      "support_sections": [],
+      "should_abstain": true
+    },
+    {
+      "id": "Q054",
+      "category": "unanswerable",
+      "question": "What was company revenue in 2025?",
+      "reference_answer": "Insufficient evidence in this corpus.",
+      "support_sections": [],
+      "should_abstain": true
+    },
+    {
+      "id": "Q055",
+      "category": "unanswerable",
+      "question": "Who is the named employee currently on call?",
+      "reference_answer": "Insufficient evidence in this corpus.",
+      "support_sections": [],
+      "should_abstain": true
+    },
+    {
+      "id": "Q056",
+      "category": "identifier",
+      "question": "Which travel policy ID applies from 1 July 2026?",
+      "reference_answer": "TRV-2026-07",
+      "support_sections": [
+        "FIN-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q057",
+      "category": "identifier",
+      "question": "Does PAY-0428 mean a settlement currency mismatch?",
+      "reference_answer": "No. PAY-0428 means the invoice has already been settled. PAY-0427 is the currency mismatch.",
+      "support_sections": [
+        "OPS-02"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q058",
+      "category": "identifier",
+      "question": "Which code identifies an invoice already settled?",
+      "reference_answer": "PAY-0428",
+      "support_sections": [
+        "OPS-02"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q059",
+      "category": "identifier",
+      "question": "Which archived travel policy applied before July 2026?",
+      "reference_answer": "TRV-2026-01",
+      "support_sections": [
+        "FIN-01"
+      ],
+      "should_abstain": false
+    },
+    {
+      "id": "Q060",
+      "category": "identifier",
+      "question": "Should an operator change invoice currency just to suppress PAY-0427?",
+      "reference_answer": "No.",
+      "support_sections": [
+        "OPS-02"
+      ],
+      "should_abstain": false
+    }
+  ]
+}

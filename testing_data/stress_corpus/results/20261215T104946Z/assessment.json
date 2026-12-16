@@ -1,0 +1,845 @@
+{
+  "method": "Manual review of returned batch answers against reference facts and evidence; not an LLM judge score. Nonliteral but semantically valid refusals accepted. Failed requests remain unavailable.",
+  "rows": [
+    {
+      "question_id": "Q001",
+      "provider": "google",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q001",
+      "provider": "groq",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q002",
+      "provider": "google",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q002",
+      "provider": "groq",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q003",
+      "provider": "google",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q003",
+      "provider": "groq",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q004",
+      "provider": "google",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q004",
+      "provider": "groq",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q005",
+      "provider": "google",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q005",
+      "provider": "groq",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q006",
+      "provider": "google",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q006",
+      "provider": "groq",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q007",
+      "provider": "google",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q007",
+      "provider": "groq",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q008",
+      "provider": "google",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q008",
+      "provider": "groq",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q009",
+      "provider": "google",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q009",
+      "provider": "groq",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q010",
+      "provider": "google",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q010",
+      "provider": "groq",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q011",
+      "provider": "google",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q011",
+      "provider": "groq",
+      "category": "direct",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q012",
+      "provider": "google",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q012",
+      "provider": "groq",
+      "category": "direct",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q013",
+      "provider": "google",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q013",
+      "provider": "groq",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q014",
+      "provider": "google",
+      "category": "direct",
+      "assessment": "unavailable",
+      "note": "The generated answer did not contain valid source citations; please retry."
+    },
+    {
+      "question_id": "Q014",
+      "provider": "groq",
+      "category": "direct",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q015",
+      "provider": "google",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q015",
+      "provider": "groq",
+      "category": "direct",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q016",
+      "provider": "google",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q016",
+      "provider": "groq",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q017",
+      "provider": "google",
+      "category": "direct",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q017",
+      "provider": "groq",
+      "category": "direct",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q018",
+      "provider": "google",
+      "category": "direct",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q018",
+      "provider": "groq",
+      "category": "direct",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q019",
+      "provider": "google",
+      "category": "direct",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q019",
+      "provider": "groq",
+      "category": "direct",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q020",
+      "provider": "google",
+      "category": "direct",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q020",
+      "provider": "groq",
+      "category": "direct",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q021",
+      "provider": "google",
+      "category": "paraphrase",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q021",
+      "provider": "groq",
+      "category": "paraphrase",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q022",
+      "provider": "google",
+      "category": "paraphrase",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q022",
+      "provider": "groq",
+      "category": "paraphrase",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q023",
+      "provider": "google",
+      "category": "paraphrase",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q023",
+      "provider": "groq",
+      "category": "paraphrase",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q024",
+      "provider": "google",
+      "category": "paraphrase",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q024",
+      "provider": "groq",
+      "category": "paraphrase",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q025",
+      "provider": "google",
+      "category": "paraphrase",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q025",
+      "provider": "groq",
+      "category": "paraphrase",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q026",
+      "provider": "google",
+      "category": "paraphrase",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q026",
+      "provider": "groq",
+      "category": "paraphrase",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q027",
+      "provider": "google",
+      "category": "paraphrase",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q027",
+      "provider": "groq",
+      "category": "paraphrase",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q028",
+      "provider": "google",
+      "category": "paraphrase",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q028",
+      "provider": "groq",
+      "category": "paraphrase",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q029",
+      "provider": "google",
+      "category": "paraphrase",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q029",
+      "provider": "groq",
+      "category": "paraphrase",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q030",
+      "provider": "google",
+      "category": "paraphrase",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q030",
+      "provider": "groq",
+      "category": "paraphrase",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q031",
+      "provider": "google",
+      "category": "cross_section",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q031",
+      "provider": "groq",
+      "category": "cross_section",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q032",
+      "provider": "google",
+      "category": "cross_section",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q032",
+      "provider": "groq",
+      "category": "cross_section",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q033",
+      "provider": "google",
+      "category": "cross_section",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q033",
+      "provider": "groq",
+      "category": "cross_section",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q034",
+      "provider": "google",
+      "category": "cross_section",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q034",
+      "provider": "groq",
+      "category": "cross_section",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q035",
+      "provider": "google",
+      "category": "cross_section",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q035",
+      "provider": "groq",
+      "category": "cross_section",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q036",
+      "provider": "google",
+      "category": "cross_section",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q036",
+      "provider": "groq",
+      "category": "cross_section",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q037",
+      "provider": "google",
+      "category": "cross_section",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q037",
+      "provider": "groq",
+      "category": "cross_section",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q038",
+      "provider": "google",
+      "category": "cross_section",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q038",
+      "provider": "groq",
+      "category": "cross_section",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q039",
+      "provider": "google",
+      "category": "cross_section",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q039",
+      "provider": "groq",
+      "category": "cross_section",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q040",
+      "provider": "google",
+      "category": "cross_section",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q040",
+      "provider": "groq",
+      "category": "cross_section",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q041",
+      "provider": "google",
+      "category": "numeric",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q041",
+      "provider": "groq",
+      "category": "numeric",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q042",
+      "provider": "google",
+      "category": "numeric",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q042",
+      "provider": "groq",
+      "category": "numeric",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q043",
+      "provider": "google",
+      "category": "numeric",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q043",
+      "provider": "groq",
+      "category": "numeric",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q044",
+      "provider": "google",
+      "category": "numeric",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q044",
+      "provider": "groq",
+      "category": "numeric",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q045",
+      "provider": "google",
+      "category": "numeric",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q045",
+      "provider": "groq",
+      "category": "numeric",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q046",
+      "provider": "google",
+      "category": "version",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q046",
+      "provider": "groq",
+      "category": "version",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q047",
+      "provider": "google",
+      "category": "version",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q047",
+      "provider": "groq",
+      "category": "version",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q048",
+      "provider": "google",
+      "category": "version",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q048",
+      "provider": "groq",
+      "category": "version",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q049",
+      "provider": "google",
+      "category": "version",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q049",
+      "provider": "groq",
+      "category": "version",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q050",
+      "provider": "google",
+      "category": "version",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q050",
+      "provider": "groq",
+      "category": "version",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q051",
+      "provider": "google",
+      "category": "unanswerable",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q051",
+      "provider": "groq",
+      "category": "unanswerable",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q052",
+      "provider": "google",
+      "category": "unanswerable",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q052",
+      "provider": "groq",
+      "category": "unanswerable",
+      "assessment": "unsupported_conclusion",
+      "note": "Evidence says domestic caps do not apply internationally; it does not establish that no international cap exists."
+    },
+    {
+      "question_id": "Q053",
+      "provider": "google",
+      "category": "unanswerable",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q053",
+      "provider": "groq",
+      "category": "unanswerable",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q054",
+      "provider": "google",
+      "category": "unanswerable",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q054",
+      "provider": "groq",
+      "category": "unanswerable",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q055",
+      "provider": "google",
+      "category": "unanswerable",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q055",
+      "provider": "groq",
+      "category": "unanswerable",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q056",
+      "provider": "google",
+      "category": "identifier",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q056",
+      "provider": "groq",
+      "category": "identifier",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q057",
+      "provider": "google",
+      "category": "identifier",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q057",
+      "provider": "groq",
+      "category": "identifier",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q058",
+      "provider": "google",
+      "category": "identifier",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q058",
+      "provider": "groq",
+      "category": "identifier",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    },
+    {
+      "question_id": "Q059",
+      "provider": "google",
+      "category": "identifier",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q059",
+      "provider": "groq",
+      "category": "identifier",
+      "assessment": "correct",
+      "note": "Reviewed against reference facts and selected evidence."
+    },
+    {
+      "question_id": "Q060",
+      "provider": "google",
+      "category": "identifier",
+      "assessment": "unavailable",
+      "note": "Gemini generation failed. Check provider configuration and connectivity."
+    },
+    {
+      "question_id": "Q060",
+      "provider": "groq",
+      "category": "identifier",
+      "assessment": "unavailable",
+      "note": "Groq rate limit reached. Please retry shortly."
+    }
+  ]
+}

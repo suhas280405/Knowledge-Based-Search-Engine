@@ -1,0 +1,400 @@
+{
+  "work_directory": "D:\\Knowledge-Based-Search-Engine\\tmp\\gui-200-1797449488",
+  "server_log": "D:\\Knowledge-Based-Search-Engine\\tmp\\gui-200-1797449488\\server.log",
+  "closeout": true,
+  "transport_retries": 0,
+  "checks": [
+    "empty workspace asks for upload",
+    "new workspace cannot search previous upload"
+  ],
+  "questions": [
+    {
+      "id": "Q033",
+      "question": "Compare production backup retention with customer analytics export expiry.",
+      "provider": "Gemini",
+      "result": [
+        "<section class=\"ks-answer\"><h3>Gemini</h3><small>gemini-3.5-flash-lite · Cited answer</small><div class=\"ks-answer-text\">Based on the provided documents:\n\n* **Production backup retention:** Production database backups are retained for 35 days (which represents the recovery window) <a class=\"ks-citation\" href=\"#source-google-S2\" aria-label=\"Read Gemini source S2\">[S2]</a>. \n* **Customer analytics export expiry:** Customer analytics exports expire after 14 days, which removes the generated export from the shared delivery location without deleting the source customer record <a class=\"ks-citation\" href=\"#source-google-S1\" aria-label=\"Read Gemini source S1\">[S1]</a>.</div></section>",
+        "Compare production backup retention with customer analytics export expiry.",
+        "<div class=\"ks-evidence\"><details><summary id=\"source-google-S1\" tabindex=\"0\">[S1] northstar_200_blocks.docx</summary><small>Section: DATA-01 — Analytics exports and deletion · My documents</small><div class=\"ks-passage\">DATA-01 — Analytics exports and deletion\n\nControlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.\n\nCustomer analytics exports expire after 14 days. The Data Steward approves an extension before the expiry date.\n\nThe export owner records the business purpose and permitted recipients. Expiry removes the generated export from the shared delivery location; it does not delete the source customer record. Export retention is separate from production backup retention and security evidence retention. An extension request identifies the export and proposed deletion date. An unapproved request does not suspend automatic expiry.\n\nControl record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.</div></details><details><summary id=\"source-google-S2\" tabindex=\"0\">[S2] northstar_200_blocks.docx</summary><small>Section: SEC-01 — Production backup recovery · My documents</small><div class=\"ks-passage\">SEC-01 — Production backup recovery\n\nControlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.\n\nProduction database backups are retained for 35 days. The recovery point objective is 15 minutes.\n\nBackup retention means the recovery window, not the lifetime of security logs. Sandbox database backups last only 7 days. Restore requests require a ticket with the database identifier, incident reference and requested recovery timestamp. The database operator restores to an isolated environment and validates row counts before the service owner approves a cutover.\n\nControl record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.</div></details></div>",
+        "Select a citation to find its source, then expand the passage to check the answer."
+      ],
+      "seconds": 5.362,
+      "citation_targets_valid": true,
+      "status": "automated-check-pass; manual entailment review required"
+    },
+    {
+      "id": "Q052",
+      "question": "What is the international lodging reimbursement cap?",
+      "provider": "Gemini",
+      "result": [
+        "<section class=\"ks-answer\"><h3>Gemini</h3><small>gemini-3.5-flash-lite · Cited answer</small><div class=\"ks-answer-text\">Based on the provided evidence, the international lodging reimbursement cap is unspecified (&quot;Neither cap applies to international travel&quot; <a class=\"ks-citation\" href=\"#source-google-S1\" aria-label=\"Read Gemini source S1\">[S1]</a>).</div></section>",
+        "What is the international lodging reimbursement cap?",
+        "<div class=\"ks-evidence\"><details><summary id=\"source-google-S1\" tabindex=\"0\">[S1] northstar_200_blocks.docx</summary><small>Section: FIN-01 — Travel allowance and effective dates · My documents</small><div class=\"ks-passage\">FIN-01 — Travel allowance and effective dates\n\nControlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.\n\nTravel policy TRV-2026-07 takes effect on 1 July 2026. Domestic lodging reimbursement is capped at INR 6500 per night under this policy.\n\nFor travel before 1 July 2026, the archived TRV-2026-01 policy applies a domestic lodging cap of INR 5000 per night. For travel on or after 1 July, TRV-2026-07 supersedes that cap. The travel date, rather than the date an expense is submitted, determines which cap applies. Receipts remain mandatory under both versions. Neither cap applies to international travel.\n\nControl record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.</div></details></div>",
+        "Select a citation to find its source, then expand the passage to check the answer."
+      ],
+      "seconds": 12.332,
+      "citation_targets_valid": true,
+      "status": "automated-check-pass; manual entailment review required"
+    },
+    {
+      "id": "Q054",
+      "question": "What was company revenue in 2025?",
+      "provider": "Gemini",
+      "result": [
+        "<section class=\"ks-answer\"><h3>Gemini</h3><small>gemini-3.5-flash-lite · Not enough evidence — add a relevant document or rephrase your question</small><div class=\"ks-answer-text\">I don&#x27;t have enough information to answer that question based on the provided documents.</div></section>",
+        "What was company revenue in 2025?",
+        "<div class=\"ks-status\" role=\"status\"><strong>No supporting passages</strong>Try a more specific question or add a relevant document.</div>",
+        "Search found candidates, but none passed the relevance filter. Try a more specific question."
+      ],
+      "seconds": 0.66,
+      "citation_targets_valid": true,
+      "status": "automated-check-pass; manual entailment review required"
+    },
+    {
+      "id": "Partial",
+      "question": "How long are production database backups retained, and what was company revenue in 2025?",
+      "provider": "Gemini",
+      "result": [
+        "<section class=\"ks-answer\"><h3>Gemini</h3><small>gemini-3.5-flash-lite · Cited answer</small><div class=\"ks-answer-text\">Production database backups are retained for 35 days <a class=\"ks-citation\" href=\"#source-google-S1\" aria-label=\"Read Gemini source S1\">[S1]</a>. The company revenue in 2025 is unspecified in the supplied evidence.</div></section>",
+        "How long are production database backups retained, and what was company revenue in 2025?",
+        "<div class=\"ks-evidence\"><details><summary id=\"source-google-S1\" tabindex=\"0\">[S1] northstar_200_blocks.docx</summary><small>Section: SEC-01 — Production backup recovery · My documents</small><div class=\"ks-passage\">SEC-01 — Production backup recovery\n\nControlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.\n\nProduction database backups are retained for 35 days. The recovery point objective is 15 minutes.\n\nBackup retention means the recovery window, not the lifetime of security logs. Sandbox database backups last only 7 days. Restore requests require a ticket with the database identifier, incident reference and requested recovery timestamp. The database operator restores to an isolated environment and validates row counts before the service owner approves a cutover.\n\nControl record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.</div></details></div>",
+        "Select a citation to find its source, then expand the passage to check the answer."
+      ],
+      "seconds": 5.707,
+      "citation_targets_valid": true,
+      "status": "automated-check-pass; manual entailment review required"
+    },
+    {
+      "id": "Q032",
+      "question": "Does completing only the contractor checklist meet the security activation policy? Explain the missing requirement.",
+      "provider": "Groq",
+      "result": [
+        "<section class=\"ks-answer\"><h3>Groq</h3><small>openai/gpt-oss-20b · Cited answer</small><div class=\"ks-answer-text\">No. Completing only the contractor checklist does **not** satisfy the security activation policy. The policy in HR‑02 requires that contractors complete security training before their account is activated, and that training be renewed every 90 days. The checklist in HR‑01 explicitly states that it does **not** require security training before activation, and that the checklist alone must not be treated as proof that all security policy requirements were met. Therefore, the missing requirement is the completion of the required security training (and its renewal schedule) before account activation. <a class=\"ks-citation\" href=\"#source-groq-S1\" aria-label=\"Read Groq source S1\">[S1]</a> <a class=\"ks-citation\" href=\"#source-groq-S2\" aria-label=\"Read Groq source S2\">[S2]</a></div></section>",
+        "Does completing only the contractor checklist meet the security activation policy? Explain the missing requirement.",
+        "<div class=\"ks-evidence\"><details><summary id=\"source-groq-S1\" tabindex=\"0\">[S1] northstar_200_blocks.docx</summary><small>Section: HR-02 — Contractor security requirements · My documents</small><div class=\"ks-passage\">HR-02 — Contractor security requirements\n\nControlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.\n\nSecurity policy requires contractors to complete security training before account activation. Contractors must renew security training every 90 days.\n\nThe account approver checks the training completion record in addition to the onboarding evidence. A signed confidentiality agreement does not replace training. Where an onboarding checklist omits a security requirement, this security policy still applies. Failed training assessments prevent activation until the contractor passes a repeat assessment. Existing staff training intervals are governed separately.\n\nControl record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.</div></details><details><summary id=\"source-groq-S2\" tabindex=\"0\">[S2] northstar_200_blocks.docx</summary><small>Section: HR-01 — Contractor onboarding checklist · My documents</small><div class=\"ks-passage\">HR-01 — Contractor onboarding checklist\n\nControlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.\n\nThe contractor checklist requires identity verification and a signed confidentiality agreement before account activation. The sponsor requests a 30-day account expiry.\n\nThis checklist covers contractor onboarding, not permanent employee onboarding. A sponsor must identify the contracting company and final working date. The checklist does not require security training before activation. Completion of this checklist alone must not be treated as proof that all security policy requirements were met. Contractor extensions need a new sponsor request.\n\nControl record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.</div></details></div>",
+        "Select a citation to find its source, then expand the passage to check the answer."
+      ],
+      "seconds": 13.611,
+      "citation_targets_valid": true,
+      "status": "automated-check-pass; manual entailment review required"
+    }
+  ],
+  "ready_status": 200,
+  "empty_workspace": [
+    "<div class=\"ks-status\" role=\"alert\"><strong>Add documents first</strong>Selecting a file only stages it. Click Add documents and wait for Ready to search, then ask again. Refreshing or starting a new workspace clears the indexed-document list.</div>",
+    "",
+    "<div class=\"ks-empty\">Supporting passages appear here after a search. Select a citation in the answer to find its source.</div>",
+    "Selecting a file only stages it. Click Add documents and wait for Ready to search, then ask again. Refreshing or starting a new workspace clears the indexed-document list."
+  ],
+  "upload": [
+    "<div class=\"ks-status\" role=\"status\"><strong>Documents ready</strong>1 of 1 files added or already available.</div>",
+    "<p>1 document(s) in this workspace</p><div class=\"ks-doc\"><strong>northstar_200_blocks.docx</strong><small>Ready to search · 392 passages</small></div>",
+    {
+      "choices": [
+        [
+          "northstar_200_blocks.docx",
+          "c7fd2439-8266-50c1-9ffd-be55f0735a38"
+        ]
+      ],
+      "interactive": true,
+      "value": null,
+      "__type__": "update"
+    },
+    false,
+    "<div class=\"ks-empty\">Your answer will appear here. Try a sample above, or add your own document, then ask a question.</div>",
+    "",
+    "<div class=\"ks-empty\">Supporting passages appear here after a search. Select a citation in the answer to find its source.</div>",
+    ""
+  ],
+  "new_workspace": [
+    "<div class=\"ks-status\" role=\"alert\"><strong>Add documents first</strong>Selecting a file only stages it. Click Add documents and wait for Ready to search, then ask again. Refreshing or starting a new workspace clears the indexed-document list.</div>",
+    "",
+    "<div class=\"ks-empty\">Supporting passages appear here after a search. Select a citation in the answer to find its source.</div>",
+    "Selecting a file only stages it. Click Add documents and wait for Ready to search, then ask again. Refreshing or starting a new workspace clears the indexed-document list."
+  ],
+  "provider_events": [
+    {
+      "call_id": "f4852ed225e54d37b9b99808d9cdd7e4",
+      "event": "logical_start",
+      "phase": "answer",
+      "provider": "google"
+    },
+    {
+      "call_id": "f4852ed225e54d37b9b99808d9cdd7e4",
+      "event": "transport_send",
+      "phase": "answer",
+      "provider": "google",
+      "request_id": "a0ff91f164384bb9bedb518131440413"
+    },
+    {
+      "call_id": "f4852ed225e54d37b9b99808d9cdd7e4",
+      "event": "transport_result",
+      "phase": "answer",
+      "provider": "google",
+      "request_id": "a0ff91f164384bb9bedb518131440413",
+      "seconds": 0.969,
+      "status": 200
+    },
+    {
+      "call_id": "f4852ed225e54d37b9b99808d9cdd7e4",
+      "event": "logical_end",
+      "outcome": "ok",
+      "phase": "answer",
+      "provider": "google"
+    },
+    {
+      "call_id": "0923ad394d7145cba76a674b2edd767d",
+      "event": "logical_start",
+      "phase": "audit",
+      "provider": "google"
+    },
+    {
+      "call_id": "0923ad394d7145cba76a674b2edd767d",
+      "event": "pace_wait",
+      "phase": "audit",
+      "provider": "google",
+      "seconds": 3.016
+    },
+    {
+      "call_id": "0923ad394d7145cba76a674b2edd767d",
+      "event": "transport_send",
+      "phase": "audit",
+      "provider": "google",
+      "request_id": "714d59f279ed4ae49225decd4cd6945d"
+    },
+    {
+      "call_id": "0923ad394d7145cba76a674b2edd767d",
+      "event": "transport_result",
+      "phase": "audit",
+      "provider": "google",
+      "request_id": "714d59f279ed4ae49225decd4cd6945d",
+      "seconds": 0.906,
+      "status": 200
+    },
+    {
+      "call_id": "0923ad394d7145cba76a674b2edd767d",
+      "event": "logical_end",
+      "outcome": "ok",
+      "phase": "audit",
+      "provider": "google"
+    },
+    {
+      "call_id": "8cecd4c4684a4c6fadde1abe74499cfc",
+      "event": "logical_start",
+      "phase": "answer",
+      "provider": "google"
+    },
+    {
+      "call_id": "8cecd4c4684a4c6fadde1abe74499cfc",
+      "event": "pace_wait",
+      "phase": "answer",
+      "provider": "google",
+      "seconds": 2.532
+    },
+    {
+      "call_id": "8cecd4c4684a4c6fadde1abe74499cfc",
+      "event": "transport_send",
+      "phase": "answer",
+      "provider": "google",
+      "request_id": "7c4144e638fd4d0d99be95d68bda86de"
+    },
+    {
+      "call_id": "8cecd4c4684a4c6fadde1abe74499cfc",
+      "event": "transport_result",
+      "phase": "answer",
+      "provider": "google",
+      "request_id": "7c4144e638fd4d0d99be95d68bda86de",
+      "seconds": 6.89,
+      "status": 200
+    },
+    {
+      "call_id": "8cecd4c4684a4c6fadde1abe74499cfc",
+      "event": "logical_end",
+      "outcome": "ok",
+      "phase": "answer",
+      "provider": "google"
+    },
+    {
+      "call_id": "3a900867f8784d009a0fce0959ad0068",
+      "event": "logical_start",
+      "phase": "audit",
+      "provider": "google"
+    },
+    {
+      "call_id": "3a900867f8784d009a0fce0959ad0068",
+      "event": "transport_send",
+      "phase": "audit",
+      "provider": "google",
+      "request_id": "39d09556b15b4a1ab47a6716f0d65b1d"
+    },
+    {
+      "call_id": "3a900867f8784d009a0fce0959ad0068",
+      "event": "transport_result",
+      "phase": "audit",
+      "provider": "google",
+      "request_id": "39d09556b15b4a1ab47a6716f0d65b1d",
+      "seconds": 2.375,
+      "status": 200
+    },
+    {
+      "call_id": "3a900867f8784d009a0fce0959ad0068",
+      "event": "logical_end",
+      "outcome": "ok",
+      "phase": "audit",
+      "provider": "google"
+    },
+    {
+      "call_id": "983632c44120423db31777f4db862b92",
+      "event": "logical_start",
+      "phase": "answer",
+      "provider": "google"
+    },
+    {
+      "call_id": "983632c44120423db31777f4db862b92",
+      "event": "pace_wait",
+      "phase": "answer",
+      "provider": "google",
+      "seconds": 0.39
+    },
+    {
+      "call_id": "983632c44120423db31777f4db862b92",
+      "event": "transport_send",
+      "phase": "answer",
+      "provider": "google",
+      "request_id": "6e55c22b026b4f9fad03f84965ae7373"
+    },
+    {
+      "call_id": "983632c44120423db31777f4db862b92",
+      "event": "transport_result",
+      "phase": "answer",
+      "provider": "google",
+      "request_id": "6e55c22b026b4f9fad03f84965ae7373",
+      "seconds": 1.797,
+      "status": 200
+    },
+    {
+      "call_id": "983632c44120423db31777f4db862b92",
+      "event": "logical_end",
+      "outcome": "ok",
+      "phase": "answer",
+      "provider": "google"
+    },
+    {
+      "call_id": "04b9b568267f465387a3347339a6e2cc",
+      "event": "logical_start",
+      "phase": "audit",
+      "provider": "google"
+    },
+    {
+      "call_id": "04b9b568267f465387a3347339a6e2cc",
+      "event": "pace_wait",
+      "phase": "audit",
+      "provider": "google",
+      "seconds": 2.203
+    },
+    {
+      "call_id": "04b9b568267f465387a3347339a6e2cc",
+      "event": "transport_send",
+      "phase": "audit",
+      "provider": "google",
+      "request_id": "a61801c3f08b49ac90d6e5e839ede970"
+    },
+    {
+      "call_id": "04b9b568267f465387a3347339a6e2cc",
+      "event": "transport_result",
+      "phase": "audit",
+      "provider": "google",
+      "request_id": "a61801c3f08b49ac90d6e5e839ede970",
+      "seconds": 0.782,
+      "status": 200
+    },
+    {
+      "call_id": "04b9b568267f465387a3347339a6e2cc",
+      "event": "logical_end",
+      "outcome": "ok",
+      "phase": "audit",
+      "provider": "google"
+    },
+    {
+      "call_id": "49f3d48dd9814331a7e55f4992f8a867",
+      "event": "logical_start",
+      "phase": "answer",
+      "provider": "groq"
+    },
+    {
+      "call_id": "49f3d48dd9814331a7e55f4992f8a867",
+      "event": "transport_send",
+      "phase": "answer",
+      "provider": "groq",
+      "request_id": "0fcab641c9b241f68a01ffdd4fca64d1"
+    },
+    {
+      "call_id": "49f3d48dd9814331a7e55f4992f8a867",
+      "event": "transport_result",
+      "phase": "answer",
+      "provider": "groq",
+      "request_id": "0fcab641c9b241f68a01ffdd4fca64d1",
+      "seconds": 1.032,
+      "status": 200
+    },
+    {
+      "call_id": "49f3d48dd9814331a7e55f4992f8a867",
+      "event": "logical_end",
+      "outcome": "ok",
+      "phase": "answer",
+      "provider": "groq"
+    },
+    {
+      "call_id": "1184d33a9fb9408c8954a73eb322906a",
+      "event": "logical_start",
+      "phase": "audit",
+      "provider": "groq"
+    },
+    {
+      "call_id": "1184d33a9fb9408c8954a73eb322906a",
+      "event": "pace_wait",
+      "phase": "audit",
+      "provider": "groq",
+      "seconds": 10.968
+    },
+    {
+      "call_id": "1184d33a9fb9408c8954a73eb322906a",
+      "event": "transport_send",
+      "phase": "audit",
+      "provider": "groq",
+      "request_id": "6b2c7524e9ce4c9b91836c6018545d84"
+    },
+    {
+      "call_id": "1184d33a9fb9408c8954a73eb322906a",
+      "event": "transport_result",
+      "phase": "audit",
+      "provider": "groq",
+      "request_id": "6b2c7524e9ce4c9b91836c6018545d84",
+      "seconds": 0.86,
+      "status": 200
+    },
+    {
+      "call_id": "1184d33a9fb9408c8954a73eb322906a",
+      "event": "logical_end",
+      "outcome": "ok",
+      "phase": "audit",
+      "provider": "groq"
+    }
+  ],
+  "provider_counts": {
+    "google": {
+      "logical_start": 6,
+      "transport_send": 6,
+      "transport_result": 6,
+      "logical_end": 6,
+      "pace_wait": 4
+    },
+    "groq": {
+      "logical_start": 2,
+      "transport_send": 2,
+      "transport_result": 2,
+      "logical_end": 2,
+      "pace_wait": 1
+    }
+  }
+}

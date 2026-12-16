@@ -1,0 +1,9 @@
+{
+  "status": "blocked_external_daily_quota",
+  "http_status": 429,
+  "limit_requests": 100,
+  "remaining_requests": 0,
+  "reset_requests": "24h0m0s",
+  "provider_message_classification": "requests per day (RPD)",
+  "note": "Observed from a tiny synthetic diagnostic request; no credentials retained. No final-code Groq answers have been generated. The earlier partial run remains separate. A complete audited run needs about 115-120 provider calls before retries, exceeding this account daily allowance."
+}

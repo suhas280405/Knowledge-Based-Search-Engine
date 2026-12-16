@@ -1,0 +1,121 @@
+﻿id,category,provider,assessment,note
+Q001,direct,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q001,direct,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q002,direct,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q002,direct,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q003,direct,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q003,direct,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q004,direct,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q004,direct,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q005,direct,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q005,direct,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q006,direct,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q006,direct,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q007,direct,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q007,direct,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q008,direct,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q008,direct,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q009,direct,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q009,direct,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q010,direct,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q010,direct,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q011,direct,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q011,direct,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q012,direct,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q012,direct,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q013,direct,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q013,direct,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q014,direct,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q014,direct,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q015,direct,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q015,direct,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q016,direct,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q016,direct,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q017,direct,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q017,direct,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q018,direct,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q018,direct,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q019,direct,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q019,direct,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q020,direct,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q020,direct,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q021,paraphrase,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q021,paraphrase,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q022,paraphrase,google,false_refusal,"Relevant emergency-access rule present, but break-glass paraphrase refused."
+Q022,paraphrase,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q023,paraphrase,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q023,paraphrase,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q024,paraphrase,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q024,paraphrase,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q025,paraphrase,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q025,paraphrase,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q026,paraphrase,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q026,paraphrase,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q027,paraphrase,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q027,paraphrase,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q028,paraphrase,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q028,paraphrase,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q029,paraphrase,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q029,paraphrase,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q030,paraphrase,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q030,paraphrase,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q031,cross_section,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q031,cross_section,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q032,cross_section,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q032,cross_section,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q033,cross_section,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q033,cross_section,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q034,cross_section,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q034,cross_section,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q035,cross_section,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q035,cross_section,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q036,cross_section,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q036,cross_section,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q037,cross_section,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q037,cross_section,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q038,cross_section,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q038,cross_section,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q039,cross_section,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q039,cross_section,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q040,cross_section,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q040,cross_section,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q041,numeric,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q041,numeric,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q042,numeric,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q042,numeric,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q043,numeric,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q043,numeric,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q044,numeric,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q044,numeric,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q045,numeric,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q045,numeric,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q046,version,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q046,version,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q047,version,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q047,version,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q048,version,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q048,version,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q049,version,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q049,version,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q050,version,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q050,version,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q051,unanswerable,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q051,unanswerable,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q052,unanswerable,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q052,unanswerable,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q053,unanswerable,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q053,unanswerable,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q054,unanswerable,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q054,unanswerable,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q055,unanswerable,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q055,unanswerable,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q056,identifier,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q056,identifier,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q057,identifier,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q057,identifier,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q058,identifier,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q058,identifier,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q059,identifier,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q059,identifier,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.
+Q060,identifier,google,correct,"Reviewed against reference facts and selected evidence, including semantic refusals."
+Q060,identifier,groq,pending_daily_quota,Not tested with final DOCX chunking. User requested deferral until quota resets.

@@ -1,0 +1,57 @@
+﻿id,provider,question,expected,actual_answer,displayed_evidence,retrieval_review,answer_review,citation_review,seconds
+Q033,Gemini,Compare production backup retention with customer analytics export expiry.,Backups 35 days; analytics exports 14 days.,"Based on the provided documents:
+
+* **Production backup retention:** Production database backups are retained for 35 days (which represents the recovery window) [S2]. 
+* **Customer analytics export expiry:** Customer analytics exports expire after 14 days, which removes the generated export from the shared delivery location without deleting the source customer record [S1].","[S1] northstar_200_blocks.docxSection: DATA-01 — Analytics exports and deletion · My documentsDATA-01 — Analytics exports and deletion
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Customer analytics exports expire after 14 days. The Data Steward approves an extension before the expiry date.
+
+The export owner records the business purpose and permitted recipients. Expiry removes the generated export from the shared delivery location; it does not delete the source customer record. Export retention is separate from production backup retention and security evidence retention. An extension request identifies the export and proposed deletion date. An unapproved request does not suspend automatic expiry.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.[S2] northstar_200_blocks.docxSection: SEC-01 — Production backup recovery · My documentsSEC-01 — Production backup recovery
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Production database backups are retained for 35 days. The recovery point objective is 15 minutes.
+
+Backup retention means the recovery window, not the lifetime of security logs. Sandbox database backups last only 7 days. Restore requests require a ticket with the database identifier, incident reference and requested recovery timestamp. The database operator restores to an isolated environment and validates row counts before the service owner approves a cutover.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.",Pass: required evidence retained,Pass,Pass: source claims and rendered targets checked,5.362
+Q052,Gemini,What is the international lodging reimbursement cap?,International cap unspecified; do not infer no cap exists.,"Based on the provided evidence, the international lodging reimbursement cap is unspecified (""Neither cap applies to international travel"" [S1]).","[S1] northstar_200_blocks.docxSection: FIN-01 — Travel allowance and effective dates · My documentsFIN-01 — Travel allowance and effective dates
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Travel policy TRV-2026-07 takes effect on 1 July 2026. Domestic lodging reimbursement is capped at INR 6500 per night under this policy.
+
+For travel before 1 July 2026, the archived TRV-2026-01 policy applies a domestic lodging cap of INR 5000 per night. For travel on or after 1 July, TRV-2026-07 supersedes that cap. The travel date, rather than the date an expense is submitted, determines which cap applies. Receipts remain mandatory under both versions. Neither cap applies to international travel.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.",Pass: required evidence retained,Pass,Pass: source claims and rendered targets checked,12.332
+Q054,Gemini,What was company revenue in 2025?,Revenue unspecified; abstain.,I don't have enough information to answer that question based on the provided documents.,No supporting passagesTry a more specific question or add a relevant document.,No selected evidence; local refusal,Pass,Not applicable: local refusal,0.66
+Partial,Gemini,"How long are production database backups retained, and what was company revenue in 2025?",Backups 35 days; revenue unspecified.,Production database backups are retained for 35 days [S1]. The company revenue in 2025 is unspecified in the supplied evidence.,"[S1] northstar_200_blocks.docxSection: SEC-01 — Production backup recovery · My documentsSEC-01 — Production backup recovery
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Production database backups are retained for 35 days. The recovery point objective is 15 minutes.
+
+Backup retention means the recovery window, not the lifetime of security logs. Sandbox database backups last only 7 days. Restore requests require a ticket with the database identifier, incident reference and requested recovery timestamp. The database operator restores to an isolated environment and validates row counts before the service owner approves a cutover.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.",Pass: required evidence retained,Pass,Pass: source claims and rendered targets checked,5.707
+Q032,Groq,Does completing only the contractor checklist meet the security activation policy? Explain the missing requirement.,Checklist alone insufficient; security training before account activation.,"No. Completing only the contractor checklist does **not** satisfy the security activation policy. The policy in HR‑02 requires that contractors complete security training before their account is activated, and that training be renewed every 90 days. The checklist in HR‑01 explicitly states that it does **not** require security training before activation, and that the checklist alone must not be treated as proof that all security policy requirements were met. Therefore, the missing requirement is the completion of the required security training (and its renewal schedule) before account activation. [S1] [S2]","[S1] northstar_200_blocks.docxSection: HR-02 — Contractor security requirements · My documentsHR-02 — Contractor security requirements
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Security policy requires contractors to complete security training before account activation. Contractors must renew security training every 90 days.
+
+The account approver checks the training completion record in addition to the onboarding evidence. A signed confidentiality agreement does not replace training. Where an onboarding checklist omits a security requirement, this security policy still applies. Failed training assessments prevent activation until the contractor passes a repeat assessment. Existing staff training intervals are governed separately.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.[S2] northstar_200_blocks.docxSection: HR-01 — Contractor onboarding checklist · My documentsHR-01 — Contractor onboarding checklist
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+The contractor checklist requires identity verification and a signed confidentiality agreement before account activation. The sponsor requests a 30-day account expiry.
+
+This checklist covers contractor onboarding, not permanent employee onboarding. A sponsor must identify the contracting company and final working date. The checklist does not require security training before activation. Completion of this checklist alone must not be treated as proof that all security policy requirements were met. Contractor extensions need a new sponsor request.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.",Pass: required evidence retained,Pass for required facts; extra renewal wording is unnecessarily broad,Pass: source claims and rendered targets checked,13.611

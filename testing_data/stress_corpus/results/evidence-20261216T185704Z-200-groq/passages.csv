@@ -1,0 +1,535 @@
+﻿ID,Question,Local rank,Vector distance,Selected label,Section,Candidate text
+Q001,How long are production database backups retained?,1,0.12865498661994934,S1,SEC-01 — Production backup recovery,"SEC-01 — Production backup recovery
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Production database backups are retained for 35 days. The recovery point objective is 15 minutes.
+
+Backup retention means the recovery window, not the lifetime of security logs. Sandbox database backups last only 7 days. Restore requests require a ticket with the database identifier, incident reference and requested recovery timestamp. The database operator restores to an isolated environment and validates row counts before the service owner approves a cutover.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Q001,How long are production database backups retained?,2,0.28057727217674255,,DATA-01 — Analytics exports and deletion,"DATA-01 — Analytics exports and deletion
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Customer analytics exports expire after 14 days. The Data Steward approves an extension before the expiry date.
+
+The export owner records the business purpose and permitted recipients. Expiry removes the generated export from the shared delivery location; it does not delete the source customer record. Export retention is separate from production backup retention and security evidence retention. An extension request identifies the export and proposed deletion date. An unapproved request does not suspend automatic expiry.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Q001,How long are production database backups retained?,3,0.32399696111679077,S2,SEC-03 — Access review evidence,"SEC-03 — Access review evidence
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Security Operations reviews emergency access within 1 business day. Review evidence is retained for 180 days.
+
+The reviewer checks the approval record, actual access duration and performed actions against the incident timeline. Missing evidence creates a control exception assigned to the service owner. The 180-day retention period applies to emergency-access review records, not production backups. Reviews must include revoked access as well as access that expired automatically.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Q001,How long are production database backups retained?,4,0.34292030334472656,,UNIT-179 — Quality: archive reconciliation,"UNIT-179 — Quality: archive reconciliation
+
+Quality uses this archive reconciliation procedure for local work queue UNIT-179. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-179 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For archive reconciliation, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 6 completed entries is checked during each local review cycle. This sample count applies only to UNIT-179; it is not a company-wide approval threshold."
+Q001,How long are production database backups retained?,5,0.34694206714630127,,UNIT-172 — Customer Support: archive reconciliation,"UNIT-172 — Customer Support: archive reconciliation
+
+Customer Support uses this archive reconciliation procedure for local work queue UNIT-172. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-172 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For archive reconciliation, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 7 completed entries is checked during each local review cycle. This sample count applies only to UNIT-172; it is not a company-wide approval threshold."
+Q001,How long are production database backups retained?,6,0.3483995199203491,,UNIT-173 — Warehouse: archive reconciliation,"UNIT-173 — Warehouse: archive reconciliation
+
+Warehouse uses this archive reconciliation procedure for local work queue UNIT-173. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-173 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For archive reconciliation, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 8 completed entries is checked during each local review cycle. This sample count applies only to UNIT-173; it is not a company-wide approval threshold."
+Q001,How long are production database backups retained?,7,0.3562391400337219,,UNIT-174 — Research: archive reconciliation,"UNIT-174 — Research: archive reconciliation
+
+Research uses this archive reconciliation procedure for local work queue UNIT-174. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-174 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For archive reconciliation, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 9 completed entries is checked during each local review cycle. This sample count applies only to UNIT-174; it is not a company-wide approval threshold."
+Q001,How long are production database backups retained?,8,0.3648872971534729,,UNIT-180 — Communications: archive reconciliation,"UNIT-180 — Communications: archive reconciliation
+
+Communications uses this archive reconciliation procedure for local work queue UNIT-180. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-180 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For archive reconciliation, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 7 completed entries is checked during each local review cycle. This sample count applies only to UNIT-180; it is not a company-wide approval threshold."
+Q033,Compare production backup retention with customer analytics export expiry.,1,0.17565461993217468,S1,DATA-01 — Analytics exports and deletion,"DATA-01 — Analytics exports and deletion
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Customer analytics exports expire after 14 days. The Data Steward approves an extension before the expiry date.
+
+The export owner records the business purpose and permitted recipients. Expiry removes the generated export from the shared delivery location; it does not delete the source customer record. Export retention is separate from production backup retention and security evidence retention. An extension request identifies the export and proposed deletion date. An unapproved request does not suspend automatic expiry.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Q033,Compare production backup retention with customer analytics export expiry.,2,0.21267011761665344,S2,SEC-01 — Production backup recovery,"SEC-01 — Production backup recovery
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Production database backups are retained for 35 days. The recovery point objective is 15 minutes.
+
+Backup retention means the recovery window, not the lifetime of security logs. Sandbox database backups last only 7 days. Restore requests require a ticket with the database identifier, incident reference and requested recovery timestamp. The database operator restores to an isolated environment and validates row counts before the service owner approves a cutover.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Q033,Compare production backup retention with customer analytics export expiry.,3,0.328823447227478,,UNIT-002 — Customer Support: equipment handover,"If an entry has inconsistent quantities or an unidentified owner, the coordinator marks it pending clarification. The reviewer records the mismatch, expected correction and responsible role. Closure requires the requester to confirm the outcome and the coordinator to attach the final evidence reference. Reopened entries retain their original reference so that handoffs remain traceable.
+
+A common Customer Support mistake is to copy the previous request without updating its acceptance criteria. Reviewers check for that error before accepting a new entry. Local notes may refer to backups, access, invoices or exports as dependencies, but those terms do not authorize changes to the central controls. Questions outside this procedure are referred to the applicable policy owner."
+Q033,Compare production backup retention with customer analytics export expiry.,4,0.328823447227478,,UNIT-012 — Customer Support: supplier assessment,"If an entry has inconsistent quantities or an unidentified owner, the coordinator marks it pending clarification. The reviewer records the mismatch, expected correction and responsible role. Closure requires the requester to confirm the outcome and the coordinator to attach the final evidence reference. Reopened entries retain their original reference so that handoffs remain traceable.
+
+A common Customer Support mistake is to copy the previous request without updating its acceptance criteria. Reviewers check for that error before accepting a new entry. Local notes may refer to backups, access, invoices or exports as dependencies, but those terms do not authorize changes to the central controls. Questions outside this procedure are referred to the applicable policy owner."
+Q033,Compare production backup retention with customer analytics export expiry.,5,0.328823447227478,,UNIT-022 — Customer Support: service intake,"If an entry has inconsistent quantities or an unidentified owner, the coordinator marks it pending clarification. The reviewer records the mismatch, expected correction and responsible role. Closure requires the requester to confirm the outcome and the coordinator to attach the final evidence reference. Reopened entries retain their original reference so that handoffs remain traceable.
+
+A common Customer Support mistake is to copy the previous request without updating its acceptance criteria. Reviewers check for that error before accepting a new entry. Local notes may refer to backups, access, invoices or exports as dependencies, but those terms do not authorize changes to the central controls. Questions outside this procedure are referred to the applicable policy owner."
+Q033,Compare production backup retention with customer analytics export expiry.,6,0.328823447227478,,UNIT-032 — Customer Support: release coordination,"If an entry has inconsistent quantities or an unidentified owner, the coordinator marks it pending clarification. The reviewer records the mismatch, expected correction and responsible role. Closure requires the requester to confirm the outcome and the coordinator to attach the final evidence reference. Reopened entries retain their original reference so that handoffs remain traceable.
+
+A common Customer Support mistake is to copy the previous request without updating its acceptance criteria. Reviewers check for that error before accepting a new entry. Local notes may refer to backups, access, invoices or exports as dependencies, but those terms do not authorize changes to the central controls. Questions outside this procedure are referred to the applicable policy owner."
+Q033,Compare production backup retention with customer analytics export expiry.,7,0.328823447227478,,UNIT-042 — Customer Support: capacity planning,"If an entry has inconsistent quantities or an unidentified owner, the coordinator marks it pending clarification. The reviewer records the mismatch, expected correction and responsible role. Closure requires the requester to confirm the outcome and the coordinator to attach the final evidence reference. Reopened entries retain their original reference so that handoffs remain traceable.
+
+A common Customer Support mistake is to copy the previous request without updating its acceptance criteria. Reviewers check for that error before accepting a new entry. Local notes may refer to backups, access, invoices or exports as dependencies, but those terms do not authorize changes to the central controls. Questions outside this procedure are referred to the applicable policy owner."
+Q033,Compare production backup retention with customer analytics export expiry.,8,0.328823447227478,,UNIT-052 — Customer Support: exception triage,"If an entry has inconsistent quantities or an unidentified owner, the coordinator marks it pending clarification. The reviewer records the mismatch, expected correction and responsible role. Closure requires the requester to confirm the outcome and the coordinator to attach the final evidence reference. Reopened entries retain their original reference so that handoffs remain traceable.
+
+A common Customer Support mistake is to copy the previous request without updating its acceptance criteria. Reviewers check for that error before accepting a new entry. Local notes may refer to backups, access, invoices or exports as dependencies, but those terms do not authorize changes to the central controls. Questions outside this procedure are referred to the applicable policy owner."
+Q035,What are the P1 acknowledgement target and emergency-access approval role?,1,0.1740856021642685,S1,OPS-01 — Incident response targets,"OPS-01 — Incident response targets
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+A P1 incident must be acknowledged within 10 minutes. The incident commander sends stakeholder updates every 30 minutes until resolution.
+
+Priority is assigned using customer impact, not the seniority of the reporter. The acknowledgement target starts when the paging system creates the P1 event. Acknowledgement means a responder has accepted ownership, not that recovery is complete. Stakeholder updates state impact, current mitigation and next update time. A resolved incident receives a final update and a follow-up review ticket.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Q035,What are the P1 acknowledgement target and emergency-access approval role?,2,0.2740653157234192,S2,SEC-02 — Emergency access approval,"SEC-02 — Emergency access approval
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+The incident commander approves emergency production access. Access automatically expires after 4 hours.
+
+Normal access follows the employee access workflow and cannot be used to infer emergency permissions. The responder records the affected service, incident number and business justification before activation. Every emergency action is logged. An extension requires another approval; an open incident alone does not renew access. Read-only training access is outside this procedure.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Q035,What are the P1 acknowledgement target and emergency-access approval role?,3,0.3124474287033081,,UNIT-158 — Partner Success: request prioritization,"UNIT-158 — Partner Success: request prioritization
+
+Partner Success uses this request prioritization procedure for local work queue UNIT-158. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-158 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For request prioritization, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 9 completed entries is checked during each local review cycle. This sample count applies only to UNIT-158; it is not a company-wide approval threshold."
+Q035,What are the P1 acknowledgement target and emergency-access approval role?,4,0.3129073679447174,,UNIT-088 — Partner Success: handover verification,"UNIT-088 — Partner Success: handover verification
+
+Partner Success uses this handover verification procedure for local work queue UNIT-088. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-088 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For handover verification, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 3 completed entries is checked during each local review cycle. This sample count applies only to UNIT-088; it is not a company-wide approval threshold."
+Q035,What are the P1 acknowledgement target and emergency-access approval role?,5,0.31908226013183594,,UNIT-058 — Partner Success: exception triage,"UNIT-058 — Partner Success: exception triage
+
+Partner Success uses this exception triage procedure for local work queue UNIT-058. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-058 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For exception triage, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 5 completed entries is checked during each local review cycle. This sample count applies only to UNIT-058; it is not a company-wide approval threshold."
+Q035,What are the P1 acknowledgement target and emergency-access approval role?,6,0.32043004035949707,,UNIT-051 — Facilities: exception triage,"UNIT-051 — Facilities: exception triage
+
+Facilities uses this exception triage procedure for local work queue UNIT-051. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-051 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For exception triage, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 6 completed entries is checked during each local review cycle. This sample count applies only to UNIT-051; it is not a company-wide approval threshold."
+Q035,What are the P1 acknowledgement target and emergency-access approval role?,7,0.32138991355895996,,UNIT-081 — Facilities: handover verification,"UNIT-081 — Facilities: handover verification
+
+Facilities uses this handover verification procedure for local work queue UNIT-081. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-081 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For handover verification, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 4 completed entries is checked during each local review cycle. This sample count applies only to UNIT-081; it is not a company-wide approval threshold."
+Q035,What are the P1 acknowledgement target and emergency-access approval role?,8,0.3232296407222748,,UNIT-188 — Partner Success: feedback review,"UNIT-188 — Partner Success: feedback review
+
+Partner Success uses this feedback review procedure for local work queue UNIT-188. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-188 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For feedback review, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 7 completed entries is checked during each local review cycle. This sample count applies only to UNIT-188; it is not a company-wide approval threshold."
+Q032,Does completing only the contractor checklist meet the security activation policy? Explain the missing requirement.,1,0.1651345193386078,S1,HR-02 — Contractor security requirements,"HR-02 — Contractor security requirements
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Security policy requires contractors to complete security training before account activation. Contractors must renew security training every 90 days.
+
+The account approver checks the training completion record in addition to the onboarding evidence. A signed confidentiality agreement does not replace training. Where an onboarding checklist omits a security requirement, this security policy still applies. Failed training assessments prevent activation until the contractor passes a repeat assessment. Existing staff training intervals are governed separately.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Q032,Does completing only the contractor checklist meet the security activation policy? Explain the missing requirement.,2,0.17594623565673828,S2,HR-01 — Contractor onboarding checklist,"HR-01 — Contractor onboarding checklist
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+The contractor checklist requires identity verification and a signed confidentiality agreement before account activation. The sponsor requests a 30-day account expiry.
+
+This checklist covers contractor onboarding, not permanent employee onboarding. A sponsor must identify the contracting company and final working date. The checklist does not require security training before activation. Completion of this checklist alone must not be treated as proof that all security policy requirements were met. Contractor extensions need a new sponsor request.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Q032,Does completing only the contractor checklist meet the security activation policy? Explain the missing requirement.,3,0.30193838477134705,,UNIT-088 — Partner Success: handover verification,"UNIT-088 — Partner Success: handover verification
+
+Partner Success uses this handover verification procedure for local work queue UNIT-088. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-088 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For handover verification, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 3 completed entries is checked during each local review cycle. This sample count applies only to UNIT-088; it is not a company-wide approval threshold."
+Q032,Does completing only the contractor checklist meet the security activation policy? Explain the missing requirement.,4,0.3077290952205658,S3,SEC-02 — Emergency access approval,"SEC-02 — Emergency access approval
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+The incident commander approves emergency production access. Access automatically expires after 4 hours.
+
+Normal access follows the employee access workflow and cannot be used to infer emergency permissions. The responder records the affected service, incident number and business justification before activation. Every emergency action is logged. An extension requires another approval; an open incident alone does not renew access. Read-only training access is outside this procedure.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Q032,Does completing only the contractor checklist meet the security activation policy? Explain the missing requirement.,5,0.3047640025615692,,UNIT-087 — Learning: handover verification,"UNIT-087 — Learning: handover verification
+
+Learning uses this handover verification procedure for local work queue UNIT-087. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-087 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For handover verification, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 10 completed entries is checked during each local review cycle. This sample count applies only to UNIT-087; it is not a company-wide approval threshold."
+Q032,Does completing only the contractor checklist meet the security activation policy? Explain the missing requirement.,6,0.30592843890190125,,UNIT-086 — Procurement: handover verification,"UNIT-086 — Procurement: handover verification
+
+Procurement uses this handover verification procedure for local work queue UNIT-086. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-086 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For handover verification, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 9 completed entries is checked during each local review cycle. This sample count applies only to UNIT-086; it is not a company-wide approval threshold."
+Q032,Does completing only the contractor checklist meet the security activation policy? Explain the missing requirement.,7,0.30884793400764465,,UNIT-085 — Sales Enablement: handover verification,"UNIT-085 — Sales Enablement: handover verification
+
+Sales Enablement uses this handover verification procedure for local work queue UNIT-085. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-085 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For handover verification, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 8 completed entries is checked during each local review cycle. This sample count applies only to UNIT-085; it is not a company-wide approval threshold."
+Q032,Does completing only the contractor checklist meet the security activation policy? Explain the missing requirement.,8,0.3091561496257782,,UNIT-089 — Quality: handover verification,"UNIT-089 — Quality: handover verification
+
+Quality uses this handover verification procedure for local work queue UNIT-089. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-089 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For handover verification, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 4 completed entries is checked during each local review cycle. This sample count applies only to UNIT-089; it is not a company-wide approval threshold."
+Boundary,Who approves a purchase of INR 100000 versus INR 100001?,1,0.18550625443458557,S1,FIN-02 — Purchase approval thresholds,"FIN-02 — Purchase approval thresholds
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+A purchase of INR 80000 requires the department head. Purchases above INR 100000 require both the department head and Finance.
+
+The following approval matrix covers the total purchase value before tax, including all related purchase lines. Splitting a purchase to avoid a threshold is prohibited. The requester attaches the supplier quote and cost-centre code. Approval authorizes a purchase request; it does not prove the goods were received. Finance performs a separate invoice match after delivery."
+Boundary,Who approves a purchase of INR 100000 versus INR 100001?,2,0.19461098313331604,S2,FIN-02 — Purchase approval thresholds,"FIN-02 — Purchase approval thresholds
+Purchase value before tax (INR) | Required approvers
+Up to and including 100000 | Department head
+Above 100000 | Department head and Finance"
+Boundary,Who approves a purchase of INR 100000 versus INR 100001?,3,0.31192201375961304,,UNIT-012 — Customer Support: supplier assessment,"UNIT-012 — Customer Support: supplier assessment
+
+Customer Support uses this supplier assessment procedure for local work queue UNIT-012. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-012 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For supplier assessment, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 7 completed entries is checked during each local review cycle. This sample count applies only to UNIT-012; it is not a company-wide approval threshold."
+Boundary,Who approves a purchase of INR 100000 versus INR 100001?,4,0.31359270215034485,,UNIT-019 — Quality: supplier assessment,"UNIT-019 — Quality: supplier assessment
+
+Quality uses this supplier assessment procedure for local work queue UNIT-019. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-019 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For supplier assessment, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 6 completed entries is checked during each local review cycle. This sample count applies only to UNIT-019; it is not a company-wide approval threshold."
+Boundary,Who approves a purchase of INR 100000 versus INR 100001?,5,0.3181315064430237,,UNIT-020 — Communications: supplier assessment,"UNIT-020 — Communications: supplier assessment
+
+Communications uses this supplier assessment procedure for local work queue UNIT-020. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-020 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For supplier assessment, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 7 completed entries is checked during each local review cycle. This sample count applies only to UNIT-020; it is not a company-wide approval threshold."
+Boundary,Who approves a purchase of INR 100000 versus INR 100001?,6,0.3257734179496765,,FIN-02 — Purchase approval thresholds,"FIN-02 — Purchase approval thresholds
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Boundary,Who approves a purchase of INR 100000 versus INR 100001?,7,0.3218896985054016,,UNIT-010 — Communications: equipment handover,"UNIT-010 — Communications: equipment handover
+
+Communications uses this equipment handover procedure for local work queue UNIT-010. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-010 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For equipment handover, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 5 completed entries is checked during each local review cycle. This sample count applies only to UNIT-010; it is not a company-wide approval threshold."
+Boundary,Who approves a purchase of INR 100000 versus INR 100001?,8,0.32723987102508545,,UNIT-100 — Communications: record correction,"UNIT-100 — Communications: record correction
+
+Communications uses this record correction procedure for local work queue UNIT-100. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-100 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For record correction, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 7 completed entries is checked during each local review cycle. This sample count applies only to UNIT-100; it is not a company-wide approval threshold."
+Q050,A June 2026 trip is claimed in August 2026. Which domestic lodging cap applies?,1,0.1720251888036728,S1,FIN-01 — Travel allowance and effective dates,"FIN-01 — Travel allowance and effective dates
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Travel policy TRV-2026-07 takes effect on 1 July 2026. Domestic lodging reimbursement is capped at INR 6500 per night under this policy.
+
+For travel before 1 July 2026, the archived TRV-2026-01 policy applies a domestic lodging cap of INR 5000 per night. For travel on or after 1 July, TRV-2026-07 supersedes that cap. The travel date, rather than the date an expense is submitted, determines which cap applies. Receipts remain mandatory under both versions. Neither cap applies to international travel.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Q050,A June 2026 trip is claimed in August 2026. Which domestic lodging cap applies?,2,0.35833966732025146,,UNIT-046 — Procurement: capacity planning,"UNIT-046 — Procurement: capacity planning
+
+Procurement uses this capacity planning procedure for local work queue UNIT-046. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-046 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For capacity planning, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 9 completed entries is checked during each local review cycle. This sample count applies only to UNIT-046; it is not a company-wide approval threshold."
+Q050,A June 2026 trip is claimed in August 2026. Which domestic lodging cap applies?,3,0.3649348020553589,,UNIT-086 — Procurement: handover verification,"UNIT-086 — Procurement: handover verification
+
+Procurement uses this handover verification procedure for local work queue UNIT-086. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-086 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For handover verification, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 9 completed entries is checked during each local review cycle. This sample count applies only to UNIT-086; it is not a company-wide approval threshold."
+Q050,A June 2026 trip is claimed in August 2026. Which domestic lodging cap applies?,4,0.3651134669780731,,UNIT-106 — Procurement: demand forecasting,"UNIT-106 — Procurement: demand forecasting
+
+Procurement uses this demand forecasting procedure for local work queue UNIT-106. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-106 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For demand forecasting, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 5 completed entries is checked during each local review cycle. This sample count applies only to UNIT-106; it is not a company-wide approval threshold."
+Q050,A June 2026 trip is claimed in August 2026. Which domestic lodging cap applies?,5,0.38563722372055054,,UNIT-102 — Customer Support: demand forecasting,"UNIT-102 — Customer Support: demand forecasting
+
+Customer Support uses this demand forecasting procedure for local work queue UNIT-102. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-102 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For demand forecasting, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 9 completed entries is checked during each local review cycle. This sample count applies only to UNIT-102; it is not a company-wide approval threshold."
+Q050,A June 2026 trip is claimed in August 2026. Which domestic lodging cap applies?,6,0.3871425986289978,,UNIT-110 — Communications: demand forecasting,"UNIT-110 — Communications: demand forecasting
+
+Communications uses this demand forecasting procedure for local work queue UNIT-110. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-110 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For demand forecasting, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 9 completed entries is checked during each local review cycle. This sample count applies only to UNIT-110; it is not a company-wide approval threshold."
+Q050,A June 2026 trip is claimed in August 2026. Which domestic lodging cap applies?,7,0.38776132464408875,,UNIT-104 — Research: demand forecasting,"UNIT-104 — Research: demand forecasting
+
+Research uses this demand forecasting procedure for local work queue UNIT-104. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-104 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For demand forecasting, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 3 completed entries is checked during each local review cycle. This sample count applies only to UNIT-104; it is not a company-wide approval threshold."
+Q050,A June 2026 trip is claimed in August 2026. Which domestic lodging cap applies?,8,0.3886897563934326,,UNIT-006 — Procurement: equipment handover,"UNIT-006 — Procurement: equipment handover
+
+Procurement uses this equipment handover procedure for local work queue UNIT-006. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-006 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For equipment handover, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 9 completed entries is checked during each local review cycle. This sample count applies only to UNIT-006; it is not a company-wide approval threshold."
+Q057,Does PAY-0428 mean a settlement currency mismatch?,1,0.15696202218532562,S1,OPS-02 — Payment error catalogue,"OPS-02 — Payment error catalogue
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+PAY-0427 means the settlement account currency does not match the invoice currency. Route PAY-0427 to Payments Operations.
+
+PAY-0428 indicates that an invoice has already been settled; it is a different condition. Before retrying PAY-0427, the operator verifies the configured settlement account and checks for a partial settlement. Do not change invoice currency merely to suppress the error. The operator records the payment reference, currency pair and validation outcome in the support ticket.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Q057,Does PAY-0428 mean a settlement currency mismatch?,2,0.33233559131622314,,UNIT-002 — Customer Support: equipment handover,"If an entry has inconsistent quantities or an unidentified owner, the coordinator marks it pending clarification. The reviewer records the mismatch, expected correction and responsible role. Closure requires the requester to confirm the outcome and the coordinator to attach the final evidence reference. Reopened entries retain their original reference so that handoffs remain traceable.
+
+A common Customer Support mistake is to copy the previous request without updating its acceptance criteria. Reviewers check for that error before accepting a new entry. Local notes may refer to backups, access, invoices or exports as dependencies, but those terms do not authorize changes to the central controls. Questions outside this procedure are referred to the applicable policy owner."
+Q057,Does PAY-0428 mean a settlement currency mismatch?,3,0.33233559131622314,,UNIT-012 — Customer Support: supplier assessment,"If an entry has inconsistent quantities or an unidentified owner, the coordinator marks it pending clarification. The reviewer records the mismatch, expected correction and responsible role. Closure requires the requester to confirm the outcome and the coordinator to attach the final evidence reference. Reopened entries retain their original reference so that handoffs remain traceable.
+
+A common Customer Support mistake is to copy the previous request without updating its acceptance criteria. Reviewers check for that error before accepting a new entry. Local notes may refer to backups, access, invoices or exports as dependencies, but those terms do not authorize changes to the central controls. Questions outside this procedure are referred to the applicable policy owner."
+Q057,Does PAY-0428 mean a settlement currency mismatch?,4,0.33233559131622314,,UNIT-022 — Customer Support: service intake,"If an entry has inconsistent quantities or an unidentified owner, the coordinator marks it pending clarification. The reviewer records the mismatch, expected correction and responsible role. Closure requires the requester to confirm the outcome and the coordinator to attach the final evidence reference. Reopened entries retain their original reference so that handoffs remain traceable.
+
+A common Customer Support mistake is to copy the previous request without updating its acceptance criteria. Reviewers check for that error before accepting a new entry. Local notes may refer to backups, access, invoices or exports as dependencies, but those terms do not authorize changes to the central controls. Questions outside this procedure are referred to the applicable policy owner."
+Q057,Does PAY-0428 mean a settlement currency mismatch?,5,0.33233559131622314,,UNIT-032 — Customer Support: release coordination,"If an entry has inconsistent quantities or an unidentified owner, the coordinator marks it pending clarification. The reviewer records the mismatch, expected correction and responsible role. Closure requires the requester to confirm the outcome and the coordinator to attach the final evidence reference. Reopened entries retain their original reference so that handoffs remain traceable.
+
+A common Customer Support mistake is to copy the previous request without updating its acceptance criteria. Reviewers check for that error before accepting a new entry. Local notes may refer to backups, access, invoices or exports as dependencies, but those terms do not authorize changes to the central controls. Questions outside this procedure are referred to the applicable policy owner."
+Q057,Does PAY-0428 mean a settlement currency mismatch?,6,0.33233559131622314,,UNIT-042 — Customer Support: capacity planning,"If an entry has inconsistent quantities or an unidentified owner, the coordinator marks it pending clarification. The reviewer records the mismatch, expected correction and responsible role. Closure requires the requester to confirm the outcome and the coordinator to attach the final evidence reference. Reopened entries retain their original reference so that handoffs remain traceable.
+
+A common Customer Support mistake is to copy the previous request without updating its acceptance criteria. Reviewers check for that error before accepting a new entry. Local notes may refer to backups, access, invoices or exports as dependencies, but those terms do not authorize changes to the central controls. Questions outside this procedure are referred to the applicable policy owner."
+Q057,Does PAY-0428 mean a settlement currency mismatch?,7,0.33233559131622314,,UNIT-052 — Customer Support: exception triage,"If an entry has inconsistent quantities or an unidentified owner, the coordinator marks it pending clarification. The reviewer records the mismatch, expected correction and responsible role. Closure requires the requester to confirm the outcome and the coordinator to attach the final evidence reference. Reopened entries retain their original reference so that handoffs remain traceable.
+
+A common Customer Support mistake is to copy the previous request without updating its acceptance criteria. Reviewers check for that error before accepting a new entry. Local notes may refer to backups, access, invoices or exports as dependencies, but those terms do not authorize changes to the central controls. Questions outside this procedure are referred to the applicable policy owner."
+Q057,Does PAY-0428 mean a settlement currency mismatch?,8,0.33233559131622314,,UNIT-062 — Customer Support: inventory reconciliation,"If an entry has inconsistent quantities or an unidentified owner, the coordinator marks it pending clarification. The reviewer records the mismatch, expected correction and responsible role. Closure requires the requester to confirm the outcome and the coordinator to attach the final evidence reference. Reopened entries retain their original reference so that handoffs remain traceable.
+
+A common Customer Support mistake is to copy the previous request without updating its acceptance criteria. Reviewers check for that error before accepting a new entry. Local notes may refer to backups, access, invoices or exports as dependencies, but those terms do not authorize changes to the central controls. Questions outside this procedure are referred to the applicable policy owner."
+Q052,What is the international lodging reimbursement cap?,1,0.2001660168170929,S1,FIN-01 — Travel allowance and effective dates,"FIN-01 — Travel allowance and effective dates
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Travel policy TRV-2026-07 takes effect on 1 July 2026. Domestic lodging reimbursement is capped at INR 6500 per night under this policy.
+
+For travel before 1 July 2026, the archived TRV-2026-01 policy applies a domestic lodging cap of INR 5000 per night. For travel on or after 1 July, TRV-2026-07 supersedes that cap. The travel date, rather than the date an expense is submitted, determines which cap applies. Receipts remain mandatory under both versions. Neither cap applies to international travel.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Q052,What is the international lodging reimbursement cap?,2,0.3872227966785431,,OPS-02 — Payment error catalogue,"OPS-02 — Payment error catalogue
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+PAY-0427 means the settlement account currency does not match the invoice currency. Route PAY-0427 to Payments Operations.
+
+PAY-0428 indicates that an invoice has already been settled; it is a different condition. Before retrying PAY-0427, the operator verifies the configured settlement account and checks for a partial settlement. Do not change invoice currency merely to suppress the error. The operator records the payment reference, currency pair and validation outcome in the support ticket.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Q052,What is the international lodging reimbursement cap?,3,0.3974520266056061,,FIN-02 — Purchase approval thresholds,"FIN-02 — Purchase approval thresholds
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+A purchase of INR 80000 requires the department head. Purchases above INR 100000 require both the department head and Finance.
+
+The following approval matrix covers the total purchase value before tax, including all related purchase lines. Splitting a purchase to avoid a threshold is prohibited. The requester attaches the supplier quote and cost-centre code. Approval authorizes a purchase request; it does not prove the goods were received. Finance performs a separate invoice match after delivery."
+Q052,What is the international lodging reimbursement cap?,4,0.4074689745903015,,UNIT-086 — Procurement: handover verification,"UNIT-086 — Procurement: handover verification
+
+Procurement uses this handover verification procedure for local work queue UNIT-086. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-086 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For handover verification, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 9 completed entries is checked during each local review cycle. This sample count applies only to UNIT-086; it is not a company-wide approval threshold."
+Q052,What is the international lodging reimbursement cap?,5,0.40939804911613464,,FIN-02 — Purchase approval thresholds,"FIN-02 — Purchase approval thresholds
+Purchase value before tax (INR) | Required approvers
+Up to and including 100000 | Department head
+Above 100000 | Department head and Finance"
+Q052,What is the international lodging reimbursement cap?,6,0.4140867590904236,,UNIT-006 — Procurement: equipment handover,"UNIT-006 — Procurement: equipment handover
+
+Procurement uses this equipment handover procedure for local work queue UNIT-006. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-006 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For equipment handover, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 9 completed entries is checked during each local review cycle. This sample count applies only to UNIT-006; it is not a company-wide approval threshold."
+Q052,What is the international lodging reimbursement cap?,7,0.41493603587150574,,UNIT-082 — Customer Support: handover verification,"UNIT-082 — Customer Support: handover verification
+
+Customer Support uses this handover verification procedure for local work queue UNIT-082. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-082 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For handover verification, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 5 completed entries is checked during each local review cycle. This sample count applies only to UNIT-082; it is not a company-wide approval threshold."
+Q052,What is the international lodging reimbursement cap?,8,0.4153006076812744,,UNIT-102 — Customer Support: demand forecasting,"UNIT-102 — Customer Support: demand forecasting
+
+Customer Support uses this demand forecasting procedure for local work queue UNIT-102. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-102 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For demand forecasting, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 9 completed entries is checked during each local review cycle. This sample count applies only to UNIT-102; it is not a company-wide approval threshold."
+Q054,What was company revenue in 2025?,1,0.3635646104812622,,FIN-01 — Travel allowance and effective dates,"FIN-01 — Travel allowance and effective dates
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Travel policy TRV-2026-07 takes effect on 1 July 2026. Domestic lodging reimbursement is capped at INR 6500 per night under this policy.
+
+For travel before 1 July 2026, the archived TRV-2026-01 policy applies a domestic lodging cap of INR 5000 per night. For travel on or after 1 July, TRV-2026-07 supersedes that cap. The travel date, rather than the date an expense is submitted, determines which cap applies. Receipts remain mandatory under both versions. Neither cap applies to international travel.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Q054,What was company revenue in 2025?,2,0.3985808193683624,S1,UNIT-045 — Sales Enablement: capacity planning,"UNIT-045 — Sales Enablement: capacity planning
+
+Sales Enablement uses this capacity planning procedure for local work queue UNIT-045. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-045 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For capacity planning, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 8 completed entries is checked during each local review cycle. This sample count applies only to UNIT-045; it is not a company-wide approval threshold."
+Q054,What was company revenue in 2025?,3,0.4037366509437561,,UNIT-106 — Procurement: demand forecasting,"UNIT-106 — Procurement: demand forecasting
+
+Procurement uses this demand forecasting procedure for local work queue UNIT-106. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-106 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For demand forecasting, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 5 completed entries is checked during each local review cycle. This sample count applies only to UNIT-106; it is not a company-wide approval threshold."
+Q054,What was company revenue in 2025?,4,0.41469109058380127,,UNIT-104 — Research: demand forecasting,"UNIT-104 — Research: demand forecasting
+
+Research uses this demand forecasting procedure for local work queue UNIT-104. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-104 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For demand forecasting, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 3 completed entries is checked during each local review cycle. This sample count applies only to UNIT-104; it is not a company-wide approval threshold."
+Q054,What was company revenue in 2025?,5,0.41521310806274414,,UNIT-105 — Sales Enablement: demand forecasting,"UNIT-105 — Sales Enablement: demand forecasting
+
+Sales Enablement uses this demand forecasting procedure for local work queue UNIT-105. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-105 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For demand forecasting, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 4 completed entries is checked during each local review cycle. This sample count applies only to UNIT-105; it is not a company-wide approval threshold."
+Q054,What was company revenue in 2025?,6,0.4080043435096741,,FIN-02 — Purchase approval thresholds,"FIN-02 — Purchase approval thresholds
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+A purchase of INR 80000 requires the department head. Purchases above INR 100000 require both the department head and Finance.
+
+The following approval matrix covers the total purchase value before tax, including all related purchase lines. Splitting a purchase to avoid a threshold is prohibited. The requester attaches the supplier quote and cost-centre code. Approval authorizes a purchase request; it does not prove the goods were received. Finance performs a separate invoice match after delivery."
+Q054,What was company revenue in 2025?,7,0.41676920652389526,,UNIT-102 — Customer Support: demand forecasting,"UNIT-102 — Customer Support: demand forecasting
+
+Customer Support uses this demand forecasting procedure for local work queue UNIT-102. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-102 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For demand forecasting, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 9 completed entries is checked during each local review cycle. This sample count applies only to UNIT-102; it is not a company-wide approval threshold."
+Q054,What was company revenue in 2025?,8,0.41770139336586,,UNIT-050 — Communications: capacity planning,"UNIT-050 — Communications: capacity planning
+
+Communications uses this capacity planning procedure for local work queue UNIT-050. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-050 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For capacity planning, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 5 completed entries is checked during each local review cycle. This sample count applies only to UNIT-050; it is not a company-wide approval threshold."
+Partial,"How long are production database backups retained, and what was company revenue in 2025?",1,0.19344180822372437,S1,SEC-01 — Production backup recovery,"SEC-01 — Production backup recovery
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Production database backups are retained for 35 days. The recovery point objective is 15 minutes.
+
+Backup retention means the recovery window, not the lifetime of security logs. Sandbox database backups last only 7 days. Restore requests require a ticket with the database identifier, incident reference and requested recovery timestamp. The database operator restores to an isolated environment and validates row counts before the service owner approves a cutover.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Partial,"How long are production database backups retained, and what was company revenue in 2025?",2,0.29772019386291504,S2,DATA-01 — Analytics exports and deletion,"DATA-01 — Analytics exports and deletion
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Customer analytics exports expire after 14 days. The Data Steward approves an extension before the expiry date.
+
+The export owner records the business purpose and permitted recipients. Expiry removes the generated export from the shared delivery location; it does not delete the source customer record. Export retention is separate from production backup retention and security evidence retention. An extension request identifies the export and proposed deletion date. An unapproved request does not suspend automatic expiry.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Partial,"How long are production database backups retained, and what was company revenue in 2025?",3,0.39243239164352417,S3,SEC-03 — Access review evidence,"SEC-03 — Access review evidence
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Security Operations reviews emergency access within 1 business day. Review evidence is retained for 180 days.
+
+The reviewer checks the approval record, actual access duration and performed actions against the incident timeline. Missing evidence creates a control exception assigned to the service owner. The 180-day retention period applies to emergency-access review records, not production backups. Reviews must include revoked access as well as access that expired automatically.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Partial,"How long are production database backups retained, and what was company revenue in 2025?",4,0.389510840177536,,UNIT-179 — Quality: archive reconciliation,"UNIT-179 — Quality: archive reconciliation
+
+Quality uses this archive reconciliation procedure for local work queue UNIT-179. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-179 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For archive reconciliation, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 6 completed entries is checked during each local review cycle. This sample count applies only to UNIT-179; it is not a company-wide approval threshold."
+Partial,"How long are production database backups retained, and what was company revenue in 2025?",5,0.3920436203479767,,UNIT-173 — Warehouse: archive reconciliation,"UNIT-173 — Warehouse: archive reconciliation
+
+Warehouse uses this archive reconciliation procedure for local work queue UNIT-173. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-173 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For archive reconciliation, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 8 completed entries is checked during each local review cycle. This sample count applies only to UNIT-173; it is not a company-wide approval threshold."
+Partial,"How long are production database backups retained, and what was company revenue in 2025?",6,0.3926651179790497,,UNIT-106 — Procurement: demand forecasting,"UNIT-106 — Procurement: demand forecasting
+
+Procurement uses this demand forecasting procedure for local work queue UNIT-106. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-106 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For demand forecasting, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 5 completed entries is checked during each local review cycle. This sample count applies only to UNIT-106; it is not a company-wide approval threshold."
+Partial,"How long are production database backups retained, and what was company revenue in 2025?",7,0.39279136061668396,,UNIT-102 — Customer Support: demand forecasting,"UNIT-102 — Customer Support: demand forecasting
+
+Customer Support uses this demand forecasting procedure for local work queue UNIT-102. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-102 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For demand forecasting, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 9 completed entries is checked during each local review cycle. This sample count applies only to UNIT-102; it is not a company-wide approval threshold."
+Partial,"How long are production database backups retained, and what was company revenue in 2025?",8,0.3929205536842346,,UNIT-172 — Customer Support: archive reconciliation,"UNIT-172 — Customer Support: archive reconciliation
+
+Customer Support uses this archive reconciliation procedure for local work queue UNIT-172. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-172 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For archive reconciliation, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 7 completed entries is checked during each local review cycle. This sample count applies only to UNIT-172; it is not a company-wide approval threshold."

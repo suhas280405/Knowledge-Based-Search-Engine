@@ -1,0 +1,29 @@
+{
+  "ready_status": 200,
+  "upload": [
+    "<div class=\"ks-status\" role=\"status\"><strong>Documents ready</strong>1 of 1 files added or already available.</div>",
+    "<p>1 document(s) in this workspace</p><div class=\"ks-doc\"><strong>northstar_200_blocks.docx</strong><small>Ready to search · 392 passages</small></div>",
+    {
+      "choices": [
+        [
+          "northstar_200_blocks.docx",
+          "bf499102-7c68-5e7e-9629-45c98877179c"
+        ]
+      ],
+      "interactive": true,
+      "value": null,
+      "__type__": "update"
+    },
+    false,
+    "<div class=\"ks-empty\">Your answer will appear here. Try a sample above, or add your own document, then ask a question.</div>",
+    "",
+    "<div class=\"ks-empty\">Supporting passages appear here after a search. Select a citation in the answer to find its source.</div>",
+    ""
+  ],
+  "answer": [
+    "<section class=\"ks-answer\"><h3>Gemini</h3><small>gemini-3.5-flash-lite · Cited answer</small><div class=\"ks-answer-text\">Based on the provided documents:\n\n* **Production backup retention:** Production database backups are retained for 35 days <a class=\"ks-citation\" href=\"#source-google-S2\" aria-label=\"Read Gemini source S2\">[S2]</a>. \n* **Customer analytics export expiry:** Customer analytics exports expire after 14 days <a class=\"ks-citation\" href=\"#source-google-S1\" aria-label=\"Read Gemini source S1\">[S1]</a>. \n* **Comparison/Separation:** Export retention is explicitly noted as being separate from production backup retention <a class=\"ks-citation\" href=\"#source-google-S1\" aria-label=\"Read Gemini source S1\">[S1]</a>.</div></section>",
+    "Compare production backup retention with customer analytics export expiry.",
+    "<div class=\"ks-evidence\"><details><summary id=\"source-google-S1\" tabindex=\"0\">[S1] northstar_200_blocks.docx</summary><small>Section: DATA-01 — Analytics exports and deletion · My documents</small><div class=\"ks-passage\">DATA-01 — Analytics exports and deletion\n\nControlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.\n\nCustomer analytics exports expire after 14 days. The Data Steward approves an extension before the expiry date.\n\nThe export owner records the business purpose and permitted recipients. Expiry removes the generated export from the shared delivery location; it does not delete the source customer record. Export retention is separate from production backup retention and security evidence retention. An extension request identifies the export and proposed deletion date. An unapproved request does not suspend automatic expiry.\n\nControl record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.</div></details><details><summary id=\"source-google-S2\" tabindex=\"0\">[S2] northstar_200_blocks.docx</summary><small>Section: SEC-01 — Production backup recovery · My documents</small><div class=\"ks-passage\">SEC-01 — Production backup recovery\n\nControlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.\n\nProduction database backups are retained for 35 days. The recovery point objective is 15 minutes.\n\nBackup retention means the recovery window, not the lifetime of security logs. Sandbox database backups last only 7 days. Restore requests require a ticket with the database identifier, incident reference and requested recovery timestamp. The database operator restores to an isolated environment and validates row counts before the service owner approves a cutover.\n\nControl record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.</div></details></div>",
+    "Select a citation to find its source, then expand the passage to check the answer."
+  ]
+}

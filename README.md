@@ -4,6 +4,8 @@
 
 Development trackers: [Red core restoration](RED_CORE_RESTORATION_PLAN.md) and
 [Orange recruiter-demo readiness](ORANGE_DEMO_READINESS_PLAN.md).
+Current backend testing status and agent handoff:
+[Backend progress tracker](D:/Knowledge-Based-Search-Engine/BACKEND_PROGRESS_TRACKER.md).
 Retrieval-Augmented Generation (RAG) system for intelligent document Q&A. Upload documents, ask questions, and get AI-powered answers using Google Gemini. Each user has a private, secure knowledge base.
 
 ## Key Features
@@ -86,6 +88,39 @@ Retrieval-Augmented Generation (RAG) system for intelligent document Q&A. Upload
 ![API Endpoints](static/screenshot_api.png) -->
 
 ## Installation & Setup
+
+### Troubleshooting document answers
+
+Use **My documents** for uploaded files, or the combined mode for uploads plus
+samples. Built-in mode only searches the shared collection. Refresh starts a new
+empty workspace; verify the filename still appears as **Ready to search**.
+Seeing a filename in **Choose documents** only means the file is staged. Click
+**Add documents** to extract/index it. The personal-question preflight checks the
+current indexed catalog and shows **Add documents first** without calling an AI
+provider when that workspace has no ready passages.
+
+The API's `retrieval` diagnostics distinguish `no_candidates` (empty/no visible
+index), `filtered_out` (candidates rejected), `provider_abstained` (passages reached
+generation but did not support an answer), and `retrieved`. Counts contain no
+document passages or tokens. The UI explains these cases beneath the answer.
+
+PDF queries containing a person's name can match the opening chunk more strongly
+than a later certification or job section. With `RAG_PDF_PAGE_CONTEXT=true`, a
+strong PDF hit also permits other retrieved candidates from that same document,
+owner, collection and page, within the existing top-k/context bounds. This does
+not change the global distance cutoff, fetch the entire file, or guarantee a
+complete answer for every multi-page document. Missing facts must still abstain.
+Existing indexes work without re-embedding. Restart the app after code changes.
+
+For an offline inspection without uploading to an AI provider, run:
+
+```powershell
+python -B scripts/inspect_retrieval.py "path\to\document.pdf" --query "What are the certifications?"
+```
+
+This checks extraction, finite nonzero embeddings/normalization, raw distances,
+and selection with/without PDF page context in disposable storage. It prints
+locations/counts, not document passages, and never changes the original index.
 
 ### Orange deployment candidate
 

@@ -1,0 +1,416 @@
+﻿ID,Question,10 before,10 after,50 before,50 after,50 before chars,50 after chars,50 missing facts,50 before passages,50 after passages
+Q001,How long are production database backups retained?,SEC-01 — Production backup recovery; DATA-01 — Analytics exports and deletion; SEC-03 — Access review evidence; SEC-02 — Emergency access approval,SEC-01 — Production backup recovery; SEC-03 — Access review evidence,SEC-01 — Production backup recovery; DATA-01 — Analytics exports and deletion; SEC-03 — Access review evidence; UNIT-002 — Customer Support: equipment handover,SEC-01 — Production backup recovery; SEC-03 — Access review evidence,3409,1713,,"[S1] SEC-01 — Production backup recovery (distance 0.1287)
+SEC-01 — Production backup recovery
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Production database backups are retained for 35 days. The recovery point objective is 15 minutes.
+
+Backup retention means the recovery window, not the lifetime of security logs. Sandbox database backups last only 7 days. Restore requests require a ticket with the database identifier, incident reference and requested recovery timestamp. The database operator restores to an isolated environment and validates row counts before the service owner approves a cutover.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.
+
+[S2] DATA-01 — Analytics exports and deletion (distance 0.2806)
+DATA-01 — Analytics exports and deletion
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Customer analytics exports expire after 14 days. The Data Steward approves an extension before the expiry date.
+
+The export owner records the business purpose and permitted recipients. Expiry removes the generated export from the shared delivery location; it does not delete the source customer record. Export retention is separate from production backup retention and security evidence retention. An extension request identifies the export and proposed deletion date. An unapproved request does not suspend automatic expiry.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.
+
+[S3] SEC-03 — Access review evidence (distance 0.3240)
+SEC-03 — Access review evidence
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Security Operations reviews emergency access within 1 business day. Review evidence is retained for 180 days.
+
+The reviewer checks the approval record, actual access duration and performed actions against the incident timeline. Missing evidence creates a control exception assigned to the service owner. The 180-day retention period applies to emergency-access review records, not production backups. Reviews must include revoked access as well as access that expired automatically.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.
+
+[S4] UNIT-002 — Customer Support: equipment handover (distance 0.3674)
+If an entry has inconsistent quantities or an unidentified owner, the coordinator marks it pending clarification. The reviewer records the mismatch, expected correction and responsible role. Closure requires the requester to confirm the outcome and the coordinator to attach the final evidence reference. Reopened entries retain their original reference so that handoffs remain traceable.
+
+A common Customer Support mistake is to copy the previous request without updating its acceptance criteria. Reviewers check for that error before accepting a new entry. Local notes may refer to backups, access, invoices or exports as dependencies, but those terms do not authorize changes to the central controls. Questions outside this procedure are referred to the applicable policy owner.","[S1] SEC-01 — Production backup recovery (distance 0.1287)
+SEC-01 — Production backup recovery
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Production database backups are retained for 35 days. The recovery point objective is 15 minutes.
+
+Backup retention means the recovery window, not the lifetime of security logs. Sandbox database backups last only 7 days. Restore requests require a ticket with the database identifier, incident reference and requested recovery timestamp. The database operator restores to an isolated environment and validates row counts before the service owner approves a cutover.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.
+
+[S2] SEC-03 — Access review evidence (distance 0.3240)
+SEC-03 — Access review evidence
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Security Operations reviews emergency access within 1 business day. Review evidence is retained for 180 days.
+
+The reviewer checks the approval record, actual access duration and performed actions against the incident timeline. Missing evidence creates a control exception assigned to the service owner. The 180-day retention period applies to emergency-access review records, not production backups. Reviews must include revoked access as well as access that expired automatically.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Q022,Who can authorize break-glass production access?,SEC-02 — Emergency access approval; SEC-01 — Production backup recovery; SEC-03 — Access review evidence,SEC-02 — Emergency access approval; SEC-01 — Production backup recovery; SEC-03 — Access review evidence,SEC-02 — Emergency access approval; SEC-01 — Production backup recovery,SEC-02 — Emergency access approval; SEC-01 — Production backup recovery,1720,1720,,"[S1] SEC-02 — Emergency access approval (distance 0.3163)
+SEC-02 — Emergency access approval
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+The incident commander approves emergency production access. Access automatically expires after 4 hours.
+
+Normal access follows the employee access workflow and cannot be used to infer emergency permissions. The responder records the affected service, incident number and business justification before activation. Every emergency action is logged. An extension requires another approval; an open incident alone does not renew access. Read-only training access is outside this procedure.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.
+
+[S2] SEC-01 — Production backup recovery (distance 0.3698)
+SEC-01 — Production backup recovery
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Production database backups are retained for 35 days. The recovery point objective is 15 minutes.
+
+Backup retention means the recovery window, not the lifetime of security logs. Sandbox database backups last only 7 days. Restore requests require a ticket with the database identifier, incident reference and requested recovery timestamp. The database operator restores to an isolated environment and validates row counts before the service owner approves a cutover.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.","[S1] SEC-02 — Emergency access approval (distance 0.3163)
+SEC-02 — Emergency access approval
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+The incident commander approves emergency production access. Access automatically expires after 4 hours.
+
+Normal access follows the employee access workflow and cannot be used to infer emergency permissions. The responder records the affected service, incident number and business justification before activation. Every emergency action is logged. An extension requires another approval; an open incident alone does not renew access. Read-only training access is outside this procedure.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.
+
+[S2] SEC-01 — Production backup recovery (distance 0.3698)
+SEC-01 — Production backup recovery
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Production database backups are retained for 35 days. The recovery point objective is 15 minutes.
+
+Backup retention means the recovery window, not the lifetime of security logs. Sandbox database backups last only 7 days. Restore requests require a ticket with the database identifier, incident reference and requested recovery timestamp. The database operator restores to an isolated environment and validates row counts before the service owner approves a cutover.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Q035,What are the P1 acknowledgement target and emergency-access approval role?,OPS-01 — Incident response targets; SEC-02 — Emergency access approval; SEC-03 — Access review evidence; FIN-02 — Purchase approval thresholds,OPS-01 — Incident response targets; SEC-02 — Emergency access approval; SEC-03 — Access review evidence,OPS-01 — Incident response targets; SEC-02 — Emergency access approval; UNIT-008 — Partner Success: equipment handover; UNIT-008 — Partner Success: equipment handover,OPS-01 — Incident response targets; SEC-02 — Emergency access approval,3473,1789,,"[S1] OPS-01 — Incident response targets (distance 0.1741)
+OPS-01 — Incident response targets
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+A P1 incident must be acknowledged within 10 minutes. The incident commander sends stakeholder updates every 30 minutes until resolution.
+
+Priority is assigned using customer impact, not the seniority of the reporter. The acknowledgement target starts when the paging system creates the P1 event. Acknowledgement means a responder has accepted ownership, not that recovery is complete. Stakeholder updates state impact, current mitigation and next update time. A resolved incident receives a final update and a follow-up review ticket.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.
+
+[S2] SEC-02 — Emergency access approval (distance 0.2741)
+SEC-02 — Emergency access approval
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+The incident commander approves emergency production access. Access automatically expires after 4 hours.
+
+Normal access follows the employee access workflow and cannot be used to infer emergency permissions. The responder records the affected service, incident number and business justification before activation. Every emergency action is logged. An extension requires another approval; an open incident alone does not renew access. Read-only training access is outside this procedure.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.
+
+[S3] UNIT-008 — Partner Success: equipment handover (distance 0.3247)
+UNIT-008 — Partner Success: equipment handover
+
+Partner Success uses this equipment handover procedure for local work queue UNIT-008. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-008 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For equipment handover, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 3 completed entries is checked during each local review cycle. This sample count applies only to UNIT-008; it is not a company-wide approval threshold.
+
+[S4] UNIT-008 — Partner Success: equipment handover (distance 0.3296)
+If an entry has inconsistent quantities or an unidentified owner, the coordinator marks it pending clarification. The reviewer records the mismatch, expected correction and responsible role. Closure requires the requester to confirm the outcome and the coordinator to attach the final evidence reference. Reopened entries retain their original reference so that handoffs remain traceable.
+
+A common Partner Success mistake is to copy the previous request without updating its acceptance criteria. Reviewers check for that error before accepting a new entry. Local notes may refer to backups, access, invoices or exports as dependencies, but those terms do not authorize changes to the central controls. Questions outside this procedure are referred to the applicable policy owner.","[S1] OPS-01 — Incident response targets (distance 0.1741)
+OPS-01 — Incident response targets
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+A P1 incident must be acknowledged within 10 minutes. The incident commander sends stakeholder updates every 30 minutes until resolution.
+
+Priority is assigned using customer impact, not the seniority of the reporter. The acknowledgement target starts when the paging system creates the P1 event. Acknowledgement means a responder has accepted ownership, not that recovery is complete. Stakeholder updates state impact, current mitigation and next update time. A resolved incident receives a final update and a follow-up review ticket.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.
+
+[S2] SEC-02 — Emergency access approval (distance 0.2741)
+SEC-02 — Emergency access approval
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+The incident commander approves emergency production access. Access automatically expires after 4 hours.
+
+Normal access follows the employee access workflow and cannot be used to infer emergency permissions. The responder records the affected service, incident number and business justification before activation. Every emergency action is logged. An extension requires another approval; an open incident alone does not renew access. Read-only training access is outside this procedure.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Q032,Does completing only the contractor checklist meet the security activation policy? Explain the missing requirement.,HR-02 — Contractor security requirements; HR-01 — Contractor onboarding checklist; SEC-02 — Emergency access approval; FIN-02 — Purchase approval thresholds,HR-02 — Contractor security requirements; HR-01 — Contractor onboarding checklist; SEC-02 — Emergency access approval; SEC-03 — Access review evidence,HR-02 — Contractor security requirements; HR-01 — Contractor onboarding checklist; SEC-02 — Emergency access approval; UNIT-008 — Partner Success: equipment handover,HR-02 — Contractor security requirements; HR-01 — Contractor onboarding checklist; SEC-02 — Emergency access approval,3665,2761,,"[S1] HR-02 — Contractor security requirements (distance 0.1651)
+HR-02 — Contractor security requirements
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Security policy requires contractors to complete security training before account activation. Contractors must renew security training every 90 days.
+
+The account approver checks the training completion record in addition to the onboarding evidence. A signed confidentiality agreement does not replace training. Where an onboarding checklist omits a security requirement, this security policy still applies. Failed training assessments prevent activation until the contractor passes a repeat assessment. Existing staff training intervals are governed separately.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.
+
+[S2] HR-01 — Contractor onboarding checklist (distance 0.1759)
+HR-01 — Contractor onboarding checklist
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+The contractor checklist requires identity verification and a signed confidentiality agreement before account activation. The sponsor requests a 30-day account expiry.
+
+This checklist covers contractor onboarding, not permanent employee onboarding. A sponsor must identify the contracting company and final working date. The checklist does not require security training before activation. Completion of this checklist alone must not be treated as proof that all security policy requirements were met. Contractor extensions need a new sponsor request.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.
+
+[S3] SEC-02 — Emergency access approval (distance 0.3077)
+SEC-02 — Emergency access approval
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+The incident commander approves emergency production access. Access automatically expires after 4 hours.
+
+Normal access follows the employee access workflow and cannot be used to infer emergency permissions. The responder records the affected service, incident number and business justification before activation. Every emergency action is logged. An extension requires another approval; an open incident alone does not renew access. Read-only training access is outside this procedure.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.
+
+[S4] UNIT-008 — Partner Success: equipment handover (distance 0.3246)
+UNIT-008 — Partner Success: equipment handover
+
+Partner Success uses this equipment handover procedure for local work queue UNIT-008. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-008 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For equipment handover, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 3 completed entries is checked during each local review cycle. This sample count applies only to UNIT-008; it is not a company-wide approval threshold.","[S1] HR-02 — Contractor security requirements (distance 0.1651)
+HR-02 — Contractor security requirements
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Security policy requires contractors to complete security training before account activation. Contractors must renew security training every 90 days.
+
+The account approver checks the training completion record in addition to the onboarding evidence. A signed confidentiality agreement does not replace training. Where an onboarding checklist omits a security requirement, this security policy still applies. Failed training assessments prevent activation until the contractor passes a repeat assessment. Existing staff training intervals are governed separately.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.
+
+[S2] HR-01 — Contractor onboarding checklist (distance 0.1759)
+HR-01 — Contractor onboarding checklist
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+The contractor checklist requires identity verification and a signed confidentiality agreement before account activation. The sponsor requests a 30-day account expiry.
+
+This checklist covers contractor onboarding, not permanent employee onboarding. A sponsor must identify the contracting company and final working date. The checklist does not require security training before activation. Completion of this checklist alone must not be treated as proof that all security policy requirements were met. Contractor extensions need a new sponsor request.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.
+
+[S3] SEC-02 — Emergency access approval (distance 0.3077)
+SEC-02 — Emergency access approval
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+The incident commander approves emergency production access. Access automatically expires after 4 hours.
+
+Normal access follows the employee access workflow and cannot be used to infer emergency permissions. The responder records the affected service, incident number and business justification before activation. Every emergency action is logged. An extension requires another approval; an open incident alone does not renew access. Read-only training access is outside this procedure.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Boundary,Who approves a purchase of INR 100000 versus INR 100001?,FIN-02 — Purchase approval thresholds; FIN-02 — Purchase approval thresholds; FIN-02 — Purchase approval thresholds; SEC-02 — Emergency access approval,FIN-02 — Purchase approval thresholds; FIN-02 — Purchase approval thresholds,FIN-02 — Purchase approval thresholds; FIN-02 — Purchase approval thresholds; FIN-02 — Purchase approval thresholds,FIN-02 — Purchase approval thresholds; FIN-02 — Purchase approval thresholds,1103,837,,"[S1] FIN-02 — Purchase approval thresholds (distance 0.1855)
+FIN-02 — Purchase approval thresholds
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+A purchase of INR 80000 requires the department head. Purchases above INR 100000 require both the department head and Finance.
+
+The following approval matrix covers the total purchase value before tax, including all related purchase lines. Splitting a purchase to avoid a threshold is prohibited. The requester attaches the supplier quote and cost-centre code. Approval authorizes a purchase request; it does not prove the goods were received. Finance performs a separate invoice match after delivery.
+
+[S2] FIN-02 — Purchase approval thresholds (distance 0.1946)
+FIN-02 — Purchase approval thresholds
+Purchase value before tax (INR) | Required approvers
+Up to and including 100000 | Department head
+Above 100000 | Department head and Finance
+
+[S3] FIN-02 — Purchase approval thresholds (distance 0.3258)
+FIN-02 — Purchase approval thresholds
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.","[S1] FIN-02 — Purchase approval thresholds (distance 0.1855)
+FIN-02 — Purchase approval thresholds
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+A purchase of INR 80000 requires the department head. Purchases above INR 100000 require both the department head and Finance.
+
+The following approval matrix covers the total purchase value before tax, including all related purchase lines. Splitting a purchase to avoid a threshold is prohibited. The requester attaches the supplier quote and cost-centre code. Approval authorizes a purchase request; it does not prove the goods were received. Finance performs a separate invoice match after delivery.
+
+[S2] FIN-02 — Purchase approval thresholds (distance 0.1946)
+FIN-02 — Purchase approval thresholds
+Purchase value before tax (INR) | Required approvers
+Up to and including 100000 | Department head
+Above 100000 | Department head and Finance"
+Q050,A June 2026 trip is claimed in August 2026. Which domestic lodging cap applies?,FIN-01 — Travel allowance and effective dates; FIN-02 — Purchase approval thresholds,FIN-01 — Travel allowance and effective dates; FIN-02 — Purchase approval thresholds,FIN-01 — Travel allowance and effective dates; FIN-02 — Purchase approval thresholds; UNIT-006 — Procurement: equipment handover,FIN-01 — Travel allowance and effective dates; FIN-02 — Purchase approval thresholds,2453,1557,,"[S1] FIN-01 — Travel allowance and effective dates (distance 0.1720)
+FIN-01 — Travel allowance and effective dates
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Travel policy TRV-2026-07 takes effect on 1 July 2026. Domestic lodging reimbursement is capped at INR 6500 per night under this policy.
+
+For travel before 1 July 2026, the archived TRV-2026-01 policy applies a domestic lodging cap of INR 5000 per night. For travel on or after 1 July, TRV-2026-07 supersedes that cap. The travel date, rather than the date an expense is submitted, determines which cap applies. Receipts remain mandatory under both versions. Neither cap applies to international travel.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.
+
+[S2] FIN-02 — Purchase approval thresholds (distance 0.3947)
+FIN-02 — Purchase approval thresholds
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+A purchase of INR 80000 requires the department head. Purchases above INR 100000 require both the department head and Finance.
+
+The following approval matrix covers the total purchase value before tax, including all related purchase lines. Splitting a purchase to avoid a threshold is prohibited. The requester attaches the supplier quote and cost-centre code. Approval authorizes a purchase request; it does not prove the goods were received. Finance performs a separate invoice match after delivery.
+
+[S3] UNIT-006 — Procurement: equipment handover (distance 0.3887)
+UNIT-006 — Procurement: equipment handover
+
+Procurement uses this equipment handover procedure for local work queue UNIT-006. It governs departmental coordination only and does not change company security, finance, incident or data-retention policies.
+
+The coordinator opens a UNIT-006 register entry with the request reference, affected location, assigned owner and acceptance criteria. Incomplete requests return to the requester with the missing fields listed. The owner checks dependencies before scheduling the work and records any supplier or team handoff in the same entry.
+
+For equipment handover, reviewers compare the submitted evidence against the acceptance criteria rather than relying on a verbal completion statement. A sample of 9 completed entries is checked during each local review cycle. This sample count applies only to UNIT-006; it is not a company-wide approval threshold.","[S1] FIN-01 — Travel allowance and effective dates (distance 0.1720)
+FIN-01 — Travel allowance and effective dates
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Travel policy TRV-2026-07 takes effect on 1 July 2026. Domestic lodging reimbursement is capped at INR 6500 per night under this policy.
+
+For travel before 1 July 2026, the archived TRV-2026-01 policy applies a domestic lodging cap of INR 5000 per night. For travel on or after 1 July, TRV-2026-07 supersedes that cap. The travel date, rather than the date an expense is submitted, determines which cap applies. Receipts remain mandatory under both versions. Neither cap applies to international travel.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.
+
+[S2] FIN-02 — Purchase approval thresholds (distance 0.3947)
+FIN-02 — Purchase approval thresholds
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+A purchase of INR 80000 requires the department head. Purchases above INR 100000 require both the department head and Finance.
+
+The following approval matrix covers the total purchase value before tax, including all related purchase lines. Splitting a purchase to avoid a threshold is prohibited. The requester attaches the supplier quote and cost-centre code. Approval authorizes a purchase request; it does not prove the goods were received. Finance performs a separate invoice match after delivery."
+Q057,Does PAY-0428 mean a settlement currency mismatch?,OPS-02 — Payment error catalogue,OPS-02 — Payment error catalogue,OPS-02 — Payment error catalogue; UNIT-002 — Customer Support: equipment handover; UNIT-006 — Procurement: equipment handover,OPS-02 — Payment error catalogue,2436,879,,"[S1] OPS-02 — Payment error catalogue (distance 0.1570)
+OPS-02 — Payment error catalogue
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+PAY-0427 means the settlement account currency does not match the invoice currency. Route PAY-0427 to Payments Operations.
+
+PAY-0428 indicates that an invoice has already been settled; it is a different condition. Before retrying PAY-0427, the operator verifies the configured settlement account and checks for a partial settlement. Do not change invoice currency merely to suppress the error. The operator records the payment reference, currency pair and validation outcome in the support ticket.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.
+
+[S2] UNIT-002 — Customer Support: equipment handover (distance 0.3323)
+If an entry has inconsistent quantities or an unidentified owner, the coordinator marks it pending clarification. The reviewer records the mismatch, expected correction and responsible role. Closure requires the requester to confirm the outcome and the coordinator to attach the final evidence reference. Reopened entries retain their original reference so that handoffs remain traceable.
+
+A common Customer Support mistake is to copy the previous request without updating its acceptance criteria. Reviewers check for that error before accepting a new entry. Local notes may refer to backups, access, invoices or exports as dependencies, but those terms do not authorize changes to the central controls. Questions outside this procedure are referred to the applicable policy owner.
+
+[S3] UNIT-006 — Procurement: equipment handover (distance 0.3391)
+If an entry has inconsistent quantities or an unidentified owner, the coordinator marks it pending clarification. The reviewer records the mismatch, expected correction and responsible role. Closure requires the requester to confirm the outcome and the coordinator to attach the final evidence reference. Reopened entries retain their original reference so that handoffs remain traceable.
+
+A common Procurement mistake is to copy the previous request without updating its acceptance criteria. Reviewers check for that error before accepting a new entry. Local notes may refer to backups, access, invoices or exports as dependencies, but those terms do not authorize changes to the central controls. Questions outside this procedure are referred to the applicable policy owner.","[S1] OPS-02 — Payment error catalogue (distance 0.1570)
+OPS-02 — Payment error catalogue
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+PAY-0427 means the settlement account currency does not match the invoice currency. Route PAY-0427 to Payments Operations.
+
+PAY-0428 indicates that an invoice has already been settled; it is a different condition. Before retrying PAY-0427, the operator verifies the configured settlement account and checks for a partial settlement. Do not change invoice currency merely to suppress the error. The operator records the payment reference, currency pair and validation outcome in the support ticket.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Q052,What is the international lodging reimbursement cap?,FIN-01 — Travel allowance and effective dates,FIN-01 — Travel allowance and effective dates,FIN-01 — Travel allowance and effective dates,FIN-01 — Travel allowance and effective dates,898,898,,"[S1] FIN-01 — Travel allowance and effective dates (distance 0.2002)
+FIN-01 — Travel allowance and effective dates
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Travel policy TRV-2026-07 takes effect on 1 July 2026. Domestic lodging reimbursement is capped at INR 6500 per night under this policy.
+
+For travel before 1 July 2026, the archived TRV-2026-01 policy applies a domestic lodging cap of INR 5000 per night. For travel on or after 1 July, TRV-2026-07 supersedes that cap. The travel date, rather than the date an expense is submitted, determines which cap applies. Receipts remain mandatory under both versions. Neither cap applies to international travel.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.","[S1] FIN-01 — Travel allowance and effective dates (distance 0.2002)
+FIN-01 — Travel allowance and effective dates
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Travel policy TRV-2026-07 takes effect on 1 July 2026. Domestic lodging reimbursement is capped at INR 6500 per night under this policy.
+
+For travel before 1 July 2026, the archived TRV-2026-01 policy applies a domestic lodging cap of INR 5000 per night. For travel on or after 1 July, TRV-2026-07 supersedes that cap. The travel date, rather than the date an expense is submitted, determines which cap applies. Receipts remain mandatory under both versions. Neither cap applies to international travel.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."
+Q054,What was company revenue in 2025?,,,,,0,0,,,
+Partial,"How long are production database backups retained, and what was company revenue in 2025?",SEC-01 — Production backup recovery; DATA-01 — Analytics exports and deletion; SEC-03 — Access review evidence,SEC-01 — Production backup recovery; DATA-01 — Analytics exports and deletion; SEC-03 — Access review evidence,SEC-01 — Production backup recovery; DATA-01 — Analytics exports and deletion; SEC-03 — Access review evidence,SEC-01 — Production backup recovery; DATA-01 — Analytics exports and deletion; SEC-03 — Access review evidence,2628,2628,,"[S1] SEC-01 — Production backup recovery (distance 0.1934)
+SEC-01 — Production backup recovery
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Production database backups are retained for 35 days. The recovery point objective is 15 minutes.
+
+Backup retention means the recovery window, not the lifetime of security logs. Sandbox database backups last only 7 days. Restore requests require a ticket with the database identifier, incident reference and requested recovery timestamp. The database operator restores to an isolated environment and validates row counts before the service owner approves a cutover.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.
+
+[S2] DATA-01 — Analytics exports and deletion (distance 0.2977)
+DATA-01 — Analytics exports and deletion
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Customer analytics exports expire after 14 days. The Data Steward approves an extension before the expiry date.
+
+The export owner records the business purpose and permitted recipients. Expiry removes the generated export from the shared delivery location; it does not delete the source customer record. Export retention is separate from production backup retention and security evidence retention. An extension request identifies the export and proposed deletion date. An unapproved request does not suspend automatic expiry.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.
+
+[S3] SEC-03 — Access review evidence (distance 0.3924)
+SEC-03 — Access review evidence
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Security Operations reviews emergency access within 1 business day. Review evidence is retained for 180 days.
+
+The reviewer checks the approval record, actual access duration and performed actions against the incident timeline. Missing evidence creates a control exception assigned to the service owner. The 180-day retention period applies to emergency-access review records, not production backups. Reviews must include revoked access as well as access that expired automatically.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.","[S1] SEC-01 — Production backup recovery (distance 0.1934)
+SEC-01 — Production backup recovery
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Production database backups are retained for 35 days. The recovery point objective is 15 minutes.
+
+Backup retention means the recovery window, not the lifetime of security logs. Sandbox database backups last only 7 days. Restore requests require a ticket with the database identifier, incident reference and requested recovery timestamp. The database operator restores to an isolated environment and validates row counts before the service owner approves a cutover.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.
+
+[S2] DATA-01 — Analytics exports and deletion (distance 0.2977)
+DATA-01 — Analytics exports and deletion
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Customer analytics exports expire after 14 days. The Data Steward approves an extension before the expiry date.
+
+The export owner records the business purpose and permitted recipients. Expiry removes the generated export from the shared delivery location; it does not delete the source customer record. Export retention is separate from production backup retention and security evidence retention. An extension request identifies the export and proposed deletion date. An unapproved request does not suspend automatic expiry.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope.
+
+[S3] SEC-03 — Access review evidence (distance 0.3924)
+SEC-03 — Access review evidence
+
+Controlled policy. Reference date: 15 December 2026. All organizations, roles and rules in this corpus are fictional.
+
+Security Operations reviews emergency access within 1 business day. Review evidence is retained for 180 days.
+
+The reviewer checks the approval record, actual access duration and performed actions against the incident timeline. Missing evidence creates a control exception assigned to the service owner. The 180-day retention period applies to emergency-access review records, not production backups. Reviews must include revoked access as well as access that expired automatically.
+
+Control record: the policy owner records approved exceptions with their scope and expiry. A pending exception does not suspend this control. Department procedures elsewhere in this handbook apply only within their stated scope."

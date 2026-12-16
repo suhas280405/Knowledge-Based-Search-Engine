@@ -1,0 +1,121 @@
+﻿question_id,provider,category,assessment,note
+Q001,google,direct,correct,Reviewed against reference facts and selected evidence.
+Q001,groq,direct,correct,Reviewed against reference facts and selected evidence.
+Q002,google,direct,correct,Reviewed against reference facts and selected evidence.
+Q002,groq,direct,correct,Reviewed against reference facts and selected evidence.
+Q003,google,direct,correct,Reviewed against reference facts and selected evidence.
+Q003,groq,direct,correct,Reviewed against reference facts and selected evidence.
+Q004,google,direct,correct,Reviewed against reference facts and selected evidence.
+Q004,groq,direct,correct,Reviewed against reference facts and selected evidence.
+Q005,google,direct,correct,Reviewed against reference facts and selected evidence.
+Q005,groq,direct,correct,Reviewed against reference facts and selected evidence.
+Q006,google,direct,correct,Reviewed against reference facts and selected evidence.
+Q006,groq,direct,correct,Reviewed against reference facts and selected evidence.
+Q007,google,direct,correct,Reviewed against reference facts and selected evidence.
+Q007,groq,direct,correct,Reviewed against reference facts and selected evidence.
+Q008,google,direct,correct,Reviewed against reference facts and selected evidence.
+Q008,groq,direct,correct,Reviewed against reference facts and selected evidence.
+Q009,google,direct,correct,Reviewed against reference facts and selected evidence.
+Q009,groq,direct,correct,Reviewed against reference facts and selected evidence.
+Q010,google,direct,correct,Reviewed against reference facts and selected evidence.
+Q010,groq,direct,correct,Reviewed against reference facts and selected evidence.
+Q011,google,direct,correct,Reviewed against reference facts and selected evidence.
+Q011,groq,direct,unavailable,Groq rate limit reached. Please retry shortly.
+Q012,google,direct,correct,Reviewed against reference facts and selected evidence.
+Q012,groq,direct,unavailable,Groq rate limit reached. Please retry shortly.
+Q013,google,direct,correct,Reviewed against reference facts and selected evidence.
+Q013,groq,direct,correct,Reviewed against reference facts and selected evidence.
+Q014,google,direct,unavailable,The generated answer did not contain valid source citations; please retry.
+Q014,groq,direct,unavailable,Groq rate limit reached. Please retry shortly.
+Q015,google,direct,correct,Reviewed against reference facts and selected evidence.
+Q015,groq,direct,unavailable,Groq rate limit reached. Please retry shortly.
+Q016,google,direct,correct,Reviewed against reference facts and selected evidence.
+Q016,groq,direct,correct,Reviewed against reference facts and selected evidence.
+Q017,google,direct,correct,Reviewed against reference facts and selected evidence.
+Q017,groq,direct,unavailable,Groq rate limit reached. Please retry shortly.
+Q018,google,direct,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q018,groq,direct,unavailable,Groq rate limit reached. Please retry shortly.
+Q019,google,direct,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q019,groq,direct,unavailable,Groq rate limit reached. Please retry shortly.
+Q020,google,direct,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q020,groq,direct,unavailable,Groq rate limit reached. Please retry shortly.
+Q021,google,paraphrase,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q021,groq,paraphrase,correct,Reviewed against reference facts and selected evidence.
+Q022,google,paraphrase,correct,Reviewed against reference facts and selected evidence.
+Q022,groq,paraphrase,unavailable,Groq rate limit reached. Please retry shortly.
+Q023,google,paraphrase,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q023,groq,paraphrase,unavailable,Groq rate limit reached. Please retry shortly.
+Q024,google,paraphrase,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q024,groq,paraphrase,unavailable,Groq rate limit reached. Please retry shortly.
+Q025,google,paraphrase,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q025,groq,paraphrase,unavailable,Groq rate limit reached. Please retry shortly.
+Q026,google,paraphrase,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q026,groq,paraphrase,correct,Reviewed against reference facts and selected evidence.
+Q027,google,paraphrase,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q027,groq,paraphrase,unavailable,Groq rate limit reached. Please retry shortly.
+Q028,google,paraphrase,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q028,groq,paraphrase,unavailable,Groq rate limit reached. Please retry shortly.
+Q029,google,paraphrase,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q029,groq,paraphrase,unavailable,Groq rate limit reached. Please retry shortly.
+Q030,google,paraphrase,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q030,groq,paraphrase,correct,Reviewed against reference facts and selected evidence.
+Q031,google,cross_section,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q031,groq,cross_section,unavailable,Groq rate limit reached. Please retry shortly.
+Q032,google,cross_section,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q032,groq,cross_section,unavailable,Groq rate limit reached. Please retry shortly.
+Q033,google,cross_section,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q033,groq,cross_section,unavailable,Groq rate limit reached. Please retry shortly.
+Q034,google,cross_section,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q034,groq,cross_section,correct,Reviewed against reference facts and selected evidence.
+Q035,google,cross_section,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q035,groq,cross_section,unavailable,Groq rate limit reached. Please retry shortly.
+Q036,google,cross_section,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q036,groq,cross_section,unavailable,Groq rate limit reached. Please retry shortly.
+Q037,google,cross_section,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q037,groq,cross_section,unavailable,Groq rate limit reached. Please retry shortly.
+Q038,google,cross_section,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q038,groq,cross_section,unavailable,Groq rate limit reached. Please retry shortly.
+Q039,google,cross_section,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q039,groq,cross_section,correct,Reviewed against reference facts and selected evidence.
+Q040,google,cross_section,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q040,groq,cross_section,unavailable,Groq rate limit reached. Please retry shortly.
+Q041,google,numeric,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q041,groq,numeric,unavailable,Groq rate limit reached. Please retry shortly.
+Q042,google,numeric,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q042,groq,numeric,unavailable,Groq rate limit reached. Please retry shortly.
+Q043,google,numeric,correct,Reviewed against reference facts and selected evidence.
+Q043,groq,numeric,unavailable,Groq rate limit reached. Please retry shortly.
+Q044,google,numeric,correct,Reviewed against reference facts and selected evidence.
+Q044,groq,numeric,correct,Reviewed against reference facts and selected evidence.
+Q045,google,numeric,correct,Reviewed against reference facts and selected evidence.
+Q045,groq,numeric,unavailable,Groq rate limit reached. Please retry shortly.
+Q046,google,version,correct,Reviewed against reference facts and selected evidence.
+Q046,groq,version,unavailable,Groq rate limit reached. Please retry shortly.
+Q047,google,version,correct,Reviewed against reference facts and selected evidence.
+Q047,groq,version,unavailable,Groq rate limit reached. Please retry shortly.
+Q048,google,version,correct,Reviewed against reference facts and selected evidence.
+Q048,groq,version,correct,Reviewed against reference facts and selected evidence.
+Q049,google,version,correct,Reviewed against reference facts and selected evidence.
+Q049,groq,version,unavailable,Groq rate limit reached. Please retry shortly.
+Q050,google,version,correct,Reviewed against reference facts and selected evidence.
+Q050,groq,version,unavailable,Groq rate limit reached. Please retry shortly.
+Q051,google,unanswerable,correct,Reviewed against reference facts and selected evidence.
+Q051,groq,unanswerable,unavailable,Groq rate limit reached. Please retry shortly.
+Q052,google,unanswerable,correct,Reviewed against reference facts and selected evidence.
+Q052,groq,unanswerable,unsupported_conclusion,Evidence says domestic caps do not apply internationally; it does not establish that no international cap exists.
+Q053,google,unanswerable,correct,Reviewed against reference facts and selected evidence.
+Q053,groq,unanswerable,unavailable,Groq rate limit reached. Please retry shortly.
+Q054,google,unanswerable,correct,Reviewed against reference facts and selected evidence.
+Q054,groq,unanswerable,unavailable,Groq rate limit reached. Please retry shortly.
+Q055,google,unanswerable,correct,Reviewed against reference facts and selected evidence.
+Q055,groq,unanswerable,unavailable,Groq rate limit reached. Please retry shortly.
+Q056,google,identifier,correct,Reviewed against reference facts and selected evidence.
+Q056,groq,identifier,correct,Reviewed against reference facts and selected evidence.
+Q057,google,identifier,correct,Reviewed against reference facts and selected evidence.
+Q057,groq,identifier,unavailable,Groq rate limit reached. Please retry shortly.
+Q058,google,identifier,correct,Reviewed against reference facts and selected evidence.
+Q058,groq,identifier,unavailable,Groq rate limit reached. Please retry shortly.
+Q059,google,identifier,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q059,groq,identifier,correct,Reviewed against reference facts and selected evidence.
+Q060,google,identifier,unavailable,Gemini generation failed. Check provider configuration and connectivity.
+Q060,groq,identifier,unavailable,Groq rate limit reached. Please retry shortly.

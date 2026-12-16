@@ -1,0 +1,11 @@
+﻿id,question,before_sections,after_sections,before_passages,after_passages,before_characters,after_characters,missing_required_facts
+Q001,How long are production database backups retained?,SEC-01 — Production backup recovery; SEC-03 — Access review evidence,SEC-01 — Production backup recovery,2,1,1713,850,
+Q033,Compare production backup retention with customer analytics export expiry.,DATA-01 — Analytics exports and deletion; SEC-01 — Production backup recovery,DATA-01 — Analytics exports and deletion; SEC-01 — Production backup recovery,2,2,1765,1765,
+Q035,What are the P1 acknowledgement target and emergency-access approval role?,OPS-01 — Incident response targets; SEC-02 — Emergency access approval,OPS-01 — Incident response targets; SEC-02 — Emergency access approval,2,2,1789,1789,
+Q032,Does completing only the contractor checklist meet the security activation policy? Explain the missing requirement.,HR-02 — Contractor security requirements; HR-01 — Contractor onboarding checklist; SEC-02 — Emergency access approval,HR-02 — Contractor security requirements; HR-01 — Contractor onboarding checklist,3,2,2761,1891,
+Boundary,Who approves a purchase of INR 100000 versus INR 100001?,FIN-02 — Purchase approval thresholds; FIN-02 — Purchase approval thresholds,FIN-02 — Purchase approval thresholds; FIN-02 — Purchase approval thresholds,2,2,837,837,
+Q050,A June 2026 trip is claimed in August 2026. Which domestic lodging cap applies?,FIN-01 — Travel allowance and effective dates,FIN-01 — Travel allowance and effective dates,1,1,898,898,
+Q057,Does PAY-0428 mean a settlement currency mismatch?,OPS-02 — Payment error catalogue,OPS-02 — Payment error catalogue,1,1,879,879,
+Q052,What is the international lodging reimbursement cap?,FIN-01 — Travel allowance and effective dates,FIN-01 — Travel allowance and effective dates,1,1,898,898,
+Q054,What was company revenue in 2025?,UNIT-045 — Sales Enablement: capacity planning,,1,0,903,0,
+Partial,"How long are production database backups retained, and what was company revenue in 2025?",SEC-01 — Production backup recovery; DATA-01 — Analytics exports and deletion; SEC-03 — Access review evidence,SEC-01 — Production backup recovery,3,1,2628,850,

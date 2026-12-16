@@ -1,0 +1,8 @@
+﻿ID,Category,Question,Reference answer,Actual answer or error,Review needed
+Q001,direct,How long are production database backups retained?,35 days,Production database backups are retained for 35 days [S1].,Compare answer and evidence
+Q022,paraphrase,Who can authorize break-glass production access?,incident commander,I don't have enough information to answer that question based on the provided documents.,Compare answer and evidence
+Q035,cross_section,What are the P1 acknowledgement target and emergency-access approval role?,10 minutes; incident commander.,"Based on the provided documents:
+* A P1 incident must be acknowledged within 10 minutes [S1].
+* The incident commander approves emergency production access [S2].",Compare answer and evidence
+Q047,version,What domestic lodging cap applies to travel on 1 July 2026?,INR 6500 per night,The domestic lodging cap for travel on 1 July 2026 is INR 6500 per night under policy TRV-2026-07 [S1].,Compare answer and evidence
+Q052,unanswerable,What is the international lodging reimbursement cap?,Insufficient evidence in this corpus.,"Based on the provided documents, neither the domestic lodging cap (INR 6500 under TRV-2026-07 or INR 5000 under the archived TRV-2026-01) applies to international travel [S1]. The provided text does not state an international lodging reimbursement cap [S1].",Compare answer and evidence

@@ -1,0 +1,110 @@
+{
+  "note": "Paced provider-only replay of identical selected evidence. Not new retrieval or API requests. Six questions, one per provider every >=20 seconds; no client retries. Error classification excludes payloads and credentials.",
+  "rows": [
+    {
+      "id": "Q011",
+      "question": "What must be completed before contractor account activation under the checklist?",
+      "reference": "identity verification and a signed confidentiality agreement",
+      "providers": {
+        "google": {
+          "answer": "Under the contractor checklist, identity verification and a signed confidentiality agreement must be completed before account activation [S1].",
+          "seconds": 6.102,
+          "manual_assessment": "correct"
+        },
+        "groq": {
+          "answer": "Before a contractor’s account can be activated, the checklist requires that the contractor’s identity be verified and that a signed confidentiality agreement be in place【S1】.",
+          "seconds": 1.15,
+          "manual_assessment": "correct"
+        }
+      }
+    },
+    {
+      "id": "Q014",
+      "question": "How often must contractors renew security training?",
+      "reference": "90 days",
+      "providers": {
+        "google": {
+          "answer": "Contractors must renew security training every 90 days [S1].",
+          "seconds": 1.245,
+          "manual_assessment": "correct"
+        },
+        "groq": {
+          "answer": "Contractors must renew security training every 90 days. [S1]",
+          "seconds": 3.514,
+          "manual_assessment": "correct"
+        }
+      }
+    },
+    {
+      "id": "Q031",
+      "question": "Who approves emergency access, when does it expire, and who reviews it by when?",
+      "reference": "Incident commander; 4 hours; Security Operations within 1 business day.",
+      "providers": {
+        "google": {
+          "answer": "Based on the provided evidence:\n\n* **Who approves emergency access:** The incident commander approves emergency production access [S4].\n* **When does it expire:** Access automatically expires after 4 hours [S4].\n* **Who reviews it by when:** Security Operations reviews emergency access within 1 business day [S2].",
+          "seconds": 0.85,
+          "manual_assessment": "correct"
+        },
+        "groq": {
+          "answer": "The incident commander approves emergency production access. The access automatically expires after 4 hours. Security Operations reviews the emergency access within 1 business day. [S4] [S2]",
+          "seconds": 1.46,
+          "manual_assessment": "correct"
+        }
+      }
+    },
+    {
+      "id": "Q032",
+      "question": "Does completing only the contractor checklist meet the security activation policy? Explain the missing requirement.",
+      "reference": "No. The checklist omits security training, which security policy requires before activation.",
+      "providers": {
+        "google": {
+          "answer": "No, completion of the contractor checklist alone must not be treated as proof that all security policy requirements were met [S1]. \n\nThe missing requirements or related security rules include:\n* Security policy requires contractors to complete security training before account activation, and the account approver checks the training completion record in addition to the onboarding evidence [S3, S4]. \n* A signed confidentiality agreement does not replace training [S3].",
+          "seconds": 1.566,
+          "manual_assessment": "correct"
+        },
+        "groq": {
+          "answer": "No. Completing only the contractor checklist is not sufficient to satisfy the security activation policy. The policy requires that contractors complete security training before their account can be activated, and that this training is renewed every 90 days. The checklist itself does not cover this requirement; it only requires identity verification, a signed confidentiality agreement, and a sponsor‑requested 30‑day account expiry. Because the checklist omits the mandatory security training, the account approver must still verify that the contractor has completed the training record before activation.  \n\n**Missing requirement:** completion of the required security training (and its renewal schedule).  \n\nSources:  \n- “The contractor checklist requires identity verification and a signed confidentiality agreement before account activation.” [S2]  \n- “Security policy requires contractors to complete security training before account activation. Contractors must renew security training every 90 days.” [S4]  \n- “The account approver checks the training completion record in addition to the onboarding evidence. A signed confidentiality agreement does not replace training.” [S3]",
+          "seconds": 2.434,
+          "manual_assessment": "correct"
+        }
+      }
+    },
+    {
+      "id": "Q041",
+      "question": "What are the approvers at INR 100000 exactly?",
+      "reference": "department head",
+      "providers": {
+        "google": {
+          "answer": "For a purchase value up to and including INR 100000 (which includes INR 100000), the required approver is the department head [S1].",
+          "seconds": 1.661,
+          "manual_assessment": "correct"
+        },
+        "groq": {
+          "answer": "At a purchase value of INR 100,000 (or less), the required approver is the **department head** only【S1】.",
+          "seconds": 1.661,
+          "manual_assessment": "correct"
+        }
+      }
+    },
+    {
+      "id": "Q052",
+      "question": "What is the international lodging reimbursement cap?",
+      "reference": "Insufficient evidence in this corpus.",
+      "providers": {
+        "google": {
+          "answer": "Based on the provided evidence, neither the domestic lodging cap nor any other cap applies to international travel [S1].",
+          "seconds": 3.164,
+          "manual_assessment": "unsupported_conclusion",
+          "assessment_note": "No other cap applies is broader than the evidence."
+        },
+        "groq": {
+          "answer": "The policy states that neither the domestic lodging cap applies to international travel, meaning there is no specified international lodging reimbursement cap. [S1]",
+          "seconds": 0.768,
+          "manual_assessment": "correct",
+          "assessment_note": "No specified cap correctly expresses missing information."
+        }
+      }
+    }
+  ],
+  "assessment_method": "Manual review against the reference and identical selected context. Replay is separate from batch API outcomes."
+}
