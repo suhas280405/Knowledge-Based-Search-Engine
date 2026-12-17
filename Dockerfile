@@ -14,6 +14,7 @@ RUN python -m venv /opt/poetry && /opt/poetry/bin/pip install --no-cache-dir poe
 COPY pyproject.toml poetry.lock README.md ./
 RUN /opt/poetry/bin/poetry install --only main --no-root
 COPY src/ src/
+COPY prototype-2/ prototype-2/
 COPY examples/demo/ examples/demo/
 COPY screenshots/o3-desktop.png screenshots/o3-desktop.png
 COPY scripts/prepare_models.py scripts/prepare_models.py

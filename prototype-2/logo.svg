@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 145">
+  <title>Knowledge Search mark</title>
+  <g fill="#111111">
+    <path d="M70 45C83 38 91 35 100 26L108 36C96 43 90 51 85 60Z"/>
+    <path d="M70 70C82 73 91 77 101 87L95 101C86 88 78 85 66 84Z"/>
+    <path d="M98 98C94 109 89 112 82 115L88 126C98 119 106 115 113 108Z"/>
+    <circle cx="60" cy="58" r="32"/>
+    <circle cx="110" cy="25" r="17"/>
+    <circle cx="113" cy="94" r="22"/>
+    <circle cx="82" cy="116" r="12"/>
+  </g>
+</svg>

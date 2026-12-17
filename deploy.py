@@ -1,4 +1,4 @@
-"""Single-process deployment: API routes first, maintained Gradio UI at /."""
+"""Single-process deployment of the application and its API."""
 import os
 import sys
 import logging
@@ -20,22 +20,13 @@ usage_logger.propagate = False
 port = int(os.environ.get('PORT', '7860'))
 settings.api_base_url = f'http://127.0.0.1:{port}'
 
-import gradio as gr
 from ragchallenge.api.api import app as api
-from ragchallenge.gui.enhanced_main import create_interface
-from ragchallenge.gui.cache_cleanup import cache_lifespan
 
 # Seed the synthetic shared collection before accepting requests. Other API/local
 # launchers keep their existing storage behavior; they can use the preparation CLI.
 api.state.prepare_demo_samples = True
 
-app = gr.mount_gradio_app(
-    api, create_interface(), path='/', show_error=False,
-    max_file_size=settings.max_upload_bytes,
-    blocked_paths=[str(settings.storage_root), str(Path(__file__).parent / '.env')],
-    enable_monitoring=False,
-    app_kwargs={'lifespan': cache_lifespan},
-)
+app = api
 
 if __name__ == '__main__':
     import uvicorn

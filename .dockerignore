@@ -4,6 +4,8 @@
 !poetry.lock
 !README.md
 !deploy.py
+!prototype-2/
+!prototype-2/**
 !src/
 !src/**
 !scripts/

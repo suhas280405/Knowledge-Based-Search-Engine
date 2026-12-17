@@ -27,12 +27,19 @@ def samples_ready(config=settings):
 
 
 async def prepare_demo_samples(config=settings):
+    from .document_catalog import DocumentCatalog
     processor = DocumentProcessor(config)
     results = []
     for name in SAMPLE_NAMES:
         path = PROJECT_ROOT / 'examples' / 'demo' / name
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        records = DocumentCatalog(config.data_dir, config.vector_collection).all('__default__')
+        stale = next((r for r in records if r['content_hash'] == digest
+                      and r['file_type'] == path.suffix.lower() and r['status'] == 'ready'
+                      and r['pipeline_hash'] != processor.pipeline_hash), None)
         # The normal processor closes UploadFile and removes its own staging copy.
         with path.open('rb') as handle:
             results.append(await processor.process_and_store_document(
-                UploadFile(filename=name, file=handle)))
+                UploadFile(filename=name, file=handle),
+                replace_id=stale['document_id'] if stale else None))
     return results

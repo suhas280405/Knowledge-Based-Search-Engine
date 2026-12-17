@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171622">
+<title>Documents — Knowledge Search</title><link rel="stylesheet" href="workspace-tokens.css"><link rel="stylesheet" href="workspace.css"><script type="module" src="session-ui.js"></script><script type="module" src="workspace.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="sidebar" aria-label="Workspace navigation">
+  <a class="brand" href="index.html"><img src="logo.svg" width="34" height="31" alt=""><span>knowledge<strong>search</strong><small>YOUR KNOWLEDGE WORKSPACE</small></span></a>
+  <div class="workspace-label">Workspace <span>01</span></div>
+  <nav class="side-nav" aria-label="Pages"><a class="current" href="documents.html" aria-current="page"><span aria-hidden="true">▤</span> Documents</a><a href="explore.html"><span aria-hidden="true"><img class="inline-logo" src="logo.svg" alt="" width="22" height="20"></span> Ask &amp; explore</a></nav>
+  <div class="side-bottom"><div class="sample-mark"><img class="inline-logo" src="logo.svg" alt="" width="22" height="20"></div><p><strong>A space for your ideas.</strong><br>Keep the knowledge you need, close at hand.</p><a href="index.html">← Back to home</a></div>
+</aside>
+<div class="main-area"><header class="topbar"><a href="index.html" class="mobile-brand"><img src="logo.svg" width="29" height="27" alt=""> knowledge<strong>search</strong></a><div class="crumb">Workspace <span>/</span> <strong>Documents</strong></div><div class="preview-badge"><span></span> Sample workspace</div></header>
+<div id="session-notice" class="session-notice" role="status" hidden><p></p><button type="button">Try again</button></div>
+<main id="main" class="content">
+  <div class="intro"><div><div class="eyebrow"><span></span> YOUR KNOWLEDGE, ALL TOGETHER</div><h1>Make room for<br><em>good questions.</em></h1><p>Bring your documents together so the answers are always within reach.</p></div><div class="intro-art" aria-hidden="true"><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div><div class="art-paper paper-back"><span></span><span></span></div><div class="art-paper paper-front"><b><img class="inline-logo" src="logo.svg" alt="" width="22" height="20"></b><span></span><span></span><span></span></div><i>✦</i></div></div>
+  <section class="library" aria-labelledby="library-title"><div class="section-head"><div><div class="section-kicker">YOUR LIBRARY</div><h2 id="library-title">Documents</h2><p>Upload PDF, DOCX, text or Markdown files to this temporary workspace.</p></div><label class="upload-button" for="file-input"><span aria-hidden="true">＋</span> Add documents</label><input id="file-input" type="file" accept=".pdf,.docx,.txt,.md" multiple class="file-input" disabled></div>
+    <div class="notice"><span class="notice-icon" aria-hidden="true"><img class="inline-logo" src="logo.svg" alt="" width="22" height="20"></span><div><strong>Sample documents</strong><p id="sample-status">Checking sample availability…</p></div></div>
+    <div class="toolbar"><div class="tabs" aria-label="Document filter"><button class="tab active" type="button" data-filter="all" aria-pressed="true">All documents <span id="count">0</span></button><button class="tab" type="button" data-filter="ready" aria-pressed="false">Ready to search</button><button class="tab" type="button" data-filter="attention" aria-pressed="false">Needs attention</button></div><label class="search"><span aria-hidden="true">⌕</span><span class="sr-only">Search documents</span><input id="search" type="search" placeholder="Find a document…" autocomplete="off"></label></div>
+    <div class="list-head" aria-hidden="true"><span>NAME</span><span>TYPE</span><span>STATUS</span></div><div id="document-list" class="document-list" aria-busy="true"></div><p id="empty" class="empty" hidden></p><p id="feedback" class="feedback" role="status" aria-live="polite">Loading your documents…</p><button id="retry-documents" class="retry-documents" type="button" hidden>Refresh documents</button>
+  </section>
+  <section class="next"><div><span class="next-icon" aria-hidden="true"><img class="inline-logo" src="logo.svg" alt="" width="22" height="20"></span><div><h2>Ready to find something?</h2><p>Ask questions about your ready documents and explore the passages behind each answer.</p></div></div><a class="next-status" href="explore.html">Ask &amp; explore <span aria-hidden="true">↗</span></a></section>
+  <footer><span>KNOWLEDGE SEARCH</span><span>A little more clarity, on demand.</span><span>TEMPORARY WORKSPACE</span></footer>
+</main></div></div>
+</body></html>

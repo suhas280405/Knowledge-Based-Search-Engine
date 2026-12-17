@@ -1,0 +1,20 @@
+/* Workspace palette. Landing page colors live in style.css. */
+:root {
+  color-scheme: dark;
+  --ws-bg: #191a1c;
+  --ws-sidebar: #202123;
+  --ws-surface: #252628;
+  --ws-raised: #2d2e31;
+  --ws-hover: #353639;
+  --ws-border: #3b3c40;
+  --ws-border-strong: #505156;
+  --ws-text: #efeff1;
+  --ws-muted: #b7b8be;
+  --ws-subtle: #999ba3;
+  --ws-accent: #cbb5f5;
+  --ws-accent-hover: #dfd0ff;
+  --ws-on-accent: #262030;
+  --ws-selected: #303035;
+  --ws-focus: #cbb5f5;
+  --ws-shadow: #101113;
+}

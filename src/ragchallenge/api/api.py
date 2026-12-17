@@ -7,8 +7,9 @@ import tempfile
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
-from .config import settings
+from .config import PROJECT_ROOT, settings
 from .llm import get_llm, ModelUnavailableError
 from .storage import get_embeddings, open_vectorstore
 from .routers import qa_service, query_service, question_service, document_router
@@ -107,6 +108,10 @@ def create_app(config=settings):
     app.include_router(query_service.router, tags=['Query Expansion'])
     app.include_router(question_service.router, tags=['Hypothetical Question Generation'])
     app.include_router(document_router.router, tags=['Document Management'])
+    # Mount the frontend last so API routes take precedence on the same origin.
+    prototype = PROJECT_ROOT / 'prototype-2'
+    if prototype.is_dir():
+        app.mount('/', StaticFiles(directory=prototype, html=True), name='frontend')
     return app
 
 

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171622">
+<title>Ask &amp; explore — Knowledge Search</title>
+<link rel="stylesheet" href="workspace-tokens.css"><link rel="stylesheet" href="workspace.css"><link rel="stylesheet" href="explore.css"><script type="module" src="session-ui.js"></script><script type="module" src="explore.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="sidebar" aria-label="Workspace navigation">
+<a class="brand" href="index.html"><img src="logo.svg" width="34" height="31" alt=""><span>knowledge<strong>search</strong><small>YOUR KNOWLEDGE WORKSPACE</small></span></a>
+<div class="workspace-label">Workspace <span>01</span></div>
+<nav class="side-nav" aria-label="Pages"><a href="documents.html"><span aria-hidden="true">▤</span> Documents</a><a class="current" href="explore.html" aria-current="page"><span><img class="inline-logo" src="logo.svg" width="22" height="20" alt=""></span> Ask &amp; explore</a></nav>
+<div class="history"><span>This conversation</span><div id="history-list"><p>Your question appears here.</p></div></div><div class="side-bottom"><div class="sample-mark"><img class="inline-logo" src="logo.svg" width="22" height="20" alt=""></div><p><strong>A space for your ideas.</strong><br>Keep the knowledge you need, close at hand.</p><a href="index.html">← Back to home</a></div>
+</aside>
+<div class="main-area"><header class="topbar"><a href="index.html" class="mobile-brand"><img src="logo.svg" width="29" height="27" alt=""> knowledge<strong>search</strong></a><div class="crumb">Workspace <span>/</span> <strong>Ask &amp; explore</strong></div><div class="preview-badge"><span></span> Sample workspace</div></header>
+<div id="session-notice" class="session-notice" role="status" hidden><p></p><button type="button">Try again</button></div>
+<main id="main" class="explore-main">
+<div class="mobile-links"><a href="documents.html">← Documents</a><span>Ask &amp; explore</span></div>
+<div class="conversation-scroll" id="conversation-scroll"><div class="explore-inner">
+
+<div class="thread-toolbar"><span class="explore-kicker"><span></span> ASK &amp; EXPLORE</span><button type="button" id="new-question" class="new-question" hidden>New thread <span aria-hidden="true">＋</span></button></div>
+<div id="welcome" class="welcome"><img src="logo.svg" width="46" height="42" alt=""><h1>Find the thread.</h1><p>Ask a question, then follow the answer back to its source.</p></div>
+
+<div id="thread" class="thread" aria-label="Conversation"></div>
+
+<div id="suggestions" class="suggestions" hidden><span>Try a sample</span><button type="button" data-question="Who manages Cedar and when does it launch?">Who manages Cedar and when does it launch? <span aria-hidden="true">↗</span></button></div>
+<p id="thread-status" class="sr-only" role="status" aria-live="polite"></p>
+<template id="turn-template">
+<article class="turn">
+<h2 class="turn-question"></h2>
+<details class="retrieval" open><summary><img src="logo.svg" width="18" height="17" alt=""><span>Searching and preparing an answer…</span></summary><div class="thinking">
+  <div class="thinking-heading"><span>Waiting for a response</span><button type="button" class="cancel-loading">Stop waiting</button></div>
+  <div class="loading-track" aria-hidden="true"><span></span></div>
+  <p class="waiting-note">This can take a little while.</p>
+</div><p class="retrieval-info" hidden></p></details>
+<div class="turn-result" hidden>
+<div class="answer-copy"></div><p class="result-note" hidden></p>
+<div class="response-actions"><button type="button" class="view-sources" aria-expanded="false" aria-controls="sources-panel">Sources</button><button type="button" class="copy-answer">Copy answer</button><button type="button" class="retry-answer" hidden>Try again</button></div>
+</div>
+</article>
+</template>
+
+</div></div><div class="composer-dock"><form id="ask-form" class="composer"><label for="question" class="sr-only">Your question</label><div class="input-row"><input id="question" name="question" type="text" maxlength="10000" placeholder="Ask anything about your documents…" autocomplete="off" required><button type="submit" id="submit-question" aria-label="Ask question" disabled><span aria-hidden="true">↑</span></button></div><div class="composer-bottom"><label for="search-scope">Search <select id="search-scope"><option value="personal">Your documents</option><option value="sample" disabled>Sample documents unavailable</option></select></label><span>Press Enter to ask</span></div></form><p id="history-notice" class="dock-note" role="status" hidden></p><p class="dock-note">Each question is searched independently. Responses may take time.</p></div><aside id="sources-panel" class="sources-panel" hidden aria-label="Source passages"><div class="panel-head"><h2>Sources <span id="sources-count"></span></h2><button type="button" id="close-sources" aria-label="Close sources">×</button></div><p class="panel-context">Evidence for this response</p><div id="source-list"></div></aside></main></div></div>
+</body></html>

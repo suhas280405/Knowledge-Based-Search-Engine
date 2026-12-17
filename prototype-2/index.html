@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141525">
+  <meta name="description" content="A design exploration for Knowledge Search, a document question-answering workspace.">
+  <title>Knowledge Search — Find what matters</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<div class="loading-screen" aria-hidden="true"><div class="loading-logo"><svg class="loading-logo-base" viewBox="0 0 160 145" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M70 45C83 38 91 35 100 26L108 36C96 43 90 51 85 60Z"/><path d="M70 70C82 73 91 77 101 87L95 101C86 88 78 85 66 84Z"/><path d="M98 98C94 109 89 112 82 115L88 126C98 119 106 115 113 108Z"/><circle cx="60" cy="58" r="32"/><circle cx="110" cy="25" r="17"/><circle cx="113" cy="94" r="22"/><circle cx="82" cy="116" r="12"/></g></svg><svg class="loading-logo-fill" viewBox="0 0 160 145" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M70 45C83 38 91 35 100 26L108 36C96 43 90 51 85 60Z"/><path d="M70 70C82 73 91 77 101 87L95 101C86 88 78 85 66 84Z"/><path d="M98 98C94 109 89 112 82 115L88 126C98 119 106 115 113 108Z"/><circle cx="60" cy="58" r="32"/><circle cx="110" cy="25" r="17"/><circle cx="113" cy="94" r="22"/><circle cx="82" cy="116" r="12"/></g></svg></div></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="page-glow" aria-hidden="true"></div>
+<header class="header wrap">
+  <a class="wordmark" href="#top" aria-label="Knowledge Search home"><svg class="brand-logo" viewBox="0 0 160 145" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M70 45C83 38 91 35 100 26L108 36C96 43 90 51 85 60Z"/><path d="M70 70C82 73 91 77 101 87L95 101C86 88 78 85 66 84Z"/><path d="M98 98C94 109 89 112 82 115L88 126C98 119 106 115 113 108Z"/><circle cx="60" cy="58" r="32"/><circle cx="110" cy="25" r="17"/><circle cx="113" cy="94" r="22"/><circle cx="82" cy="116" r="12"/></g></svg><span>knowledge<span>search</span><small>DOCUMENT INTELLIGENCE</small></span></a>
+  <nav class="nav" aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="#sample">Explore an example</a></nav>
+  <a class="nav-cta" href="documents.html">Open workspace <span aria-hidden="true">↗</span></a>
+</header>
+<main id="main">
+<section class="hero wrap" id="top">
+  <div class="hero-copy">
+    <div class="availability"><span class="status-dot"></span>A little more clarity, on demand</div>
+    <h1>Your documents<br>have <span>more to say.</span></h1>
+    <p>Find the answers hiding in your documents. Ask a question, follow the evidence, and get to the good part faster.</p>
+    <div class="hero-actions"><a class="primary-btn" href="documents.html"><span>Enter your workspace</span><span class="button-arrow" aria-hidden="true">↗</span></a><a class="text-link" href="#sample"><span class="play-icon" aria-hidden="true">▶</span> See it in action</a></div>
+    <div class="hero-foot"><div class="mini-stack" aria-hidden="true"><span>PDF</span><span>DOC</span><span>TXT</span></div><span>Made for the documents<br>you already have.</span></div>
+  </div>
+  <div class="hero-visual" id="visual" aria-hidden="true">
+    <div class="visual-halo"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+    <div class="visual-scene" id="scene">
+      <div class="orb"><div class="orb-inner"></div><div class="orb-line line-one"></div><div class="orb-line line-two"></div><div class="orb-glint"></div><div class="orb-center"><span class="center-mark"><img class="inline-logo" src="logo.svg" alt="" width="22" height="20"></span><span>knowledge<br>in motion</span></div></div>
+      <div class="float-card card-question"><span class="card-icon"><img class="inline-logo" src="logo.svg" alt="" width="22" height="20"></span><div><small>YOUR QUESTION</small><strong>Who manages Cedar?</strong></div><span class="card-dots">···</span></div>
+      <div class="float-card card-source"><span class="file-icon">≡</span><div><small>FOUND IN YOUR SOURCES</small><strong>Cedar project brief</strong><span class="source-line"><i></i><i></i><i></i></span></div><span class="source-index">01</span></div>
+      <div class="orbit-dot dot-one"></div><div class="orbit-dot dot-two"></div><div class="spark spark-one"><img class="inline-logo" src="logo.svg" alt="" width="22" height="20"></div><div class="spark spark-two">✦</div>
+    </div>
+    <div class="visual-caption"><span>01 / 03</span><span>FROM QUESTION TO CLARITY</span></div>
+  </div>
+  <div class="hero-bottom"><span>BUILT FOR CURIOUS MINDS</span><a href="#how-it-works">Scroll to explore <span>↓</span></a></div>
+</section>
+<section class="story" id="how-it-works"><div class="wrap story-grid"><div class="story-intro"><span class="section-kicker"><span></span> A more thoughtful way to search</span><h2>From a pile of pages<br>to a clear answer.</h2><p>Your knowledge is already there. This is a little space to bring it together, ask better questions, and see where the answers came from.</p></div><div class="steps"><article><span class="step-num">01</span><div><h3>Bring your documents</h3><p>Add PDFs, Word files, text, or Markdown to your workspace.</p></div><span class="step-symbol">↗</span></article><article><span class="step-num">02</span><div><h3>Ask what’s on your mind</h3><p>Search your documents with a question in your own words.</p></div><span class="step-symbol"><img class="inline-logo" src="logo.svg" alt="" width="22" height="20"></span></article><article><span class="step-num">03</span><div><h3>Follow the evidence</h3><p>Open the passages behind an answer and see the context for yourself.</p></div><span class="step-symbol">↗</span></article></div></div></section>
+<section class="demo-section wrap" id="sample"><div class="demo-heading"><div><span class="section-kicker dark"><span></span> A small glimpse</span><h2>Go ahead, ask something.</h2><p>Explore an illustrative answer from our fictional sample documents.</p></div><span class="demo-tag">INTERACTIVE PREVIEW <span><img class="inline-logo" src="logo.svg" alt="" width="22" height="20"></span></span></div>
+  <div class="demo-shell"><div class="demo-side"><div class="demo-side-title"><span class="tiny-mark"><img class="inline-logo" src="logo.svg" alt="" width="22" height="20"></span> Sample workspace</div><div class="demo-side-label">BUILT-IN DOCUMENTS</div><div class="demo-file"><span>≡</span><div>Cedar project brief<small>Markdown document</small></div></div><div class="demo-file"><span>≡</span><div>Atlas support handbook<small>Markdown document</small></div></div><div class="demo-side-note">Fictional documents, real curiosity.</div></div><div class="demo-content"><div class="demo-top"><span>Explore the sample</span><span class="demo-live"><i></i> PREPARED EXAMPLE</span></div><h3>What would you like to know?</h3><div class="question-options" role="group" aria-label="Sample questions"><button class="question-chip is-active" type="button" data-example="owner" aria-pressed="true">Who manages Cedar?</button><button class="question-chip" type="button" data-example="launch" aria-pressed="false">When does Cedar launch?</button><button class="question-chip" type="button" data-example="hours" aria-pressed="false">When does Atlas close?</button></div><div class="demo-answer" aria-live="polite"><div class="answer-label"><span><img class="inline-logo" src="logo.svg" alt="" width="22" height="20"></span> Answer <small>Illustrative, not live AI</small></div><p id="answer-text">Maya Rao manages the Cedar project.<button class="citation" type="button" id="citation" aria-label="Show source passage">1</button></p><div class="passage" id="passage"><span class="passage-icon">≡</span><div><strong id="source-title">Cedar project brief</strong><small id="source-detail">Project ownership and launch</small><p id="source-text">“Maya Rao manages the Cedar project. Cedar launches on 14 March 2027.”</p></div><span class="passage-number">01</span></div></div><p class="demo-hint">Select a question, then select the citation to highlight its source.</p></div></div>
+</section>
+<section class="closing"><div class="wrap closing-inner"><div><span class="section-kicker"><span></span> Ready when you are</span><h2>There’s more to discover<br>in what you already know.</h2></div><a class="primary-btn" href="documents.html"><span>Enter your workspace</span><span class="button-arrow" aria-hidden="true">↗</span></a></div></section>
+</main>
+<footer class="footer wrap"><a class="footer-brand" href="#top"><svg class="brand-logo footer-logo" viewBox="0 0 160 145" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M70 45C83 38 91 35 100 26L108 36C96 43 90 51 85 60Z"/><path d="M70 70C82 73 91 77 101 87L95 101C86 88 78 85 66 84Z"/><path d="M98 98C94 109 89 112 82 115L88 126C98 119 106 115 113 108Z"/><circle cx="60" cy="58" r="32"/><circle cx="110" cy="25" r="17"/><circle cx="113" cy="94" r="22"/><circle cx="82" cy="116" r="12"/></g></svg> knowledge<span>search</span></a><span>A concept for thoughtful discovery.</span><span>Landing page prototype · 2026</span></footer>
+
+</body></html>

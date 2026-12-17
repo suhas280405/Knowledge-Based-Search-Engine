@@ -66,6 +66,23 @@ class SampleTests(unittest.TestCase):
             app.state.demo.cleanup()
             self.assertTrue(samples_ready(self.config))
 
+    def test_startup_reindexes_samples_after_pipeline_change(self):
+        from fastapi import UploadFile
+        from io import BytesIO
+        processor = api.DocumentProcessor(self.config)
+        existing = asyncio.run(processor.process_and_store_document(
+            UploadFile(filename='existing.txt', file=BytesIO(b'Existing operator document.'))))
+        original = asyncio.run(prepare_demo_samples(self.config))
+        changed = self.config.model_copy(update={'document_chunk_size': 800})
+        app = api.create_app(changed)
+        app.state.prepare_demo_samples = True
+        with TestClient(app) as client:
+            self.assertTrue(client.get('/demo-samples').json()['available'])
+            records = app.state.document_processor._store(changed.data_dir).catalog.all('__default__')
+            self.assertEqual({r['document_id'] for r in records},
+                             {existing['document_id'], *(r['document_id'] for r in original)})
+            self.assertEqual(next(r for r in records if r['document_id'] == existing['document_id'])['filename'], 'existing.txt')
+
     def test_unseeded_status_and_failed_seed_do_not_claim_availability(self):
         app = api.create_app(self.config)
         with TestClient(app) as client:
