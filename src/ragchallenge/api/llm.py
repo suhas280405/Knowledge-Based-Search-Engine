@@ -101,7 +101,11 @@ def reliable_answer(provider, value):
             answer = str(raw_answer(provider, value).text).strip()
         answer = re.sub(r'【S(\d+)】|［S(\d+)］', lambda m:f'[S{m.group(1) or m.group(2)}]', answer)
         answer = re.sub(r'\[\s*(S\d+(?:\s*,\s*S\d+)*)\s*\]',lambda m:' '.join('['+x.strip()+']' for x in m[1].split(',')),answer)
-        if answer == refusal:
+        # Some providers return this complete abstention with an unnecessary
+        # citation despite the prompt requesting the exact refusal. Do not apply
+        # this to partial answers, which may contain useful supported facts.
+        abstention = re.fullmatch(r'(?i)unspecified in the (?:supplied|provided) evidence\s*(?:\[S\d+\]\s*)*[.!]?', answer)
+        if answer == refusal or abstention:
             return AIMessage(content=refusal)
         cited = {'S'+n for n in re.findall(r'\[S(\d+)\]',answer)}
         if cited and cited <= valid and not uncited_paragraph(answer):

@@ -6,6 +6,12 @@ from ragchallenge.api import rag, llm
 
 
 class ReliabilityTests(unittest.TestCase):
+    def test_complete_unspecified_response_is_normalized_without_changing_partial_answers(self):
+        with patch.object(llm, 'raw_answer', return_value=AIMessage(content='Unspecified in the supplied evidence [S1].')) as raw:
+            result = llm.reliable_answer('google', self.prompt())
+        self.assertEqual(result.content, "I don't have enough information to answer that question based on the provided documents.")
+        self.assertEqual(raw.call_count, 1)
+
     def test_partial_answer_keeps_supported_fact_and_identifies_missing_part(self):
         context = json.dumps([{'citation_id': 'S1', 'passage': 'Production backups are retained for 35 days.'}])
         prompt = rag.prompt_template.invoke({'context': context, 'question': 'Backup retention and company revenue?'})

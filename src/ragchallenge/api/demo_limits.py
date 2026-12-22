@@ -110,6 +110,18 @@ class DemoPolicy:
             raise HTTPException(413, 'Demo storage is full; delete documents or retry after cleanup')
         if directory and disk_bytes(directory) + reserve > config.max_workspace_disk_bytes:
             raise HTTPException(413, 'Workspace storage allowance reached; delete documents first')
+        if config.storage_provider == 'supabase':
+            from .supabase_storage import connect, namespace_for
+            with connect(config) as db:
+                size = db.execute('SELECT pg_database_size(current_database())').fetchone()[0]
+                if size + reserve > config.supabase_max_database_bytes:
+                    raise HTTPException(413, 'Demo database storage allowance reached; retry after cleanup')
+                if directory:
+                    namespace = namespace_for(directory, config)
+                    used = db.execute('SELECT COALESCE(SUM(pg_column_size(c)), 0) FROM chunks c WHERE namespace=%s',
+                                      (namespace,)).fetchone()[0]
+                    if used + reserve > config.max_workspace_disk_bytes:
+                        raise HTTPException(413, 'Workspace storage allowance reached; delete documents first')
 
     def _targets(self, owner):
         if not re.fullmatch('[a-f0-9]{32}', owner):
@@ -143,16 +155,20 @@ class DemoPolicy:
                 try:
                     targets = self._targets(owner)
                     # Chroma retains process-global clients/Windows file handles.
-                    from chromadb.api.shared_system_client import SharedSystemClient
-                    for identifier, system in list(SharedSystemClient._identifier_to_system.items()):
-                        if Path(str(identifier)).resolve() == targets[0].resolve():
-                            system.stop()
-                            del SharedSystemClient._identifier_to_system[identifier]
+                    if self.config.storage_provider == 'local':
+                        from chromadb.api.shared_system_client import SharedSystemClient
+                        for identifier, system in list(SharedSystemClient._identifier_to_system.items()):
+                            if Path(str(identifier)).resolve() == targets[0].resolve():
+                                system.stop()
+                                del SharedSystemClient._identifier_to_system[identifier]
                     gc.collect()
                     for target in targets:
                         if target.exists():
                             shutil.rmtree(target)
                     with self.sessions.connect() as db:
+                        if self.config.storage_provider == 'supabase':
+                            for table in ('chunks', 'attempts', 'documents'):
+                                db.execute(f'DELETE FROM {table} WHERE namespace=?', (owner,))
                         db.execute('DELETE FROM sessions WHERE owner=?', (owner,))
                         db.execute('DELETE FROM workspaces WHERE owner=?', (owner,))
                     result['deleted'] += 1

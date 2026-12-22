@@ -18,6 +18,11 @@ class SessionStore:
 
     @contextmanager
     def connect(self):
+        if self.config.storage_provider == 'supabase':
+            from .supabase_storage import connect
+            with connect(self.config) as connection:
+                yield PostgresSessionConnection(connection)
+            return
         self.config.storage_root.mkdir(parents=True, exist_ok=True)
         db = sqlite3.connect(self.config.storage_root / 'sessions.sqlite3')
         db.execute('CREATE TABLE IF NOT EXISTS sessions (digest TEXT PRIMARY KEY, owner TEXT, expires REAL)')
@@ -71,6 +76,18 @@ class SessionStore:
             start, count = self.limits.get(key, (now, 0))
             self.limits[key] = (start, count + 1)
             return count < limit
+
+
+class PostgresSessionConnection:
+    """Adapt the small session/quota SQL surface to Postgres transactions."""
+    def __init__(self, connection):
+        self.connection = connection
+
+    def execute(self, statement, parameters=()):
+        if statement == 'BEGIN IMMEDIATE':
+            # Serialize quota and session creation across transactions.
+            return self.connection.execute("SELECT pg_advisory_xact_lock(hashtextextended('knowledge-demo-quota',0))")
+        return self.connection.execute(statement.replace('?', '%s'), parameters)
 
 
 router = APIRouter()

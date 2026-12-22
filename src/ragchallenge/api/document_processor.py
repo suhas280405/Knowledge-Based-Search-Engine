@@ -7,11 +7,11 @@ import re
 import sqlite3
 import uuid
 import zipfile
+from functools import cached_property
 
 import aiofiles
 from fastapi import HTTPException, UploadFile
 from langchain_core.documents import Document as Chunk
-from langchain_text_splitters import RecursiveCharacterTextSplitter
 from starlette.concurrency import run_in_threadpool
 
 from .config import Settings
@@ -32,13 +32,22 @@ class DocumentProcessor:
         self.config = config
         config.create_directories()
         self.upload_dir = config.upload_dir
-        self.text_splitter = RecursiveCharacterTextSplitter(
-            chunk_size=config.document_chunk_size, chunk_overlap=config.document_chunk_overlap,
-            separators=['\n\n', '\n', ' ', ''])
         self.embeddings = None
         pipeline = (config.embedding_model, config.embedding_normalize,
                     config.document_chunk_size, config.document_chunk_overlap, 'extraction-v3-docx-tables')
+        if config.embedding_provider == 'cloudflare':
+            pipeline += ('cloudflare', '@cf/baai/bge-small-en-v1.5', 'mean')
         self.pipeline_hash = hashlib.sha256(json.dumps(pipeline).encode()).hexdigest()
+
+    @cached_property
+    def text_splitter(self):
+        # Importing langchain's splitter package also loads optional ML libraries.
+        # Keep that cost out of API import and metadata-only operations.
+        from langchain_text_splitters import RecursiveCharacterTextSplitter
+        return RecursiveCharacterTextSplitter(
+            chunk_size=self.config.document_chunk_size,
+            chunk_overlap=self.config.document_chunk_overlap,
+            separators=['\n\n', '\n', ' ', ''])
 
     def get_embeddings(self):
         if self.embeddings is None:
@@ -383,7 +392,7 @@ class DocumentProcessor:
 
     def list_user_documents(self, user_id):
         owner, directory = self._scope(user_id)
-        if not directory.exists():
+        if self.config.storage_provider == 'local' and not directory.exists():
             return []
         try:
             store = self._store(directory)
@@ -403,7 +412,7 @@ class DocumentProcessor:
 
     def delete_user_document(self, user_id, document_id):
         owner, directory = self._scope(user_id)
-        if not directory.exists():
+        if self.config.storage_provider == 'local' and not directory.exists():
             raise HTTPException(404, 'Document not found')
         try:
             store = self._store(directory)
@@ -423,7 +432,7 @@ class DocumentProcessor:
 
     def clear_user_documents(self, user_id):
         owner, directory = self._scope(user_id)
-        if not directory.exists():
+        if self.config.storage_provider == 'local' and not directory.exists():
             return dict(status='success', deleted_documents=0, message='Knowledge base is empty')
         try:
             store = self._store(directory)

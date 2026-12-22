@@ -1,5 +1,15 @@
 # Knowledge Search — static prototype
 
+The static pages can also be deployed on Vercel using `prototype-2` as the
+project root and no build command. `vercel.json` forwards the workspace API
+paths to the Render service, preserving same-origin browser requests. The
+backend must be healthy before workspace functions can work. API credentials
+belong on the backend, never in the static frontend or Vercel configuration.
+Proxy upload sizes, long requests, session isolation, and rate limiting must be
+tested on the actual deployment before sharing it. The backend's session
+creation limit uses the immediate client's IP, which may group visitors behind
+the proxy; do not trust forwarded addresses without a verified proxy policy.
+
 From the repository root on Windows, run `. .\scripts\Activate-Project.ps1` and then `python -B deploy.py`. Open `http://127.0.0.1:7860/` (or the port set by `PORT`). The interface and API share the same origin. Select **Enter your workspace** to open the Documents page. The landing page sample questions and citations are illustrative.
 
 The Documents page lists files indexed in the current temporary workspace. Add PDF, DOCX, TXT or Markdown files, search and filter the library, and delete individual files after confirmation. Upload and indexing happen on the backend, and workspace expiry is controlled by the server. Sample documents, when available, belong to a separate shared collection.

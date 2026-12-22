@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "rewrites": [
+    {"source": "/sessions", "destination": "https://knowledge-search-demo.onrender.com/sessions"},
+    {"source": "/sessions/:path*", "destination": "https://knowledge-search-demo.onrender.com/sessions/:path*"},
+    {"source": "/documents/:path*", "destination": "https://knowledge-search-demo.onrender.com/documents/:path*"},
+    {"source": "/demo-samples", "destination": "https://knowledge-search-demo.onrender.com/demo-samples"},
+    {"source": "/generate-answer", "destination": "https://knowledge-search-demo.onrender.com/generate-answer"}
+  ]
+}

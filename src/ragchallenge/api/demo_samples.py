@@ -15,9 +15,13 @@ SAMPLE_QUESTIONS = (
 
 def samples_ready(config=settings):
     from .document_catalog import DocumentCatalog
-    if not config.data_dir.exists():
+    if config.storage_provider == 'local' and not config.data_dir.exists():
         return False
-    records = DocumentCatalog(config.data_dir, config.vector_collection).all('__default__')
+    if config.storage_provider == 'supabase':
+        from .supabase_storage import PostgresCatalog
+        records = PostgresCatalog(config, '__default__').all('__default__')
+    else:
+        records = DocumentCatalog(config.data_dir, config.vector_collection).all('__default__')
     pipeline = DocumentProcessor(config).pipeline_hash
     return all(any(r['filename'] == name and r['status'] == 'ready'
                    and r['pipeline_hash'] == pipeline and r['chunk_ids']
@@ -33,7 +37,11 @@ async def prepare_demo_samples(config=settings):
     for name in SAMPLE_NAMES:
         path = PROJECT_ROOT / 'examples' / 'demo' / name
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        records = DocumentCatalog(config.data_dir, config.vector_collection).all('__default__')
+        if config.storage_provider == 'supabase':
+            from .supabase_storage import PostgresCatalog
+            records = PostgresCatalog(config, '__default__').all('__default__')
+        else:
+            records = DocumentCatalog(config.data_dir, config.vector_collection).all('__default__')
         stale = next((r for r in records if r['content_hash'] == digest
                       and r['file_type'] == path.suffix.lower() and r['status'] == 'ready'
                       and r['pipeline_hash'] != processor.pipeline_hash), None)

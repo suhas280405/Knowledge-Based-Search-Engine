@@ -19,7 +19,12 @@ class Settings(BaseSettings):
     storage_root: Path = PROJECT_ROOT / 'data'
     data_dir: Path | None = None  # DATA_DIR remains the default vector-store path.
     vector_collection: str = Field(default='langchain', min_length=3)
+    storage_provider: Literal['local', 'supabase'] = 'local'
+    supabase_database_url: SecretStr = Field(default=SecretStr(''), repr=False)
     embedding_model: str = Field(default='thenlper/gte-small', min_length=1)
+    embedding_provider: Literal['local', 'cloudflare'] = 'local'
+    cloudflare_accountid: str = ''
+    cloudflare_apitoken: SecretStr = Field(default=SecretStr(''), repr=False)
     embedding_model_device: str = 'cpu'
     embedding_normalize: bool = True
     embedding_local_files_only: bool = True
@@ -51,6 +56,8 @@ class Settings(BaseSettings):
     max_workspace_chunks: int = Field(default=2000, ge=1)
     max_workspace_disk_bytes: int = Field(default=64 * 1024 * 1024, ge=1)
     max_demo_disk_bytes: int = Field(default=512 * 1024 * 1024, ge=1)
+    # Conservative headroom below the Supabase free database quota.
+    supabase_max_database_bytes: int = Field(default=400 * 1024 * 1024, ge=1)
     max_active_requests: int = Field(default=12, ge=1)
     max_concurrent_ingestions: int = Field(default=1, ge=1)
     max_concurrent_generations: int = Field(default=2, ge=1)
@@ -74,7 +81,7 @@ class Settings(BaseSettings):
     rag_expansion_max_alternatives: int = Field(default=2, ge=1, le=3)
     rag_expansion_timeout: float = Field(default=8, gt=0, le=30)
     rag_context_chars: int = Field(default=12000, ge=100, le=100000)
-    # Squared L2, normalized gte-small; measured by scripts/evaluate_r4.py.
+    # Squared L2; the Cloudflare default is selected below unless overridden.
     rag_max_distance: float | None = Field(default=0.4, ge=0)
     # Keep bounded same-page PDF context once that document/page has a strong hit.
     rag_pdf_page_context: bool = True
@@ -89,6 +96,8 @@ class Settings(BaseSettings):
 
     @model_validator(mode='after')
     def resolve_configuration(self):
+        if self.embedding_provider == 'cloudflare' and 'rag_max_distance' not in self.model_fields_set:
+            self.rag_max_distance = 0.85
         if self.document_chunk_overlap >= self.document_chunk_size:
             raise ValueError('DOCUMENT_CHUNK_OVERLAP must be smaller than DOCUMENT_CHUNK_SIZE')
         def absolute(path):

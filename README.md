@@ -129,7 +129,23 @@ on port 7860 (`PORT` overrides it). Activate the project environment first. The
 existing local development launcher remains available below.
 
 The candidate [Dockerfile](Dockerfile) uses Python 3.12.16, the existing Poetry
-lockfile, CPU embeddings prepared during the build, and an unprivileged user.
+lockfile, Cloudflare Workers AI embeddings, and an unprivileged user. The production
+image does not prepare local embedding model files. Set `CLOUDFLARE_ACCOUNTID` and
+`CLOUDFLARE_APITOKEN` as runtime secrets; never pass them as build arguments.
+Local Python use defaults to `EMBEDDING_PROVIDER=local`. The separate verification
+image prepares the local embedding model for its existing offline checks.
+Use a fresh storage root when changing embedding providers: vectors made by
+different models are incompatible. The container uses a new Cloudflare-specific
+storage path; visitor data in any older path is not automatically migrated.
+The Cloudflare model defaults to a 0.85 squared-L2 retrieval cutoff; local
+`thenlper/gte-small` retains its 0.4 default. `RAG_MAX_DISTANCE` overrides either.
+On a 60-question fictional document benchmark, 0.85 selected every labeled support
+section for 55 answerable questions; two of five unanswerable questions also
+selected topical evidence. Section coverage does not prove answer correctness.
+The cutoff is provisional and should be evaluated on representative documents.
+Run `EMBEDDING_PROVIDER=cloudflare python scripts/evaluate_cloudflare_retrieval.py`
+to repeat the retrieval comparison; `--live-sample` additionally sends five
+fictional questions and selected evidence to the configured Google model.
 Local `.env`, caches and visitor data are excluded from the build context.
 **Linux image verification is still pending**: Docker is unavailable on the current
 Windows machine. This is not a deployed or accepted release.
@@ -153,9 +169,17 @@ and memory before accepting the host. This command uses visibly labeled mock
 answers. Live mode needs runtime Gemini/Groq secrets and separate acceptance;
 never pass keys as image build arguments. Public HTTPS hosting is tracked in O6.
 
-Visitor sessions, catalogs and vectors share ephemeral `/app/runtime/data`.
-Container replacement can reset them; an ordinary process restart may retain them.
-No visitor-data backup or persistence guarantee is provided. Retention cleanup and
+The production image uses `STORAGE_PROVIDER=supabase`: anonymous sessions, document
+catalogs, quotas and Cloudflare vectors reside in the private `knowledge_demo`
+Postgres schema. Apply `scripts/supabase_schema.sql` once to the intended Supabase
+project and configure `SUPABASE_DATABASE_URL` as a Render secret using the session
+pooler. Uploaded files are staged locally and removed after extraction; extracted
+passages and vectors are stored in Postgres. Workspaces expire and are cleaned up;
+browser conversation history remains tab-local. No backup guarantee is provided.
+The backend uses one worker and a pool of at most four database connections.
+The default 400 MiB database guard leaves headroom below the free database quota;
+it is a conservative application guard, not a guarantee of total platform usage.
+Retention cleanup and
 application quotas are implemented in O2; hosted capacity remains unverified.
 See the [Orange plan](ORANGE_DEMO_READINESS_PLAN.md)
 for the proposed host/budget, measurements and remaining gates.
@@ -559,10 +583,11 @@ the labels used by the generated answer. Invalid or missing labels cause a 503;
 matching labels alone do not prove that every claim is supported. Empty or
 distance-filtered retrieval returns an insufficient-information answer.
 `RAG_TOP_K` and `RAG_CONTEXT_CHARS` are configurable. `RAG_MAX_DISTANCE`
-defaults to **0.4 squared L2** for the current normalized `thenlper/gte-small`
+defaults to **0.4 squared L2** for normalized local `thenlper/gte-small`
 embeddings. Eight synthetic queries separate answerable facts (0.065–0.141)
 from unrelated topics (0.546–0.630). This is a small restoration baseline;
 recalibrate for your corpus, embedding model, normalization, or distance metric.
+The Cloudflare embedding provider instead defaults to **0.85 squared L2**.
 Relevance does not guarantee that a passage answers a question; the generation
 prompt separately requires abstention for missing facts.
 

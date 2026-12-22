@@ -47,7 +47,7 @@ def get_user_rag_model(user_id: Optional[str] = None) -> QuestionAnsweringWithQu
     if not user_id:
         raise ValueError('A user ID is required for personal search')
     path = config.user_vectorstore_path(user_id)
-    store = open_vectorstore(path, config) if path.exists() else EmptyStore()
+    store = open_vectorstore(path, config) if config.storage_provider == 'supabase' or path.exists() else EmptyStore()
     return QuestionAnsweringWithQueryExpansion(knowledge_vector_database=store,
         prompt_template=prompt_template, question_generator=PARAPHRASER, model=LLM,
         store_name='personal')

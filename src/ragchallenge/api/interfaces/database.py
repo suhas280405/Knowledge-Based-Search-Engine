@@ -1,9 +1,7 @@
 import os
 import re
 from typing import List
-from langchain_community.document_loaders import DirectoryLoader, TextLoader
 from langchain_core.documents import Document
-from langchain_text_splitters import RecursiveCharacterTextSplitter
 from ..config import settings
 from ..storage import get_embeddings, open_vectorstore
 
@@ -37,6 +35,7 @@ class DocumentStore:
 
     def load_markdown_documents(self, directory_path: str) -> List[Document]:
         """Load all markdown documents from a directory."""
+        from langchain_community.document_loaders import DirectoryLoader, TextLoader
         self.validate_directory(directory_path)
         try:
             loader = DirectoryLoader(
@@ -132,6 +131,7 @@ class DocumentStore:
 
     def split_documents_by_token_count(self, documents: List[Document], chunk_size: int = 256, chunk_overlap: int = 192) -> List[Document]:
         """Splits documents using BERT token count."""
+        from langchain_text_splitters import RecursiveCharacterTextSplitter
 
         custom_separators = ["\n\n", "\n", ".", " ", ""]
         text_splitter = RecursiveCharacterTextSplitter(
