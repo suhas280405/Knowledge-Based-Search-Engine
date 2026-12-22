@@ -147,10 +147,12 @@ Run `EMBEDDING_PROVIDER=cloudflare python scripts/evaluate_cloudflare_retrieval.
 to repeat the retrieval comparison; `--live-sample` additionally sends five
 fictional questions and selected evidence to the configured Google model.
 Local `.env`, caches and visitor data are excluded from the build context.
-**Linux image verification is still pending**: Docker is unavailable on the current
-Windows machine. This is not a deployed or accepted release.
-Deployment work (O1) is currently paused while local Orange tasks proceed. Docker
-is optional; native Python hosting can be selected when deployment work resumes.
+The production image has built and run on Render's Linux free instance. The
+deployed static frontend is at https://knowledge-search-frontend.vercel.app/.
+A synthetic browser test covered upload, a cited Google answer, source display,
+conversation restoration and deletion. A separate restart test verified that a
+temporary workspace and its document survived replacement of the Render instance.
+This is a small demo check, not a sustained-load or availability guarantee.
 
 On a Linux Docker host, run the offline acceptance build before the production
 build. The verification target runs the core tests, retrieval fixtures and mounted
@@ -179,8 +181,11 @@ browser conversation history remains tab-local. No backup guarantee is provided.
 The backend uses one worker and a pool of at most four database connections.
 The default 400 MiB database guard leaves headroom below the free database quota;
 it is a conservative application guard, not a guarantee of total platform usage.
-Retention cleanup and
-application quotas are implemented in O2; hosted capacity remains unverified.
+The hosted service uses a single instance with bounded concurrency; it does not
+load-balance requests across multiple backend instances. A two-request test
+produced one cited answer and one busy response. Render sampled roughly 150 MiB
+at peak during the small hosted test, below its 512 MiB memory limit; brief peaks
+between samples and larger workloads were not measured.
 See the [Orange plan](ORANGE_DEMO_READINESS_PLAN.md)
 for the proposed host/budget, measurements and remaining gates.
 
